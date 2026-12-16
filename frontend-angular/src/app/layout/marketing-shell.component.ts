@@ -1,17 +1,57 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { OpsTrailLogoComponent } from '../shared/components/brand-logo.component';
 import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 
 @Component({
   selector: 'ot-marketing-shell',
   standalone: true,
-  imports: [RouterModule, ProjectRagChatbotComponent],
+  imports: [RouterModule, OpsTrailLogoComponent, ProjectRagChatbotComponent],
   template: `
     <div class="ot-mkt-wrap ot-dark-section">
+      <!-- GPU-composited Midnight Aurora & Process Trail Backdrop -->
+      <div class="ot-aurora-backdrop" aria-hidden="true">
+        <div class="ot-orb ot-orb-cyan"></div>
+        <div class="ot-orb ot-orb-violet"></div>
+        <div class="ot-orb ot-orb-blue"></div>
+        <svg class="ot-trail-bg" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="otBgLine1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#22E6F0" stop-opacity="0" />
+              <stop offset="50%" stop-color="#22E6F0" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#8252FF" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="otBgLine2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8252FF" stop-opacity="0" />
+              <stop offset="50%" stop-color="#3A96FF" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#22E6F0" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            class="ot-flow-path"
+            d="M -60 220 C 260 110, 480 340, 760 210 C 1020 90, 1220 260, 1520 140"
+            stroke="url(#otBgLine1)"
+            stroke-width="1.6"
+            stroke-dasharray="10 14"
+          />
+          <path
+            class="ot-flow-path ot-flow-slow"
+            d="M -40 590 C 310 470, 560 720, 890 540 C 1150 400, 1300 580, 1510 460"
+            stroke="url(#otBgLine2)"
+            stroke-width="1.4"
+            stroke-dasharray="7 16"
+          />
+          <circle cx="290" cy="184" r="3" fill="#22E6F0" fill-opacity="0.45" />
+          <circle cx="760" cy="210" r="3.5" fill="#3A96FF" fill-opacity="0.5" />
+          <circle cx="1180" cy="185" r="3" fill="#8252FF" fill-opacity="0.45" />
+          <circle cx="890" cy="540" r="3.5" fill="#22E6F0" fill-opacity="0.4" />
+        </svg>
+      </div>
+
       <header class="ot-mkt-header">
         <div class="ot-mkt-inner">
-          <a routerLink="/" class="ot-brand">
-            <img src="/brand/opstrail-primary-lockup.webp" alt="OpsTrail AI" height="36" />
+          <a routerLink="/" class="ot-brand" aria-label="OpsTrail AI Home">
+            <ot-brand-logo variant="dark" />
           </a>
           <nav class="ot-mkt-nav" aria-label="Primary marketing navigation">
             <a routerLink="/product" routerLinkActive="active">Product</a>
@@ -50,49 +90,148 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
     </div>
   `,
   styles: [`
-    .ot-mkt-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+    .ot-mkt-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      background: linear-gradient(160deg, #030616 0%, #070f2b 52%, #050a20 100%);
+    }
+    .ot-aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ot-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      will-change: transform, opacity;
+      opacity: 0.42;
+    }
+    .ot-orb-cyan {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(34, 230, 240, 0.46), rgba(58, 150, 255, 0.08) 70%);
+      animation: otOrbFloatA 19s ease-in-out infinite alternate;
+    }
+    .ot-orb-violet {
+      width: 560px;
+      height: 560px;
+      top: 40px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(130, 82, 255, 0.44), rgba(58, 150, 255, 0.06) 72%);
+      animation: otOrbFloatB 23s ease-in-out infinite alternate;
+    }
+    .ot-orb-blue {
+      width: 440px;
+      height: 440px;
+      bottom: -140px;
+      left: 36%;
+      background: radial-gradient(circle, rgba(58, 150, 255, 0.28), transparent 70%);
+      animation: otOrbFloatA 26s ease-in-out infinite alternate-reverse;
+    }
+    .ot-trail-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.78;
+    }
+    .ot-flow-path {
+      animation: otFlowDash 26s linear infinite;
+    }
+    .ot-flow-slow {
+      animation-duration: 36s;
+      animation-direction: reverse;
+    }
+    @keyframes otOrbFloatA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(55px, 38px, 0) scale(1.08); }
+    }
+    @keyframes otOrbFloatB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-60px, 46px, 0) scale(1.1); }
+    }
+    @keyframes otFlowDash {
+      to { stroke-dashoffset: -360; }
+    }
     .ot-mkt-header {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(4, 8, 26, 0.72);
+      border-bottom: 1px solid rgba(148, 179, 255, 0.14);
+      backdrop-filter: blur(14px);
     }
     .ot-mkt-inner, .ot-mkt-footer-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
-    .ot-mkt-nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-    .ot-mkt-nav a {
-      color: #d6e0f5;
+    .ot-brand {
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
     }
+    .ot-mkt-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; align-items: center; }
+    .ot-mkt-nav a {
+      color: #cfe0fc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 160ms ease;
+    }
+    .ot-mkt-nav a:hover { color: #ffffff; }
     .ot-mkt-nav a.active { color: var(--ot-cyan-400); }
     .ot-cta-btn {
-      background: linear-gradient(90deg, var(--ot-cyan-400), var(--ot-blue-500));
-      color: var(--ot-navy-950) !important;
-      padding: 0.5rem 1rem;
+      background: linear-gradient(100deg, var(--ot-cyan-400), var(--ot-blue-500), var(--ot-violet-500));
+      color: #03081a !important;
+      padding: 0.55rem 1.2rem;
       border-radius: 999px;
       font-weight: 700 !important;
+      box-shadow: 0 6px 20px rgba(34, 230, 240, 0.24);
+      transition: transform 160ms ease, filter 160ms ease !important;
     }
-    .ot-mkt-main { flex: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .ot-cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .ot-mkt-main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+    }
     .ot-mkt-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+      background: rgba(3, 6, 20, 0.8);
+      border-top: 1px solid rgba(148, 179, 255, 0.12);
       font-size: 0.85rem;
-      color: #a9b8d4;
+      color: #a9bddf;
     }
     .ot-poc-notice {
       margin-top: 0.35rem;
       font-size: 0.78rem;
-      color: #8ea3c7;
+      color: #8ea5cf;
     }
     .ot-mkt-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .ot-mkt-links a { color: #a9b8d4; text-decoration: none; }
+    .ot-mkt-links a { color: #a9bddf; text-decoration: none; }
+    .ot-mkt-links a:hover { color: var(--ot-cyan-400); }
   `],
 })
 export class MarketingShellComponent {}

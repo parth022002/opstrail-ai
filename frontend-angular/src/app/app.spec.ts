@@ -40,14 +40,18 @@ describe('OpsTrail Angular App', () => {
   it('renders developer attribution and POC notice in both layout footers', () => {
     const mkt = TestBed.createComponent(MarketingShellComponent);
     mkt.detectChanges();
-    const mktFooter = (mkt.nativeElement as HTMLElement).querySelector('footer.ot-mkt-footer')?.textContent ?? '';
+    const mktEl = mkt.nativeElement as HTMLElement;
+    expect(mktEl.querySelector('ot-brand-logo svg')).toBeTruthy();
+    const mktFooter = mktEl.querySelector('footer.ot-mkt-footer')?.textContent ?? '';
     expect(mktFooter).toContain('Parth Ahuja');
     expect(mktFooter).toContain('All rights limited to the developer');
     expect(mktFooter).toContain('Proof of Concept (POC) only');
 
     const app = TestBed.createComponent(AppShellComponent);
     app.detectChanges();
-    const appFooter = (app.nativeElement as HTMLElement).querySelector('footer.ot-app-footer')?.textContent ?? '';
+    const appEl = app.nativeElement as HTMLElement;
+    expect(appEl.querySelector('ot-brand-logo svg')).toBeTruthy();
+    const appFooter = appEl.querySelector('footer.ot-app-footer')?.textContent ?? '';
     expect(appFooter).toContain('Parth Ahuja');
     expect(appFooter).toContain('All rights limited to the developer');
     expect(appFooter).toContain('Proof of Concept (POC) only');

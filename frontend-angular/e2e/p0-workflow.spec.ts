@@ -62,7 +62,7 @@ test('Full P0 Angular process intelligence workflow + P1 gated enforcement', asy
   await page.getByTestId('launch-run-btn').click();
   await expect(page).toHaveURL(/\/app\/analysis\/.+\/overview/);
   await expect(page.getByRole('heading', { name: /Process Discovery/i })).toBeVisible();
-  await expect(page.locator('svg')).toBeVisible();
+  await expect(page.locator('svg.ot-svg')).toBeVisible();
   await page.getByRole('button', { name: /Accessible Transition Table/i }).click();
   await expect(page.locator('table.ot-table')).toBeVisible();
 

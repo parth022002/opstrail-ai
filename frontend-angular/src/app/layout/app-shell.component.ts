@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { OpsTrailLogoComponent } from '../shared/components/brand-logo.component';
 import { StatusBadgeComponent } from '../shared/components/status-badge.component';
 import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 import { WorkspaceFacade } from '../state/workspace.facade';
@@ -9,12 +10,19 @@ import { WorkspaceFacade } from '../state/workspace.facade';
 @Component({
   selector: 'ot-app-shell',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatButtonModule, StatusBadgeComponent, ProjectRagChatbotComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatButtonModule,
+    OpsTrailLogoComponent,
+    StatusBadgeComponent,
+    ProjectRagChatbotComponent,
+  ],
   template: `
     <div class="ot-app-layout">
       <aside class="ot-sidebar" aria-label="OpsTrail workspace navigation">
-        <a routerLink="/" class="ot-brand-link">
-          <img src="/brand/opstrail-primary-lockup.webp" alt="OpsTrail AI" height="34" />
+        <a routerLink="/" class="ot-brand-link" aria-label="OpsTrail AI Home">
+          <ot-brand-logo variant="dark" [compact]="true" />
         </a>
 
         <div class="ot-ws-picker">
@@ -100,70 +108,88 @@ import { WorkspaceFacade } from '../state/workspace.facade';
   styles: [`
     .ot-app-layout {
       display: grid;
-      grid-template-columns: 272px 1fr;
+      grid-template-columns: 278px 1fr;
       min-height: 100vh;
-      background: var(--ot-canvas-light);
+      background:
+        radial-gradient(circle at 82% 6%, rgba(58, 150, 255, 0.08), transparent 36%),
+        radial-gradient(circle at 26% 92%, rgba(34, 230, 240, 0.07), transparent 34%),
+        var(--ot-canvas-light);
     }
     .ot-sidebar {
-      background: var(--ot-navy-950);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(34, 230, 240, 0.16), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(130, 82, 255, 0.18), transparent 48%),
+        linear-gradient(180deg, #04081c 0%, #07102f 65%, #050a22 100%);
       color: #e9effa;
       padding: 1.25rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.2rem;
+      border-right: 1px solid rgba(148, 179, 255, 0.14);
     }
-    .ot-brand-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .ot-brand-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      padding: 0.25rem 0.2rem;
+    }
     .ot-ws-picker {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(148, 179, 255, 0.16);
       border-radius: 12px;
-      padding: 0.75rem;
+      padding: 0.78rem;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
-    .ot-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9db0cf; }
+    .ot-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #a7bce0; }
     .ot-select, .ot-role-select {
       width: 100%;
       padding: 0.45rem 0.55rem;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: var(--ot-navy-900);
+      border: 1px solid rgba(148, 179, 255, 0.24);
+      background: #0a1436;
       color: #ffffff;
       font-size: 0.84rem;
     }
     .ot-meta-row { display: flex; align-items: center; gap: 0.4rem; justify-content: space-between; }
-    .ot-nav { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+    .ot-nav { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
     .ot-nav a {
-      color: #cdd8eb;
+      color: #cedcf4;
       text-decoration: none;
-      padding: 0.6rem 0.75rem;
+      padding: 0.62rem 0.78rem;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
     .ot-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
     .ot-nav a.active {
-      background: linear-gradient(90deg, rgba(33, 220, 231, 0.2), rgba(62, 156, 251, 0.2));
+      background: linear-gradient(95deg, rgba(34, 230, 240, 0.18), rgba(130, 82, 255, 0.2));
       color: #ffffff;
-      border: 1px solid rgba(33, 220, 231, 0.35);
+      border-color: rgba(34, 230, 240, 0.38);
     }
     .ot-sidebar-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 0.75rem;
+      border-top: 1px solid rgba(148, 179, 255, 0.14);
+      padding-top: 0.8rem;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
       font-size: 0.8rem;
     }
-    .ot-sidebar-footer a { color: #9db0cf; text-decoration: none; }
+    .ot-sidebar-footer a { color: #a7bce0; text-decoration: none; }
+    .ot-sidebar-footer a:hover { color: var(--ot-cyan-400); }
     .ot-main-col { display: flex; flex-direction: column; min-width: 0; }
     .ot-topbar {
-      background: var(--ot-surface-white);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--ot-border-light);
       padding: 0.85rem 1.5rem;
       display: flex;
@@ -180,7 +206,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       padding: 0.85rem 1.5rem;
       font-size: 0.78rem;
       color: var(--ot-ink-secondary);
-      background: var(--ot-surface-white);
+      background: rgba(255, 255, 255, 0.9);
     }
     .ot-alert {
       margin: 1rem 1.5rem 0;
