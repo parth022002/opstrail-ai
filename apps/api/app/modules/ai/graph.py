@@ -127,6 +127,7 @@ class AnalystGraphState(TypedDict, total=False):
     refusal_reason: str
     provider: str
     model_name: str
+    preferred_provider: str | None
     ollama_status: str
     numeric_validation_passed: bool
 
@@ -456,7 +457,11 @@ def _build_compiled_graph(
                 "question": sanitize_telemetry_value(state.get("question", "")),
                 "tool_outputs": state.get("tool_outputs", {}),
             }
-            llm_text, p_name, m_name, status_reason = call_local_ollama(sanitized_payload)
+            pref = state.get("preferred_provider")
+            llm_text, p_name, m_name, status_reason = call_local_ollama(
+                sanitized_payload,
+                preferred_provider=pref,
+            )
             span.set_attribute("opstrail.ai.provider", p_name)
             span.set_attribute("opstrail.ai.model", m_name)
             limitations = list(state.get("limitations") or [])
@@ -566,6 +571,7 @@ def execute_analyst_graph(
     actor_id: str = "",
     dq_report: dict[str, Any] | None = None,
     thread_id: str | None = None,
+    preferred_provider: str | None = None,
     db: Session | None = None,
 ) -> dict[str, Any]:
     """Execute the single controlled LangGraph analyst workflow and return structured output."""
@@ -578,6 +584,7 @@ def execute_analyst_graph(
             "workspace_id": workspace_id,
             "actor_id": actor_id,
             "filters": filters or {},
+            "preferred_provider": preferred_provider,
         },
         config={"configurable": {"thread_id": tid}},
     )
@@ -683,7 +690,7 @@ def commit_approved_action_thread(
         created_by=actor_id,
     )
     action.status_history_json = [
-        build_history_entry("approved", actor_id, f"Human-approved AI proposal ({thread.id}). {reason}".strip())
+        build_history_entry(actor_id, "draft", "approved", f"Human-approved AI proposal ({thread.id}). {reason}".strip())
     ]
     db.add(action)
     db.flush()

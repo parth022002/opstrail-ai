@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from typing import Any
 
 import pandas as pd
 import pandera.pandas as pa
@@ -132,17 +133,42 @@ def _classify_cases(canonical: pd.DataFrame) -> dict[str, int]:
     has_outcome = "outcome" in canonical.columns
     has_resolved_col = "resolved_at" in canonical.columns
 
-    for _, grp in canonical.groupby("case_ref", sort=False):
-        acts = set(grp["activity"].astype(str).str.lower())
-        statuses = set(grp["status"].astype(str).str.lower()) if has_status else set()
-        outcomes = set(grp["outcome"].astype(str).str.lower()) if has_outcome else set()
-        resolved_non_null = bool(grp["resolved_at"].notna().any()) if has_resolved_col else False
+    case_refs = canonical["case_ref"].astype(str).tolist()
+    acts_col = [a.lower() for a in canonical["activity"].astype(str).tolist()]
+    statuses_col = [s.lower() for s in canonical["status"].astype(str).tolist()] if has_status else None
+    outcomes_col = [o.lower() for o in canonical["outcome"].astype(str).tolist()] if has_outcome else None
+    resolved_col = [pd.notna(v) for v in canonical["resolved_at"].tolist()] if has_resolved_col else None
 
-        if "cancelled" in statuses or "cancelled" in outcomes or "canceled" in statuses:
+    done_acts = {"resolved", "closed", "solved", "completed", "fixed"}
+    start_acts = {"ticket created", "created", "opened", "incident created"}
+    cancel_vals = {"cancelled", "canceled"}
+
+    case_info: dict[str, list[Any]] = {}
+    for idx, cref in enumerate(case_refs):
+        st = case_info.get(cref)
+        if st is None:
+            # [count, has_cancel, has_done, has_start]
+            st = [0, False, False, False]
+            case_info[cref] = st
+        st[0] += 1
+        act = acts_col[idx]
+        if act in done_acts:
+            st[2] = True
+        if act in start_acts:
+            st[3] = True
+        if resolved_col is not None and resolved_col[idx]:
+            st[2] = True
+        if statuses_col is not None and statuses_col[idx] in cancel_vals:
+            st[1] = True
+        if outcomes_col is not None and outcomes_col[idx] in cancel_vals:
+            st[1] = True
+
+    for row_cnt, has_cancel, has_done, has_start in case_info.values():
+        if has_cancel:
             counts["cancelled"] += 1
-        elif resolved_non_null or any(k in acts for k in ("resolved", "closed", "solved", "completed", "fixed")):
+        elif has_done:
             counts["completed"] += 1
-        elif len(grp) == 1 and not any(k in acts for k in ("ticket created", "created", "opened", "incident created")):
+        elif row_cnt == 1 and not has_start:
             counts["partial"] += 1
         else:
             counts["open"] += 1

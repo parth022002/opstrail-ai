@@ -21,6 +21,7 @@ def ask_ai_analyst(
     actor_id: str = "",
     dq_report: dict | None = None,
     thread_id: str | None = None,
+    preferred_provider: str | None = None,
     db: Session | None = None,
 ) -> dict[str, Any]:
     """Run controlled LangGraph AI Analyst workflow returning strictly verified outputs."""
@@ -34,5 +35,6 @@ def ask_ai_analyst(
         actor_id=actor_id,
         dq_report=dq_report,
         thread_id=thread_id,
+        preferred_provider=preferred_provider,
         db=db,
     )

@@ -6,8 +6,11 @@ import {
   OnDestroy,
   SimpleChanges,
   ViewChild,
+  effect,
+  inject,
   input,
 } from '@angular/core';
+import { OpsTrailThemeService } from '../../core/theme/theme.service';
 
 @Component({
   selector: 'ot-plotly-chart',
@@ -32,6 +35,7 @@ import {
 })
 export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('plotContainer', { static: true }) plotContainer?: ElementRef<HTMLDivElement>;
+  private readonly themeSvc = inject(OpsTrailThemeService);
 
   readonly traces = input.required<ReadonlyArray<Record<string, unknown>>>();
   readonly layout = input<Record<string, unknown>>({});
@@ -40,6 +44,15 @@ export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy
 
   private plotlyRef: typeof import('plotly.js-dist-min')['default'] | null = null;
   private initialized = false;
+
+  constructor() {
+    effect(() => {
+      this.themeSvc.theme();
+      if (this.initialized) {
+        void this.renderChart();
+      }
+    });
+  }
 
   async ngAfterViewInit(): Promise<void> {
     this.initialized = true;
@@ -64,12 +77,20 @@ export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy
       const mod = await import('plotly.js-dist-min');
       this.plotlyRef = mod.default;
     }
+    const isDark = this.themeSvc.theme() === 'dark';
+    const fontColor = isDark ? '#DCE8FF' : '#0A1633';
+    const gridColor = isDark ? 'rgba(130, 165, 232, 0.16)' : '#E4ECF7';
+    const inputLayout = this.layout();
+    const xAxis = { gridcolor: gridColor, ...((inputLayout['xaxis'] as Record<string, unknown> | undefined) ?? {}) };
+    const yAxis = { gridcolor: gridColor, ...((inputLayout['yaxis'] as Record<string, unknown> | undefined) ?? {}) };
     const mergedLayout: Record<string, unknown> = {
       paper_bgcolor: 'transparent',
       plot_bgcolor: 'transparent',
       margin: { t: 20, r: 16, b: 40, l: 48 },
-      font: { family: 'Inter, system-ui, sans-serif', color: '#16233a', size: 12 },
-      ...this.layout(),
+      font: { family: 'Inter, system-ui, sans-serif', color: fontColor, size: 12 },
+      ...inputLayout,
+      xaxis: xAxis,
+      yaxis: yAxis,
     };
     await this.plotlyRef.react(
       this.plotContainer.nativeElement,

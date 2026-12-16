@@ -2045,6 +2045,7 @@ def ai_ask(payload: AiAskRequest, db: Session = Depends(get_db), actor: Actor = 
         actor_id=actor.user_id,
         dq_report=dq_report,
         thread_id=thread_id,
+        preferred_provider=payload.preferred_provider,
         db=db,
     )
 
@@ -2215,6 +2216,7 @@ def ask_project_assistant(
         current_route=payload.current_route,
         workspace_id=ws_id,
         thread_id=payload.thread_id,
+        preferred_provider=payload.preferred_provider,
         history=history_dicts,
         db=db if ws_id else None,
     )

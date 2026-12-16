@@ -177,7 +177,7 @@ export interface ProcessEdgeDto {
     .ot-svg-wrap {
       border: 1px solid var(--ot-border-light);
       border-radius: 12px;
-      background: linear-gradient(180deg, #fafcff 0%, #f3f7fc 100%);
+      background: var(--ot-surface-subtle);
       overflow-x: auto;
     }
     .ot-svg { width: 100%; min-width: 700px; height: auto; display: block; }

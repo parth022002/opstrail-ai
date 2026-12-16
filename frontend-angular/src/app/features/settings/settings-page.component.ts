@@ -43,6 +43,25 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
             &bull; Local setup: <code class="ot-mono">{{ st.install_hint }}</code>
           }
         </p>
+
+        @if ((st.model_catalog ?? []).length > 0) {
+          <div class="ot-table-wrap ot-mt" data-testid="settings-model-catalog">
+            <table class="ot-table">
+              <thead><tr><th>Integrated Engine</th><th>Category</th><th>Provider</th><th>Model ID</th><th>Status</th></tr></thead>
+              <tbody>
+                @for (item of st.model_catalog ?? []; track item['id']) {
+                  <tr>
+                    <td><strong>{{ item['name'] }}</strong></td>
+                    <td class="ot-mono ot-xs">{{ item['category'] }}</td>
+                    <td class="ot-mono ot-xs">{{ item['provider'] }}</td>
+                    <td class="ot-mono ot-xs">{{ item['model'] }}</td>
+                    <td><ot-status-badge [status]="item['enabled'] ? 'ready' : 'gated'" [customLabel]="asText(item['status'])" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
       }
     </section>
 
@@ -135,6 +154,10 @@ export class SettingsPageComponent implements OnInit {
     void this.loadAiStatus();
     const ws = this.facade.activeWorkspace();
     if (ws) await this.load(ws.id);
+  }
+
+  protected asText(val: unknown): string {
+    return val === null || val === undefined ? '' : String(val);
   }
 
   protected meta(ev: Record<string, unknown>): Record<string, unknown> {

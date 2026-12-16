@@ -21,6 +21,7 @@ os.environ["FEATURE_DELAY_RISK"] = "false"
 os.environ["FEATURE_SCENARIO_SIMULATION"] = "false"
 os.environ["AI_PROVIDER"] = "ollama"
 os.environ["AI_FALLBACK_ORDER"] = ""
+os.environ["JOB_EXECUTION_MODE"] = "inline"
 
 from app.db.base import Base
 from app.db.session import get_db

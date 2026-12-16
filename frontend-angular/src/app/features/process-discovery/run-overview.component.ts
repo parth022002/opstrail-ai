@@ -93,7 +93,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
     .ot-mt { margin-top: 1rem; }
     .ot-filter-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
     .ot-filter-bar label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; font-weight: 600; }
-    .ot-filter-bar select { padding: 0.45rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: #fff; }
+    .ot-filter-bar select { padding: 0.45rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary); }
     .ot-error { background: var(--ot-status-bad-bg); color: var(--ot-status-bad-fg); padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1rem; }
   `],
 })

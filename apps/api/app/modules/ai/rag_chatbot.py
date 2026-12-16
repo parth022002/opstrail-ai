@@ -348,6 +348,7 @@ class GuideGraphState(TypedDict, total=False):
     answer: str
     provider: str
     model_name: str
+    preferred_provider: str | None
     used_llm: bool
     suggested_routes: list[dict[str, str]]
     limitations: list[str]
@@ -561,6 +562,7 @@ def _build_guide_graph(*, db: Session | None = None):
             llm_text, p_name, m_name, status_reason = call_local_ollama(
                 payload,
                 system_instruction=GUIDE_SYSTEM_INSTRUCTION,
+                preferred_provider=state.get("preferred_provider"),
             )
             if llm_text:
                 final_answer = llm_text
@@ -616,6 +618,7 @@ def ask_project_guide_rag(
     current_route: str = "/",
     workspace_id: str | None = None,
     thread_id: str | None = None,
+    preferred_provider: str | None = None,
     history: list[dict[str, str]] | None = None,
     db: Session | None = None,
 ) -> dict[str, Any]:
@@ -627,6 +630,7 @@ def ask_project_guide_rag(
             "question": question,
             "current_route": current_route,
             "workspace_id": workspace_id or "",
+            "preferred_provider": preferred_provider,
             "history": history or [],
         },
         config={"configurable": {"thread_id": tid}},

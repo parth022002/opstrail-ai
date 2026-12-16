@@ -179,7 +179,7 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
     .ot-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
     .ot-map-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.83rem; font-weight: 600; }
     .ot-map-form select, .ot-map-form input[type="text"] {
-      padding: 0.5rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: #fff;
+      padding: 0.5rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary);
     }
     .ot-checks { display: flex; flex-direction: column; gap: 0.4rem; }
     .ot-check { flex-direction: row !important; align-items: center; gap: 0.5rem !important; font-weight: 500 !important; }

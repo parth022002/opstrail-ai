@@ -170,11 +170,13 @@ def _compute_drift_summary(train_df: pd.DataFrame, test_df: pd.DataFrame) -> dic
     p_te = test_df["current_queue"].value_counts(normalize=True)
     all_q = sorted(set(p_tr.index) | set(p_te.index))
     tv_dist = round(0.5 * sum(abs(float(p_tr.get(q, 0.0)) - float(p_te.get(q, 0.0))) for q in all_q), 4)
+    drift_alert = tv_dist > 0.25 or abs(handoff_shift) > 1.0
     return {
+        "status": "drift_alert" if drift_alert else "stable",
         "handoff_mean_shift": handoff_shift,
         "events_so_far_mean_shift": events_shift,
         "queue_total_variation_distance": tv_dist,
-        "drift_alert": tv_dist > 0.25 or abs(handoff_shift) > 1.0,
+        "drift_alert": drift_alert,
     }
 
 

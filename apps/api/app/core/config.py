@@ -263,6 +263,13 @@ class Settings(BaseSettings):
             "ai_provider": self.AI_PROVIDER,
             "ai_fallback_order": self.fallback_chain,
             "configured_byok_providers": self.configured_cloud_providers(),
+            "provider_models": {
+                "groq": self.GROQ_MODEL,
+                "openrouter": self.OPENROUTER_MODEL,
+                "gemini": self.GEMINI_MODEL,
+                "ollama": self.OLLAMA_MODEL,
+                "deterministic": "tool-synthesizer-v1",
+            },
             "ollama_base_url": self.OLLAMA_BASE_URL,
             "ollama_model": self.OLLAMA_MODEL,
             "otel_exporter": self.OTEL_EXPORTER if self.OTEL_ENABLED else "off",

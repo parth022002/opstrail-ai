@@ -99,10 +99,125 @@ def _call_gemini_rest(
         return text or None
 
 
+def get_model_catalog() -> list[dict[str, Any]]:
+    """Return unified inventory of all integrated LLM, RAG, ML, and Simulation models."""
+    is_hybrid = settings.COST_MODE.lower() == "hybrid_byok" and settings.ALLOW_CLOUD_LLM
+    ai_on = settings.ai_is_enabled
+    return [
+        {
+            "id": "groq",
+            "name": "Groq High-Speed LLM",
+            "category": "llm_synthesis",
+            "provider": "groq",
+            "model": settings.GROQ_MODEL,
+            "enabled": bool(ai_on and is_hybrid and settings.GROQ_API_KEY),
+            "cost_mode_allowed": is_hybrid,
+            "requires_cloud_llm": True,
+            "status": "ready" if (ai_on and is_hybrid and settings.GROQ_API_KEY) else ("blocked_by_cost_guard" if not is_hybrid else "missing_key"),
+        },
+        {
+            "id": "openrouter",
+            "name": "OpenRouter Free Tier LLM",
+            "category": "llm_synthesis",
+            "provider": "openrouter",
+            "model": settings.OPENROUTER_MODEL,
+            "enabled": bool(ai_on and is_hybrid and settings.OPENROUTER_API_KEY),
+            "cost_mode_allowed": is_hybrid,
+            "requires_cloud_llm": True,
+            "status": "ready" if (ai_on and is_hybrid and settings.OPENROUTER_API_KEY) else ("blocked_by_cost_guard" if not is_hybrid else "missing_key"),
+        },
+        {
+            "id": "gemini",
+            "name": "Google Gemini Flash-Lite",
+            "category": "llm_synthesis",
+            "provider": "gemini",
+            "model": settings.GEMINI_MODEL,
+            "enabled": bool(ai_on and is_hybrid and settings.GEMINI_API_KEY),
+            "cost_mode_allowed": is_hybrid,
+            "requires_cloud_llm": True,
+            "status": "ready" if (ai_on and is_hybrid and settings.GEMINI_API_KEY) else ("blocked_by_cost_guard" if not is_hybrid else "missing_key"),
+        },
+        {
+            "id": "ollama",
+            "name": "Local Ollama Runtime",
+            "category": "llm_synthesis",
+            "provider": "ollama",
+            "model": settings.OLLAMA_MODEL,
+            "enabled": bool(ai_on),
+            "cost_mode_allowed": True,
+            "requires_cloud_llm": False,
+            "status": "local_optional",
+        },
+        {
+            "id": "deterministic",
+            "name": "Deterministic Tool-Grounded Synthesizer",
+            "category": "llm_fallback",
+            "provider": "deterministic",
+            "model": "tool-synthesizer-v1",
+            "enabled": True,
+            "cost_mode_allowed": True,
+            "requires_cloud_llm": False,
+            "status": "always_ready",
+        },
+        {
+            "id": "agentic_rag",
+            "name": "LangGraph Agentic RAG + TF-IDF",
+            "category": "rag_guide",
+            "provider": "langgraph-tfidf",
+            "model": "tfidf-agentic-v1",
+            "enabled": True,
+            "cost_mode_allowed": True,
+            "requires_cloud_llm": False,
+            "status": "always_ready",
+        },
+        {
+            "id": "delay_risk_ml",
+            "name": "Delay-Risk ML (LogReg + HistGB)",
+            "category": "predictive_ml",
+            "provider": "scikit-learn",
+            "model": "temporal-checkpoint-clf-v1",
+            "enabled": bool(settings.FEATURE_DELAY_RISK),
+            "cost_mode_allowed": True,
+            "requires_cloud_llm": False,
+            "status": "ready" if settings.FEATURE_DELAY_RISK else "gated_off",
+        },
+        {
+            "id": "simpy_simulation",
+            "name": "Discrete-Event Queue Simulation",
+            "category": "what_if_simulation",
+            "provider": "simpy",
+            "model": "level2-queue-720h-5seed",
+            "enabled": bool(settings.FEATURE_SCENARIO_SIMULATION),
+            "cost_mode_allowed": True,
+            "requires_cloud_llm": False,
+            "status": "ready" if settings.FEATURE_SCENARIO_SIMULATION else "gated_off",
+        },
+    ]
+
+
+def _available_llm_providers(ollama_reachable: bool) -> list[str]:
+    is_hybrid = settings.COST_MODE.lower() == "hybrid_byok" and settings.ALLOW_CLOUD_LLM
+    providers: list[str] = []
+    if settings.ai_is_enabled and is_hybrid:
+        for p in (settings.AI_PROVIDER.lower().strip(), *settings.fallback_chain, "groq", "openrouter", "gemini"):
+            if p in {"groq", "openrouter", "gemini"} and p not in providers:
+                if (
+                    (p == "groq" and settings.GROQ_API_KEY)
+                    or (p == "openrouter" and settings.OPENROUTER_API_KEY)
+                    or (p == "gemini" and settings.GEMINI_API_KEY)
+                ):
+                    providers.append(p)
+    if settings.ai_is_enabled and ollama_reachable and "ollama" not in providers:
+        providers.append("ollama")
+    providers.append("deterministic")
+    return providers
+
+
 def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
     """Probe local Ollama & summarize active zero-cost / BYOK AI provider availability without leaking keys."""
     cost_guard = settings.cost_guard_status()
     active_provider = settings.AI_PROVIDER.lower().strip()
+    catalog = get_model_catalog()
     model_name = (
         settings.GROQ_MODEL
         if active_provider == "groq"
@@ -122,6 +237,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "configured_url": settings.OLLAMA_BASE_URL,
             "model": model_name,
             "model_present": False,
+            "available_providers": ["deterministic"],
+            "model_catalog": catalog,
             "detail": "Local AI is disabled by default (AI_ENABLED=false). Deterministic analytics remain fully active.",
             "install_hint": install_hint,
             "cost_guard": cost_guard,
@@ -135,6 +252,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "configured_url": "local://deterministic",
             "model": "tool-synthesizer-v1",
             "model_present": True,
+            "available_providers": _available_llm_providers(False),
+            "model_catalog": catalog,
             "detail": "Configured in deterministic tool-grounded mode (LLM synthesis bypassed).",
             "install_hint": install_hint,
             "cost_guard": cost_guard,
@@ -149,6 +268,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
                 "configured_url": "blocked://cost-guard",
                 "model": model_name,
                 "model_present": False,
+                "available_providers": ["deterministic"],
+                "model_catalog": catalog,
                 "detail": f"Provider '{active_provider}' is blocked under COST_MODE={settings.COST_MODE}. Set COST_MODE=hybrid_byok and ALLOW_CLOUD_LLM=true to opt in.",
                 "install_hint": install_hint,
                 "cost_guard": cost_guard,
@@ -174,6 +295,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "configured_url": configured_url,
             "model": model_name,
             "model_present": has_key,
+            "available_providers": _available_llm_providers(False),
+            "model_catalog": catalog,
             "detail": (
                 f"Hybrid BYOK active using '{active_provider}' ({model_name})."
                 if has_key
@@ -190,6 +313,10 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             resp.raise_for_status()
             models = [str(m.get("name", "")) for m in resp.json().get("models", [])]
         model_present = any(m == settings.OLLAMA_MODEL or m.startswith(f"{settings.OLLAMA_MODEL}:") for m in models)
+        for item in catalog:
+            if item["id"] == "ollama":
+                item["status"] = "ready" if model_present else "model_missing"
+                item["enabled"] = model_present
         return {
             "available": model_present,
             "ai_enabled": True,
@@ -198,6 +325,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "model": settings.OLLAMA_MODEL,
             "model_present": model_present,
             "installed_models": models[:20],
+            "available_providers": _available_llm_providers(model_present),
+            "model_catalog": catalog,
             "detail": (
                 f"Local Ollama reachable with model '{settings.OLLAMA_MODEL}'."
                 if model_present
@@ -207,6 +336,10 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "cost_guard": cost_guard,
         }
     except (ValueError, httpx.HTTPError, OSError):
+        for item in catalog:
+            if item["id"] == "ollama":
+                item["status"] = "offline"
+                item["enabled"] = False
         return {
             "available": False,
             "ai_enabled": True,
@@ -214,6 +347,8 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
             "configured_url": settings.OLLAMA_BASE_URL,
             "model": settings.OLLAMA_MODEL,
             "model_present": False,
+            "available_providers": _available_llm_providers(False),
+            "model_catalog": catalog,
             "detail": "Local Ollama daemon is unreachable. Deterministic tool-grounded answers remain available with zero cloud fallback.",
             "install_hint": install_hint,
             "cost_guard": cost_guard,
@@ -293,9 +428,14 @@ def call_local_ollama(
     prompt_payload: dict[str, Any],
     *,
     system_instruction: str = SYSTEM_INSTRUCTION,
+    preferred_provider: str | None = None,
 ) -> tuple[str | None, str, str, str | None]:
     """Invoke active local Ollama or explicitly opted-in hybrid BYOK provider; never fall back to cloud silently."""
-    primary = settings.AI_PROVIDER.lower().strip()
+    req_pref = (preferred_provider or "").lower().strip()
+    if req_pref == "auto":
+        req_pref = ""
+    primary = req_pref or settings.AI_PROVIDER.lower().strip()
+
     if not settings.ai_is_enabled or primary == "deterministic":
         return None, "deterministic", "tool-synthesizer-v1", "deterministic_mode"
 
@@ -314,8 +454,14 @@ def call_local_ollama(
         except (ValueError, httpx.HTTPError, OSError, KeyError, IndexError, TypeError):
             return None, "deterministic", "tool-synthesizer-v1", "ollama_unavailable"
 
-    # Hybrid BYOK mode: try configured primary, then optional explicit fallback list
+    # Hybrid BYOK mode: try requested/primary provider first, then explicit fallback chain
+    if primary not in {"ollama", "groq", "openrouter", "gemini"}:
+        return None, "deterministic", "tool-synthesizer-v1", "unsupported_provider"
+
     order: list[str] = [primary]
+    default_primary = settings.AI_PROVIDER.lower().strip()
+    if default_primary not in order and default_primary != "deterministic":
+        order.append(default_primary)
     for item in settings.fallback_chain:
         if item not in order and item != "deterministic":
             order.append(item)

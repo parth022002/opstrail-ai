@@ -171,6 +171,7 @@ class AiAskRequest(BaseModel):
     run_id: str
     question: str = Field(max_length=1000)
     filters: dict[str, Any] = Field(default_factory=dict)
+    preferred_provider: str | None = Field(default=None, max_length=32)
 
 
 # --- Typed OpenAPI Response Models ---
@@ -230,6 +231,8 @@ class AiStatusResponse(BaseModel):
     detail: str
     install_hint: str
     installed_models: list[str] = Field(default_factory=list)
+    available_providers: list[str] = Field(default_factory=list)
+    model_catalog: list[dict[str, Any]] = Field(default_factory=list)
     cost_guard: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -413,6 +416,7 @@ class RagChatRequest(BaseModel):
     current_route: str = Field(default="/", max_length=200)
     workspace_id: str | None = Field(default=None, max_length=64)
     thread_id: str | None = Field(default=None, max_length=80)
+    preferred_provider: str | None = Field(default=None, max_length=32)
     history: list[RagChatMessage] = Field(default_factory=list)
 
 

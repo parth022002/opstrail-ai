@@ -89,7 +89,7 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
     .ot-transitions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0; }
     .ot-review-form { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: flex-end; padding-top: 0.65rem; border-top: 1px solid var(--ot-border-light); }
     .ot-review-form label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; font-weight: 600; }
-    .ot-review-form select { padding: 0.4rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: #fff; }
+    .ot-review-form select { padding: 0.4rem 0.6rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary); }
     .ot-reviews { margin-top: 0.85rem; background: var(--ot-surface-subtle); padding: 0.75rem; border-radius: 10px; }
     .ot-reviews h3 { margin: 0 0 0.4rem; font-size: 0.9rem; }
     .ot-rev-item { display: flex; flex-direction: column; gap: 0.25rem; }

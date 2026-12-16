@@ -168,7 +168,12 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
                 @if (asRecord(ev['drift_summary']); as dr) {
                   <div class="ot-mini-kpi">
                     <span class="ot-xs ot-muted">Holdout Drift Status</span>
-                    <strong>{{ dr['status'] ?? 'unknown' }}</strong>
+                    <strong>
+                      {{ (dr['status'] === 'drift_alert' || dr['drift_alert']) ? 'Drift Alert' : 'Stable' }}
+                      @if (dr['queue_total_variation_distance'] !== undefined) {
+                        (TV {{ dr['queue_total_variation_distance'] }})
+                      }
+                    </strong>
                   </div>
                 }
               }
@@ -194,12 +199,12 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
                     </tr>
                   </thead>
                   <tbody>
-                    @for (q of asList(pred['queue_scores']).slice(0, 8); track q['case_id']) {
+                    @for (q of asList(pred['queue_scores']).slice(0, 8); track q['case_ref'] ?? $index) {
                       <tr>
-                        <td class="ot-mono ot-xs">{{ q['case_id'] }}</td>
-                        <td><ot-status-badge status="predicted" [customLabel]="asText(q['output_label'])" /></td>
+                        <td class="ot-mono ot-xs">{{ q['case_id_masked'] ?? q['case_ref'] }}</td>
+                        <td><ot-status-badge status="predicted" [customLabel]="asText(q['output_label'] || q['risk_band'])" /></td>
                         <td>{{ q['current_queue'] }}</td>
-                        <td class="ot-mono">{{ q['risk_score'] }}</td>
+                        <td class="ot-mono">{{ q['risk_score'] }} ({{ q['risk_band'] }})</td>
                         <td class="ot-xs ot-muted">{{ asStringList(q['reason_codes']).join(' | ') }}</td>
                       </tr>
                     }
@@ -294,7 +299,7 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
                     </div>
                     <div class="ot-mini-kpi">
                       <span class="ot-xs ot-muted">Estimated P90 Cycle Delta</span>
-                      <strong>{{ out['estimated_p90_cycle_delta_hours'] }}h</strong>
+                      <strong>{{ out['delta_p90_hours'] }}h (P50: {{ out['delta_p50_hours'] }}h)</strong>
                     </div>
                   </div>
                   <p class="ot-xs ot-muted ot-mt">
@@ -336,6 +341,15 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
                 <option value="">Select completed run...</option>
                 @for (r of completedRuns(); track r['id']) {
                   <option [value]="r['id']">{{ shortId(r['id']) }} — {{ r['status'] }} ({{ r['case_count'] ?? 0 }} cases)</option>
+                }
+              </select>
+            </label>
+            <label>
+              AI Model Engine
+              <select formControlName="preferred_provider" data-testid="copilot-provider-select">
+                <option value="auto">Auto Failover ({{ aiStatus()?.provider ?? 'default' }})</option>
+                @for (opt of providerOptions(); track opt.id) {
+                  <option [value]="opt.id">{{ opt.label }}</option>
                 }
               </select>
             </label>
@@ -498,13 +512,55 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
         </div>
       }
     </section>
+
+    <!-- Unified Integrated Models & Engines Matrix -->
+    @if (modelCatalog().length > 0) {
+      <section class="ot-card ot-mt" data-testid="unified-model-catalog">
+        <div class="ot-top">
+          <div>
+            <h2>Unified Model &amp; Analytics Engine Registry ({{ modelCatalog().length }})</h2>
+            <p class="ot-muted ot-xs">All AI synthesis models, Agentic RAG retrieval, predictive scikit-learn estimators, and SimPy queue engines active in this workspace.</p>
+          </div>
+          <ot-status-badge status="good" customLabel="Single Integrated Stack" />
+        </div>
+        <div class="ot-table-wrap ot-mt">
+          <table class="ot-table">
+            <thead>
+              <tr>
+                <th>Engine</th>
+                <th>Category</th>
+                <th>Provider</th>
+                <th>Model ID</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of modelCatalog(); track item['id']) {
+                <tr>
+                  <td><strong>{{ item['name'] }}</strong></td>
+                  <td class="ot-mono ot-xs">{{ item['category'] }}</td>
+                  <td class="ot-mono ot-xs">{{ item['provider'] }}</td>
+                  <td class="ot-mono ot-xs">{{ item['model'] }}</td>
+                  <td>
+                    <ot-status-badge
+                      [status]="item['enabled'] ? 'ready' : 'gated'"
+                      [customLabel]="asText(item['status'])"
+                    />
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
   `,
   styles: [`
     .ot-muted { color: var(--ot-ink-secondary); font-size: 0.9rem; }
     .ot-xs { font-size: 0.78rem; }
     .ot-mt { margin-top: 1rem; }
-    .ot-notice { background: #e8f7fa; border: 1px solid #8bdde9; color: #0b3c49; padding: 0.75rem 1rem; border-radius: 10px; margin-top: 0.75rem; font-size: 0.9rem; }
-    .ot-warn-box { background: #fff9e6; border: 1px solid #f0b429; color: #5c3d00; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.85rem; }
+    .ot-notice { background: var(--ot-status-info-bg); border: 1px solid var(--ot-border-light); color: var(--ot-status-info-fg); padding: 0.75rem 1rem; border-radius: 10px; margin-top: 0.75rem; font-size: 0.9rem; }
+    .ot-warn-box { background: var(--ot-status-warn-bg); border: 1px solid var(--ot-border-light); color: var(--ot-status-warn-fg); padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.85rem; }
     .ot-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
     .ot-metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
     .ot-mini-kpi { background: var(--ot-surface-subtle); border: 1px solid var(--ot-border-light); border-radius: 8px; padding: 0.65rem 0.75rem; display: flex; flex-direction: column; gap: 0.2rem; }
@@ -513,12 +569,12 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
     .ot-muted-box { background: var(--ot-surface-subtle); padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.88rem; color: var(--ot-ink-secondary); }
     .ot-copilot-form { display: flex; flex-direction: column; gap: 0.75rem; }
     .ot-form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .ot-form-row label, .ot-inline-label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; font-weight: 600; }
+    .ot-form-row label, .ot-inline-label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; font-weight: 600; color: var(--ot-ink-primary); }
     .ot-grow { flex: 1; min-width: 240px; }
-    .ot-form-row input, .ot-form-row select, .ot-run-select, .ot-search-input, .ot-inline-label select { padding: 0.5rem 0.65rem; border: 1px solid var(--ot-border-light); border-radius: 8px; }
+    .ot-form-row input, .ot-form-row select, .ot-run-select, .ot-search-input, .ot-inline-label select { padding: 0.5rem 0.65rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary); }
     .ot-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: flex-end; }
-    .ot-answer-card { background: var(--ot-surface-subtle); padding: 1rem; border-radius: 10px; border: 1px solid var(--ot-border-light); }
-    .ot-approval-card { border: 1px solid #f0b429; background: #fffcf0; padding: 1rem; border-radius: 10px; }
+    .ot-answer-card { background: var(--ot-surface-subtle); color: var(--ot-ink-primary); padding: 1rem; border-radius: 10px; border: 1px solid var(--ot-border-light); }
+    .ot-approval-card { border: 1px solid var(--ot-amber-400); background: var(--ot-status-warn-bg); color: var(--ot-status-warn-fg); padding: 1rem; border-radius: 10px; }
     .ot-error { background: var(--ot-status-bad-bg); color: var(--ot-status-bad-fg); padding: 0.75rem 1rem; border-radius: 10px; }
     .ot-table-wrap { overflow-x: auto; }
     .ot-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
@@ -567,8 +623,23 @@ export class RiskScenariosComponent implements OnInit {
       'Local AI is optional. Analytics work without it. No cloud model is used.'
   );
 
+  protected readonly modelCatalog = computed(() =>
+    ((this.aiStatus()?.model_catalog as Array<Record<string, unknown>> | undefined) ?? [])
+  );
+
+  protected readonly providerOptions = computed(() => {
+    const st = this.aiStatus();
+    const list = st?.available_providers ?? ['deterministic'];
+    const models = (st?.cost_guard?.['provider_models'] as Record<string, string> | undefined) ?? {};
+    return list.map((p) => ({
+      id: p,
+      label: models[p] ? `${p} (${models[p]})` : p,
+    }));
+  });
+
   protected readonly askForm = this.fb.nonNullable.group({
     run_id: ['', Validators.required],
+    preferred_provider: ['auto'],
     question: ['', [Validators.required, Validators.minLength(3)]],
   });
 
@@ -775,8 +846,15 @@ export class RiskScenariosComponent implements OnInit {
     this.busy.set(true);
     this.errorMsg.set(null);
     try {
-      const { run_id, question } = this.askForm.getRawValue();
-      const resp = await firstValueFrom(this.api.askAi({ run_id, question, filters: {} }));
+      const { run_id, question, preferred_provider } = this.askForm.getRawValue();
+      const resp = await firstValueFrom(
+        this.api.askAi({
+          run_id,
+          question,
+          preferred_provider: preferred_provider === 'auto' ? undefined : preferred_provider,
+          filters: {},
+        })
+      );
       this.latestAnswer.set(resp);
       const ws = this.facade.activeWorkspace();
       if (ws) await this.loadThreads(ws.id);

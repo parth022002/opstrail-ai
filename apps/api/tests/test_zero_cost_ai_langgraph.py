@@ -124,6 +124,8 @@ def test_ai_status_gating_prompt_injection_and_langgraph_approval_lifecycle(clie
     assert st.json()["ai_enabled"] is False
     assert st.json()["cost_guard"]["cost_mode"] == "zero_cost"
     assert st.json()["cost_guard"]["allow_cloud_llm"] is False
+    catalog_ids = {item["id"] for item in st.json().get("model_catalog", [])}
+    assert {"groq", "openrouter", "gemini", "ollama", "deterministic", "agentic_rag", "delay_risk_ml", "simpy_simulation"}.issubset(catalog_ids)
 
     ws_id, _, run_id = _seed_completed_run(client, auth_headers)
 
@@ -223,6 +225,10 @@ def test_ai_status_gating_prompt_injection_and_langgraph_approval_lifecycle(clie
     actions_after = client.get(f"/api/v1/workspaces/{ws_id}/improvement-actions", headers=auth_headers).json()
     assert len(actions_after) == 1
     assert actions_after[0]["id"] == app_body["created_action_id"]
+    hist_entry = actions_after[0]["status_history"][0]
+    assert hist_entry["actor_id"] == "local-developer"
+    assert hist_entry["from_status"] == "draft"
+    assert hist_entry["to_status"] == "approved"
 
     dup = client.post(
         f"/api/v1/ai/threads/{thread_id}/decision",
@@ -257,7 +263,7 @@ def test_local_ollama_numeric_grounding_and_causal_guard(client, auth_headers, m
     # Mock Ollama emitting an ungrounded invented percentage (999.7%) -> must revert to deterministic answer
     monkeypatch.setattr(
         "app.modules.ai.graph.call_local_ollama",
-        lambda _payload: ("Fake invented metric 999.7% guarantees zero incidents.", "ollama", "qwen3:4b", None),
+        lambda _payload, **_kw: ("Fake invented metric 999.7% guarantees zero incidents.", "ollama", "qwen3:4b", None),
     )
     res = client.post(
         "/api/v1/ai/ask",
@@ -320,6 +326,20 @@ def test_hybrid_byok_ssrf_guard_key_redaction_and_failover(monkeypatch):
     assert p_name == "openrouter"
     assert reason is None
     assert "4.0h" in (text or "")
+
+    # Explicit preferred_provider tries requested provider first in hybrid_byok
+    calls.clear()
+    text2, p_name2, _, reason2 = call_local_ollama({"metric": {"value": 4.0}}, preferred_provider="openrouter")
+    assert calls == ["openrouter"]
+    assert p_name2 == "openrouter"
+    assert reason2 is None
+
+    # Zero-cost mode strictly blocks cloud preferred_provider requests
+    monkeypatch.setattr(settings, "COST_MODE", "zero_cost")
+    monkeypatch.setattr(settings, "ALLOW_CLOUD_LLM", False)
+    _, blocked_p, _, blocked_reason = call_local_ollama({"metric": {"value": 4.0}}, preferred_provider="groq")
+    assert blocked_p == "deterministic"
+    assert blocked_reason == "cost_guard_blocked"
 
     # Remote HTTPS Ollama tunnel allowed ONLY in hybrid_byok + allow_cloud_llm; blocked in zero_cost
     assert (

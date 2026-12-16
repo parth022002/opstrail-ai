@@ -101,7 +101,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge.compo
     .ot-subnav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .ot-form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; }
     .ot-form-row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.84rem; font-weight: 600; }
-    .ot-form-row select { padding: 0.5rem 0.7rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: #fff; }
+    .ot-form-row select { padding: 0.5rem 0.7rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary); }
     .ot-comp-box { margin-top: 1rem; padding: 1rem; background: var(--ot-surface-subtle); border-radius: 10px; }
     .ot-comp-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .ot-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }

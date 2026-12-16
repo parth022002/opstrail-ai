@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -74,22 +76,73 @@ def build_case_summaries(events: pd.DataFrame) -> pd.DataFrame:
         for col in ("priority", "sla_policy_id", "calendar_id")
     ) or has_paused
 
-    records: list[dict] = []
-    for case_ref, grp in df.groupby("case_ref", sort=False):
-        acts = grp["activity"].astype(str).tolist()
-        acts_lower = [a.lower() for a in acts]
-        times = grp["timestamp"].tolist()
+    n = len(df)
+    case_refs = df["case_ref"].astype(str).tolist()
+    masked_col = df["case_id_masked"].astype(str).tolist() if "case_id_masked" in df.columns else None
+    acts_col = df["activity"].astype(str).tolist()
+    acts_lower_col = [a.lower() for a in acts_col]
+    times_col = df["timestamp"].tolist()
+    queues_col = df["queue"].astype(str).tolist() if has_queue else None
+    prio_col = df["priority"].astype(str).tolist() if has_priority else None
+    cat_col = df["category"].astype(str).tolist() if has_category else None
+    chan_col = df["channel"].astype(str).tolist() if has_channel else None
+    status_lower_col = [s.lower() for s in df["status"].astype(str).tolist()] if "status" in df.columns else None
+    outcome_lower_col = [s.lower() for s in df["outcome"].astype(str).tolist()] if "outcome" in df.columns else None
+    created_col = df["created_at"].tolist() if has_created else None
+    due_col = df["due_at"].tolist() if has_due else None
+    resolved_col = df["resolved_at"].tolist() if has_resolved else None
+    paused_col = df["sla_paused_minutes"].tolist() if has_paused else None
 
-        created_ts = grp["created_at"].dropna().iloc[0] if (has_created and grp["created_at"].notna().any()) else times[0]
-        is_cancelled = _is_cancelled_case(grp)
-        is_resolved = _is_resolved_case(grp)
+    resolved_act_tokens = {"resolved", "closed", "solved", "completed", "fixed"}
+    resolved_ts_tokens = {"resolved", "solved", "completed", "fixed"}
+    first_resp_tokens = {"first response", "first reply", "acknowledged", "initial triage"}
+    first_assign_tokens = {"assigned", "assigned to resolver", "group assigned", "owner set"}
+    cancel_tokens = {"cancelled", "canceled"}
+
+    records: list[dict] = []
+    i = 0
+    while i < n:
+        case_ref = case_refs[i]
+        j = i + 1
+        while j < n and case_refs[j] == case_ref:
+            j += 1
+
+        acts = acts_col[i:j]
+        acts_lower = acts_lower_col[i:j]
+        times = times_col[i:j]
+
+        created_ts = times[0]
+        if created_col is not None:
+            for c_val in created_col[i:j]:
+                if pd.notna(c_val):
+                    created_ts = c_val
+                    break
+
+        is_cancelled = (
+            (status_lower_col is not None and any(s in cancel_tokens for s in status_lower_col[i:j]))
+            or (outcome_lower_col is not None and any(s in cancel_tokens for s in outcome_lower_col[i:j]))
+        )
+
+        resolved_non_null = None
+        if resolved_col is not None:
+            for r_val in reversed(resolved_col[i:j]):
+                if pd.notna(r_val):
+                    resolved_non_null = r_val
+                    break
+
+        if is_cancelled:
+            is_resolved = False
+        elif resolved_non_null is not None:
+            is_resolved = True
+        else:
+            is_resolved = any(a in resolved_act_tokens for a in acts_lower)
 
         resolved_ts = None
         if is_resolved:
-            if has_resolved and grp["resolved_at"].notna().any():
-                resolved_ts = grp["resolved_at"].dropna().iloc[-1]
+            if resolved_non_null is not None:
+                resolved_ts = resolved_non_null
             else:
-                res_matches = [t for a, t in zip(acts_lower, times, strict=False) if a in ("resolved", "solved", "completed", "fixed")]
+                res_matches = [t for a, t in zip(acts_lower, times, strict=False) if a in resolved_ts_tokens]
                 resolved_ts = res_matches[-1] if res_matches else times[-1]
 
         cycle_hours = (
@@ -99,13 +152,19 @@ def build_case_summaries(events: pd.DataFrame) -> pd.DataFrame:
         )
         age_hours = max(0.0, (reference_end - created_ts).total_seconds() / 3600.0) if (not is_resolved and not is_cancelled) else None
 
-        resp_times = [t for a, t in zip(acts_lower, times, strict=False) if a in ("first response", "first reply", "acknowledged", "initial triage")]
-        first_resp_hours = max(0.0, (resp_times[0] - created_ts).total_seconds() / 3600.0) if resp_times else None
+        first_resp_hours = None
+        for a, t in zip(acts_lower, times, strict=False):
+            if a in first_resp_tokens:
+                first_resp_hours = max(0.0, (t - created_ts).total_seconds() / 3600.0)
+                break
 
-        assign_times = [t for a, t in zip(acts_lower, times, strict=False) if a in ("assigned", "assigned to resolver", "group assigned", "owner set")]
-        first_assign_hours = max(0.0, (assign_times[0] - created_ts).total_seconds() / 3600.0) if assign_times else None
+        first_assign_hours = None
+        for a, t in zip(acts_lower, times, strict=False):
+            if a in first_assign_tokens:
+                first_assign_hours = max(0.0, (t - created_ts).total_seconds() / 3600.0)
+                break
 
-        queues = grp["queue"].astype(str).tolist() if has_queue else []
+        queues = queues_col[i:j] if queues_col is not None else []
         handoffs, ping_pong = _count_handoffs_and_ping_pong(queues)
         primary_queue = next((q for q in queues if q and q != "Service Desk"), queues[0] if queues else "")
 
@@ -117,8 +176,17 @@ def build_case_summaries(events: pd.DataFrame) -> pd.DataFrame:
 
         # SLA adherence strictly gated by validated due_at + explicit priority/policy/calendar/pause context
         sla_met = None
-        due_ts = grp["due_at"].dropna().iloc[0] if (has_due and grp["due_at"].notna().any()) else None
-        paused_min = float(grp["sla_paused_minutes"].max()) if has_paused else 0.0
+        due_ts = None
+        if due_col is not None:
+            for d_val in due_col[i:j]:
+                if pd.notna(d_val):
+                    due_ts = d_val
+                    break
+        paused_min = 0.0
+        if paused_col is not None:
+            p_vals = [float(x) for x in paused_col[i:j] if pd.notna(x)]
+            if p_vals:
+                paused_min = max(p_vals)
         if has_sla_context and is_resolved and resolved_ts is not None and due_ts is not None:
             effective_due = due_ts + pd.Timedelta(minutes=paused_min)
             sla_met = bool(resolved_ts <= effective_due)
@@ -126,8 +194,8 @@ def build_case_summaries(events: pd.DataFrame) -> pd.DataFrame:
 
         records.append(
             {
-                "case_ref": str(case_ref),
-                "case_id_masked": str(grp["case_id_masked"].iloc[0]) if "case_id_masked" in grp.columns else str(case_ref)[:10],
+                "case_ref": case_ref,
+                "case_id_masked": masked_col[i] if masked_col is not None else case_ref[:10],
                 "created_at": created_ts,
                 "resolved_at": resolved_ts,
                 "case_status": "cancelled" if is_cancelled else ("resolved" if is_resolved else "open"),
@@ -144,14 +212,15 @@ def build_case_summaries(events: pd.DataFrame) -> pd.DataFrame:
                 "rework": rework,
                 "sla_met": sla_met,
                 "open_overdue": open_overdue,
-                "priority": str(grp["priority"].iloc[0]) if has_priority else "",
-                "category": str(grp["category"].iloc[0]) if has_category else "",
-                "channel": str(grp["channel"].iloc[0]) if has_channel else "",
+                "priority": prio_col[i] if prio_col is not None else "",
+                "category": cat_col[i] if cat_col is not None else "",
+                "channel": chan_col[i] if chan_col is not None else "",
                 "primary_queue": primary_queue,
                 "variant": " → ".join(acts),
-                "event_count": len(grp),
+                "event_count": j - i,
             }
         )
+        i = j
 
     return pd.DataFrame(records)
 
@@ -201,16 +270,31 @@ def _metric_entry(
 def _compute_activity_processing_hours(events: pd.DataFrame) -> list[float]:
     if not {"lifecycle", "activity_instance_id"}.issubset(events.columns):
         return []
-    sub = events[(events["activity_instance_id"].astype(str).str.len() > 0) & (events["lifecycle"].astype(str).str.len() > 0)]
-    if sub.empty:
-        return []
+    inst_col = events["activity_instance_id"].astype(str).tolist()
+    lc_col = [x.lower() for x in events["lifecycle"].astype(str).tolist()]
+    cases_col = events["case_ref"].astype(str).tolist()
+    times_col = events["timestamp"].tolist()
+
+    spans: dict[tuple[str, str], list[Any]] = {}
+    for cref, inst, lc, ts in zip(cases_col, inst_col, lc_col, times_col, strict=False):
+        if not inst or not lc:
+            continue
+        if lc != "start" and lc != "complete":
+            continue
+        key = (cref, inst)
+        entry = spans.get(key)
+        if entry is None:
+            entry = [None, None]
+            spans[key] = entry
+        if lc == "start" and (entry[0] is None or ts < entry[0]):
+            entry[0] = ts
+        elif lc == "complete" and (entry[1] is None or ts > entry[1]):
+            entry[1] = ts
+
     durations: list[float] = []
-    for (_, _), grp in sub.groupby(["case_ref", "activity_instance_id"], sort=False):
-        lc = grp["lifecycle"].astype(str).str.lower()
-        starts = grp[lc == "start"]["timestamp"]
-        completes = grp[lc == "complete"]["timestamp"]
-        if not starts.empty and not completes.empty:
-            delta = (completes.max() - starts.min()).total_seconds() / 3600.0
+    for start_ts, complete_ts in spans.values():
+        if start_ts is not None and complete_ts is not None:
+            delta = (complete_ts - start_ts).total_seconds() / 3600.0
             if delta >= 0:
                 durations.append(float(delta))
     return durations
@@ -223,18 +307,28 @@ def _compute_queue_residence_hours(events: pd.DataFrame) -> list[float]:
     if sub.empty:
         return []
     durations: list[float] = []
-    for _, grp in sub.groupby("case_ref", sort=False):
-        queues = grp["queue"].astype(str).tolist()
-        times = grp["timestamp"].tolist()
-        spell_start = times[0]
-        curr_q = queues[0]
-        for q, t in zip(queues[1:], times[1:], strict=False):
+    case_refs = sub["case_ref"].astype(str).tolist()
+    queues_col = sub["queue"].astype(str).tolist()
+    times_col = sub["timestamp"].tolist()
+    n = len(case_refs)
+    i = 0
+    while i < n:
+        cref = case_refs[i]
+        j = i + 1
+        while j < n and case_refs[j] == cref:
+            j += 1
+        spell_start = times_col[i]
+        curr_q = queues_col[i]
+        for k in range(i + 1, j):
+            q = queues_col[k]
+            t = times_col[k]
             if q != curr_q:
                 durations.append(max(0.0, (t - spell_start).total_seconds() / 3600.0))
                 spell_start = t
                 curr_q = q
-        if times[-1] > spell_start:
-            durations.append(max(0.0, (times[-1] - spell_start).total_seconds() / 3600.0))
+        if times_col[j - 1] > spell_start:
+            durations.append(max(0.0, (times_col[j - 1] - spell_start).total_seconds() / 3600.0))
+        i = j
     return durations
 
 

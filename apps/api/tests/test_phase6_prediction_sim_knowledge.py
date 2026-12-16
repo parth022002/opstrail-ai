@@ -161,6 +161,7 @@ def test_prediction_zero_sla_proxy_guard_and_rollback(client, auth_headers, monk
     assert proxy_res.get("target_name") == "elapsed_cycle_p75_delay_proxy", proxy_res
     assert proxy_res["model_card"]["is_proxy_target"] is True
     assert "drift_summary" in proxy_res["evaluation"]
+    assert proxy_res["evaluation"]["drift_summary"]["status"] in {"stable", "drift_alert"}
     assert "false_alert_rate_top_20pct" in proxy_res["evaluation"]["selected_metrics"]
     assert "class_imbalance_note" in proxy_res["evaluation"]
 

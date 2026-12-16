@@ -81,7 +81,7 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
     .ot-muted { color: var(--ot-ink-secondary); font-size: 0.9rem; }
     .ot-form-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: flex-end; }
     .ot-form-row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.84rem; font-weight: 600; }
-    .ot-form-row select { padding: 0.5rem 0.7rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: #fff; }
+    .ot-form-row select { padding: 0.5rem 0.7rem; border: 1px solid var(--ot-border-light); border-radius: 8px; background: var(--ot-surface-white); color: var(--ot-ink-primary); }
     .ot-mt { margin-top: 1.25rem; }
     .ot-banner { background: var(--ot-status-ok-bg); color: var(--ot-status-ok-fg); padding: 0.75rem 1rem; border-radius: 10px; margin: 0.75rem 0; }
     .ot-error { background: var(--ot-status-bad-bg); color: var(--ot-status-bad-fg); padding: 0.75rem 1rem; border-radius: 10px; margin: 0.75rem 0; }
