@@ -28,6 +28,12 @@ test('Full P0 Angular process intelligence workflow + P1 gated enforcement', asy
   await expect(page.getByText(/Developed by Parth Ahuja/i)).toBeVisible();
   await expect(page.getByText(/Proof of Concept \(POC\) only/i)).toBeVisible();
 
+  // Verify bespoke Light / Dark theme toggle switches cleanly on marketing shell
+  await page.getByTestId('theme-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByTestId('theme-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
   // Verify Agentic RAG Project Guide Chatbot works cleanly on public landing page
   await page.getByTestId('rag-chatbot-toggle').click();
   await expect(page.getByTestId('rag-chatbot-panel')).toBeVisible();

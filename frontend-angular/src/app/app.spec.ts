@@ -102,4 +102,19 @@ describe('OpsTrail Angular App', () => {
     expect(el.textContent).toContain('About OpsTrail AI (Proof of Concept)');
     expect(el.textContent).toContain('Parth Ahuja');
   });
+
+  it('toggles global light and dark theme seamlessly', () => {
+    const mkt = TestBed.createComponent(MarketingShellComponent);
+    mkt.detectChanges();
+    const el = mkt.nativeElement as HTMLElement;
+    const toggleBtn = el.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement;
+    expect(toggleBtn).toBeTruthy();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    toggleBtn.click();
+    mkt.detectChanges();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    toggleBtn.click();
+    mkt.detectChanges();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
 });

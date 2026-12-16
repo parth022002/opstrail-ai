@@ -20,18 +20,18 @@ let nextLogoId = 1;
       >
         <defs>
           <linearGradient [id]="gradMain" x1="16" y1="14" x2="104" y2="106" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#22F3F0" />
-            <stop offset="52%" stop-color="#389BFF" />
-            <stop offset="100%" stop-color="#8B4DFF" />
+            <stop offset="0%" stop-color="#2CEAA3" />
+            <stop offset="48%" stop-color="#18D2EA" />
+            <stop offset="100%" stop-color="#9D7BFF" />
           </linearGradient>
           <linearGradient [id]="gradSwoosh" x1="20" y1="88" x2="104" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8B4DFF" />
-            <stop offset="55%" stop-color="#389BFF" />
-            <stop offset="100%" stop-color="#22F3F0" />
+            <stop offset="0%" stop-color="#FF9F43" />
+            <stop offset="52%" stop-color="#18D2EA" />
+            <stop offset="100%" stop-color="#2CEAA3" />
           </linearGradient>
           <linearGradient [id]="gradBars" x1="34" y1="60" x2="60" y2="86" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#389BFF" />
-            <stop offset="100%" stop-color="#8B4DFF" />
+            <stop offset="0%" stop-color="#3E8CFF" />
+            <stop offset="100%" stop-color="#9D7BFF" />
           </linearGradient>
         </defs>
 
@@ -57,21 +57,21 @@ let nextLogoId = 1;
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <circle cx="38" cy="40" r="6.8" stroke="#22F3F0" stroke-width="4.2" fill="#060D24" />
-        <circle cx="66" cy="56" r="6.2" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" fill="#060D24" />
-        <circle cx="71" cy="76" r="6.5" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" fill="#060D24" />
+        <circle cx="38" cy="40" r="6.8" stroke="#2CEAA3" stroke-width="4.2" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
+        <circle cx="66" cy="56" r="6.2" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
+        <circle cx="71" cy="76" r="6.5" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
 
         <!-- Subtle animated pulse along the trail -->
-        <circle class="ot-logo-pulse" cx="66" cy="56" r="2.6" fill="#22F3F0" />
+        <circle class="ot-logo-pulse" cx="66" cy="56" r="2.6" fill="#2CEAA3" />
 
         <!-- AI Sparkle stars -->
         <path
           d="M 75 27 L 76.7 32.3 L 82 34 L 76.7 35.7 L 75 41 L 73.3 35.7 L 68 34 L 73.3 32.3 Z"
-          fill="#E5ECFF"
+          [attr.fill]="variant === 'light' ? '#0B69D4' : '#E5ECFF'"
         />
         <path
           d="M 86 38 L 87.1 41.4 L 90.5 42.5 L 87.1 43.6 L 86 47 L 84.9 43.6 L 81.5 42.5 L 84.9 41.4 Z"
-          fill="#C7B6FF"
+          [attr.fill]="variant === 'light' ? '#FF9F43' : '#C7B6FF'"
         />
 
         <!-- Orbital growth sweep arrow -->
@@ -81,7 +81,7 @@ let nextLogoId = 1;
           stroke-width="6.5"
           stroke-linecap="round"
         />
-        <path d="M 94 58 L 109 53 L 106 70 Z" fill="#22F3F0" />
+        <path d="M 94 58 L 109 53 L 106 70 Z" fill="#2CEAA3" />
       </svg>
 
       <span class="ot-logo-text">

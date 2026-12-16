@@ -2,7 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { OpsTrailThemeService } from '../core/theme/theme.service';
 import { OpsTrailLogoComponent } from '../shared/components/brand-logo.component';
+import { OpsTrailIconComponent } from '../shared/components/ot-icon.component';
 import { StatusBadgeComponent } from '../shared/components/status-badge.component';
 import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 import { WorkspaceFacade } from '../state/workspace.facade';
@@ -15,6 +17,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     RouterModule,
     MatButtonModule,
     OpsTrailLogoComponent,
+    OpsTrailIconComponent,
     StatusBadgeComponent,
     ProjectRagChatbotComponent,
   ],
@@ -58,20 +61,34 @@ import { WorkspaceFacade } from '../state/workspace.facade';
         </div>
 
         <nav class="ot-nav">
-          <a routerLink="/app" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Workspace Home</a>
-          <a routerLink="/app/analysis" routerLinkActive="active">Analysis Runs</a>
-          <a routerLink="/app/improvements" routerLinkActive="active">Improvements Register</a>
-          <a routerLink="/app/reports" routerLinkActive="active">Signed Reports</a>
-          <a routerLink="/app/settings" routerLinkActive="active">Settings &amp; Audit</a>
+          <a routerLink="/app" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <span class="ot-nav-label"><ot-icon name="home-grid" [size]="17" /> Workspace Home</span>
+          </a>
+          <a routerLink="/app/analysis" routerLinkActive="active">
+            <span class="ot-nav-label"><ot-icon name="compass" [size]="17" /> Analysis Runs</span>
+          </a>
+          <a routerLink="/app/improvements" routerLinkActive="active">
+            <span class="ot-nav-label"><ot-icon name="target" [size]="17" /> Improvements Register</span>
+          </a>
+          <a routerLink="/app/reports" routerLinkActive="active">
+            <span class="ot-nav-label"><ot-icon name="file-seal" [size]="17" /> Signed Reports</span>
+          </a>
+          <a routerLink="/app/settings" routerLinkActive="active">
+            <span class="ot-nav-label"><ot-icon name="sliders" [size]="17" /> Settings &amp; Audit</span>
+          </a>
           <a routerLink="/app/advanced/risk-scenarios" routerLinkActive="active" class="ot-nav-gated">
-            P1 Gates &amp; AI
+            <span class="ot-nav-label"><ot-icon name="flask" [size]="17" /> P1 Gates &amp; AI</span>
             <ot-status-badge [status]="facade.p1AnyEnabled() ? 'ready' : 'gated'" [customLabel]="facade.p1AnyEnabled() ? 'Active' : 'P1 Gated'" />
           </a>
         </nav>
 
         <div class="ot-sidebar-footer">
-          <a routerLink="/resources/metrics-glossary">Metric Dictionary (M01–M17)</a>
-          <a routerLink="/trust">Security &amp; Trust</a>
+          <a routerLink="/resources/metrics-glossary">
+            <ot-icon name="book-open" [size]="14" /> Metric Dictionary (M01–M17)
+          </a>
+          <a routerLink="/trust">
+            <ot-icon name="shield-check" [size]="14" /> Security &amp; Trust
+          </a>
         </div>
       </aside>
 
@@ -85,6 +102,16 @@ import { WorkspaceFacade } from '../state/workspace.facade';
             </span>
           </div>
           <div class="ot-topbar-actions">
+            <button
+              mat-stroked-button
+              type="button"
+              data-testid="theme-toggle"
+              [attr.aria-label]="themeSvc.theme() === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'"
+              (click)="themeSvc.toggle()"
+            >
+              <ot-icon [name]="themeSvc.theme() === 'dark' ? 'sun' : 'moon'" [size]="16" />
+              {{ themeSvc.theme() === 'dark' ? 'Light Canvas' : 'Dark Canvas' }}
+            </button>
             <button mat-stroked-button type="button" (click)="facade.bootstrap()">Refresh</button>
             <a mat-flat-button color="primary" routerLink="/">Overview Site</a>
           </div>
@@ -108,26 +135,28 @@ import { WorkspaceFacade } from '../state/workspace.facade';
   styles: [`
     .ot-app-layout {
       display: grid;
-      grid-template-columns: 278px 1fr;
+      grid-template-columns: 282px 1fr;
       min-height: 100vh;
+      color: var(--ot-ink-primary);
       background:
-        radial-gradient(circle at 82% 6%, rgba(58, 150, 255, 0.08), transparent 36%),
-        radial-gradient(circle at 26% 92%, rgba(34, 230, 240, 0.07), transparent 34%),
+        radial-gradient(circle at 84% 5%, rgba(44, 234, 163, 0.08), transparent 36%),
+        radial-gradient(circle at 26% 94%, rgba(157, 123, 255, 0.08), transparent 34%),
         var(--ot-canvas-light);
+      transition: background 220ms ease, color 180ms ease;
     }
     .ot-sidebar {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 0%, rgba(34, 230, 240, 0.16), transparent 42%),
-        radial-gradient(circle at 90% 18%, rgba(130, 82, 255, 0.18), transparent 48%),
-        linear-gradient(180deg, #04081c 0%, #07102f 65%, #050a22 100%);
+        radial-gradient(circle at 18% 0%, rgba(44, 234, 163, 0.16), transparent 44%),
+        radial-gradient(circle at 92% 18%, rgba(157, 123, 255, 0.18), transparent 48%),
+        linear-gradient(180deg, #050714 0%, #090E27 65%, #06091B 100%);
       color: #e9effa;
       padding: 1.25rem 1rem;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
-      border-right: 1px solid rgba(148, 179, 255, 0.14);
+      border-right: 1px solid rgba(44, 234, 163, 0.16);
     }
     .ot-brand-link {
       display: inline-flex;
@@ -137,7 +166,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     }
     .ot-ws-picker {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 179, 255, 0.16);
+      border: 1px solid rgba(148, 179, 255, 0.18);
       border-radius: 12px;
       padding: 0.78rem;
       display: flex;
@@ -150,7 +179,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       padding: 0.45rem 0.55rem;
       border-radius: 8px;
       border: 1px solid rgba(148, 179, 255, 0.24);
-      background: #0a1436;
+      background: #0b1334;
       color: #ffffff;
       font-size: 0.84rem;
     }
@@ -170,26 +199,32 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       border: 1px solid transparent;
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
+    .ot-nav-label { display: inline-flex; align-items: center; gap: 0.55rem; }
     .ot-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
     .ot-nav a.active {
-      background: linear-gradient(95deg, rgba(34, 230, 240, 0.18), rgba(130, 82, 255, 0.2));
+      background: linear-gradient(95deg, rgba(44, 234, 163, 0.18), rgba(157, 123, 255, 0.2));
       color: #ffffff;
-      border-color: rgba(34, 230, 240, 0.38);
+      border-color: rgba(44, 234, 163, 0.42);
     }
     .ot-sidebar-footer {
       border-top: 1px solid rgba(148, 179, 255, 0.14);
       padding-top: 0.8rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
       font-size: 0.8rem;
     }
-    .ot-sidebar-footer a { color: #a7bce0; text-decoration: none; }
-    .ot-sidebar-footer a:hover { color: var(--ot-cyan-400); }
+    .ot-sidebar-footer a {
+      color: #a7bce0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .ot-sidebar-footer a:hover { color: var(--ot-jade-400); }
     .ot-main-col { display: flex; flex-direction: column; min-width: 0; }
     .ot-topbar {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
+      background: var(--ot-surface-white);
       border-bottom: 1px solid var(--ot-border-light);
       padding: 0.85rem 1.5rem;
       display: flex;
@@ -199,14 +234,15 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       gap: 0.75rem;
     }
     .ot-topbar-sub { display: block; font-size: 0.78rem; color: var(--ot-ink-secondary); }
-    .ot-topbar-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .ot-topbar-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .ot-topbar-actions button { display: inline-flex; align-items: center; gap: 0.35rem; }
     .ot-content { padding: 1.5rem; max-width: 1380px; width: 100%; margin: 0 auto; flex: 1; }
     .ot-app-footer {
       border-top: 1px solid var(--ot-border-light);
       padding: 0.85rem 1.5rem;
       font-size: 0.78rem;
       color: var(--ot-ink-secondary);
-      background: rgba(255, 255, 255, 0.9);
+      background: var(--ot-surface-white);
     }
     .ot-alert {
       margin: 1rem 1.5rem 0;
@@ -223,6 +259,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
 })
 export class AppShellComponent implements OnInit {
   protected readonly facade = inject(WorkspaceFacade);
+  protected readonly themeSvc = inject(OpsTrailThemeService);
 
   ngOnInit(): void {
     void this.facade.bootstrap();
