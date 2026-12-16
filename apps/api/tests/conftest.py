@@ -17,6 +17,8 @@ os.environ["ALLOW_PAID_PROVIDERS"] = "false"
 os.environ["ALLOW_EXTERNAL_TELEMETRY"] = "false"
 os.environ["AI_ENABLED"] = "false"
 os.environ["FEATURE_AI_ANALYST"] = "false"
+os.environ["FEATURE_DELAY_RISK"] = "false"
+os.environ["FEATURE_SCENARIO_SIMULATION"] = "false"
 os.environ["AI_PROVIDER"] = "ollama"
 os.environ["AI_FALLBACK_ORDER"] = ""
 

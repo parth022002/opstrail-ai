@@ -43,6 +43,7 @@ from app.db.models import (
     Finding,
     ImprovementAction,
     InterventionReview,
+    KnowledgeDocument,
     MappingProfile,
     Membership,
     ModelVersion,
@@ -73,6 +74,7 @@ from app.modules.investigation.engine import (
     generate_candidate_investigations,
     run_segment_comparison,
 )
+from app.modules.knowledge.service import create_knowledge_document, search_approved_knowledge
 from app.modules.metrics.dictionary import METRIC_DEFINITIONS
 from app.modules.prediction.service import train_and_evaluate_delay_risk
 from app.modules.simulation.service import run_scenario_simulation
@@ -96,6 +98,9 @@ from app.schemas import (
     ImprovementActionUpdate,
     InterventionReviewCreate,
     InvestigationRequest,
+    KnowledgeDocCreate,
+    KnowledgeDocOut,
+    KnowledgeSearchHit,
     MappingInput,
     MappingSaveOut,
     MemberCreate,
@@ -1804,6 +1809,142 @@ def get_run_prediction(run_id: str, db: Session = Depends(get_db), actor: Actor 
     }
 
 
+@router.post("/prediction/{model_id}/rollback")
+def rollback_delay_risk_model(model_id: str, db: Session = Depends(get_db), actor: Actor = Depends(get_current_actor)):
+    if not settings.FEATURE_DELAY_RISK:
+        raise HTTPException(status_code=403, detail="Delay-risk prediction is disabled by feature gate.")
+    mv = db.get(ModelVersion, model_id)
+    if not mv:
+        raise HTTPException(status_code=404, detail="Model version not found")
+    run = db.get(AnalysisRun, mv.run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail="Analysis run not found")
+    require_workspace(db, run.workspace_id, actor.user_id, "use_prediction")
+    if mv.status != "disabled":
+        mv.status = "disabled"
+        record_audit(
+            db,
+            actor.user_id,
+            "prediction.rolled_back",
+            "model_version",
+            run.workspace_id,
+            mv.id,
+            {"run_id": run.id, "target_name": mv.target_name},
+        )
+        db.commit()
+    return {"model_id": mv.id, "run_id": mv.run_id, "status": mv.status}
+
+
+@router.get("/workspaces/{workspace_id}/knowledge-docs", response_model=list[KnowledgeDocOut])
+def list_knowledge_docs(workspace_id: str, db: Session = Depends(get_db), actor: Actor = Depends(get_current_actor)):
+    require_workspace(db, workspace_id, actor.user_id, "read")
+    rows = (
+        db.query(KnowledgeDocument)
+        .filter(KnowledgeDocument.workspace_id == workspace_id)
+        .order_by(desc(KnowledgeDocument.created_at))
+        .limit(100)
+        .all()
+    )
+    return [
+        {
+            "id": row.id,
+            "workspace_id": row.workspace_id,
+            "title": row.title,
+            "section_label": row.section_label,
+            "doc_version": row.doc_version,
+            "status": row.status,
+            "content_sha256": row.content_sha256,
+            "approved_by": row.approved_by,
+            "created_by": row.created_by,
+            "created_at": row.created_at.isoformat(),
+        }
+        for row in rows
+    ]
+
+
+@router.post("/workspaces/{workspace_id}/knowledge-docs", response_model=KnowledgeDocOut)
+def create_knowledge_doc_route(
+    workspace_id: str,
+    payload: KnowledgeDocCreate,
+    db: Session = Depends(get_db),
+    actor: Actor = Depends(get_current_actor),
+):
+    require_workspace(db, workspace_id, actor.user_id, "action_write")
+    doc = create_knowledge_document(
+        db,
+        workspace_id=workspace_id,
+        title=payload.title,
+        section_label=payload.section_label,
+        content_text=payload.content_text,
+        actor_id=actor.user_id,
+    )
+    record_audit(
+        db,
+        actor.user_id,
+        "knowledge.created",
+        "knowledge_document",
+        workspace_id,
+        doc.id,
+        {"title": doc.title, "doc_version": doc.doc_version, "status": doc.status},
+    )
+    db.commit()
+    return {
+        "id": doc.id,
+        "workspace_id": doc.workspace_id,
+        "title": doc.title,
+        "section_label": doc.section_label,
+        "doc_version": doc.doc_version,
+        "status": doc.status,
+        "content_sha256": doc.content_sha256,
+        "approved_by": doc.approved_by,
+        "created_by": doc.created_by,
+        "created_at": doc.created_at.isoformat(),
+    }
+
+
+@router.post("/knowledge-docs/{doc_id}/approve", response_model=KnowledgeDocOut)
+def approve_knowledge_doc_route(doc_id: str, db: Session = Depends(get_db), actor: Actor = Depends(get_current_actor)):
+    doc = db.get(KnowledgeDocument, doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="Knowledge document not found")
+    require_workspace(db, doc.workspace_id, actor.user_id, "action_write")
+    doc.status = "approved"
+    doc.approved_by = actor.user_id
+    record_audit(
+        db,
+        actor.user_id,
+        "knowledge.approved",
+        "knowledge_document",
+        doc.workspace_id,
+        doc.id,
+        {"title": doc.title, "doc_version": doc.doc_version},
+    )
+    db.commit()
+    return {
+        "id": doc.id,
+        "workspace_id": doc.workspace_id,
+        "title": doc.title,
+        "section_label": doc.section_label,
+        "doc_version": doc.doc_version,
+        "status": doc.status,
+        "content_sha256": doc.content_sha256,
+        "approved_by": doc.approved_by,
+        "created_by": doc.created_by,
+        "created_at": doc.created_at.isoformat(),
+    }
+
+
+@router.get("/workspaces/{workspace_id}/knowledge-docs/search", response_model=list[KnowledgeSearchHit])
+def search_knowledge_docs_route(
+    workspace_id: str,
+    q: str = Query(..., min_length=1, max_length=200),
+    db: Session = Depends(get_db),
+    actor: Actor = Depends(get_current_actor),
+):
+    require_workspace(db, workspace_id, actor.user_id, "read")
+    return search_approved_knowledge(db, workspace_id=workspace_id, query=q, limit=5)
+
+
 @router.post("/simulation/run")
 def run_simulation(payload: ScenarioRunRequest, db: Session = Depends(get_db), actor: Actor = Depends(get_current_actor)):
     if not settings.FEATURE_SCENARIO_SIMULATION:
@@ -1899,6 +2040,7 @@ def ai_ask(payload: AiAskRequest, db: Session = Depends(get_db), actor: Actor = 
         actor_id=actor.user_id,
         dq_report=dq_report,
         thread_id=thread_id,
+        db=db,
     )
 
     thread_status = (

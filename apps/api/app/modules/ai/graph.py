@@ -26,6 +26,7 @@ from app.modules.ai.tools import (
     get_dataset_profile,
     get_kpi_summary,
     get_process_variants,
+    search_approved_runbooks,
 )
 from app.modules.improvements.service import build_history_entry
 from app.services.audit import record_audit
@@ -135,6 +136,7 @@ def _build_compiled_graph(
     events: pd.DataFrame,
     run_result: dict[str, Any],
     dq_report: dict[str, Any] | None,
+    db: Session | None = None,
 ):
     tracer = get_tracer("opstrail.ai.langgraph")
 
@@ -227,6 +229,8 @@ def _build_compiled_graph(
             intent = "cohort_compare"
         elif "bottleneck" in q_lower or "transition" in q_lower or "longest wait" in q_lower:
             intent = "bottleneck"
+        elif any(k in q_lower for k in ("runbook", "sop", "playbook", "procedure", "guideline", "knowledge", "policy")):
+            intent = "knowledge_sop"
         elif "variant" in q_lower:
             intent = "variant"
         else:
@@ -373,6 +377,37 @@ def _build_compiled_graph(
                     evidence_refs.extend(top["sample_case_refs"])
                 else:
                     answer_parts.append("No variants computed.")
+
+            elif intent == "knowledge_sop":
+                assert "search_approved_runbooks" in TOOL_ALLOWLIST
+                ws_id = str(state.get("workspace_id", "")).strip()
+                q_text = str(state.get("question", "")).strip()
+                if db is not None and ws_id:
+                    kb = search_approved_runbooks(db, workspace_id=ws_id, query=q_text, limit=3)
+                    tool_calls.append({"tool": "search_approved_runbooks", "workspace_id": ws_id})
+                    tool_outputs["knowledge_docs"] = kb
+                    hits = kb.get("hits", [])
+                    if hits:
+                        top = hits[0]
+                        excerpt_clean = (
+                            str(top["untrusted_excerpt"])
+                            .replace("<untrusted_event_data>", "")
+                            .replace("</untrusted_event_data>", "")
+                        )
+                        answer_parts.append(
+                            f"Approved workspace runbooks matched ({len(hits)} document(s)): "
+                            f"{top['citation']} '{top['title']}' ({top['section_label']} v{top['doc_version']}): {excerpt_clean}"
+                        )
+                        evidence_refs.extend([h["citation"] for h in hits])
+                        limitations.append(
+                            "Runbook excerpts come only from explicitly approved documents in this workspace and never override deterministic analytics."
+                        )
+                    else:
+                        answer_parts.append(
+                            "No approved workspace runbooks or SOPs matched this query. Draft documents remain excluded until approved."
+                        )
+                else:
+                    answer_parts.append("Knowledge retrieval unavailable without active workspace database context.")
 
             else:
                 assert "get_kpi_summary" in TOOL_ALLOWLIST
@@ -531,9 +566,10 @@ def execute_analyst_graph(
     actor_id: str = "",
     dq_report: dict[str, Any] | None = None,
     thread_id: str | None = None,
+    db: Session | None = None,
 ) -> dict[str, Any]:
     """Execute the single controlled LangGraph analyst workflow and return structured output."""
-    graph = _build_compiled_graph(events=events, run_result=run_result, dq_report=dq_report)
+    graph = _build_compiled_graph(events=events, run_result=run_result, dq_report=dq_report, db=db)
     tid = thread_id or f"thread-{run_id}"
     final_state = graph.invoke(
         {

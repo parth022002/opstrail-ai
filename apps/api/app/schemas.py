@@ -372,3 +372,32 @@ class ReportExportOut(BaseModel):
     export_type: str
     download_url: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class KnowledgeDocCreate(BaseModel):
+    title: str = Field(..., min_length=3, max_length=200)
+    section_label: str = Field(default="General Runbook", min_length=2, max_length=120)
+    content_text: str = Field(..., min_length=10, max_length=40000)
+
+
+class KnowledgeDocOut(BaseModel):
+    id: str
+    workspace_id: str
+    title: str
+    section_label: str
+    doc_version: int
+    status: str
+    content_sha256: str
+    approved_by: str | None = None
+    created_by: str
+    created_at: str
+
+
+class KnowledgeSearchHit(BaseModel):
+    doc_id: str
+    citation: str
+    title: str
+    section_label: str
+    doc_version: int
+    score: float
+    excerpt: str

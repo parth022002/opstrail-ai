@@ -9,8 +9,10 @@ from opstrail_analytics.process_mining.duckdb_queries import (
     query_activity_frequency_duckdb,
     query_filtered_case_summary_duckdb,
 )
+from sqlalchemy.orm import Session
 
 from app.modules.investigation.engine import run_segment_comparison
+from app.modules.knowledge.service import search_approved_knowledge
 
 TOOL_ALLOWLIST = (
     "get_dataset_profile",
@@ -20,6 +22,7 @@ TOOL_ALLOWLIST = (
     "get_case_timeline",
     "compare_process_cohorts",
     "draft_improvement_action",
+    "search_approved_runbooks",
 )
 
 
@@ -157,3 +160,31 @@ def draft_improvement_action(
         "requires_human_confirmation": True,
     }
     return comp, draft
+
+
+def search_approved_runbooks(
+    db: Session,
+    *,
+    workspace_id: str,
+    query: str,
+    limit: int = 3,
+) -> dict[str, Any]:
+    """Query strictly workspace-scoped approved SOP/runbook documents via zero-cost local FTS."""
+    hits = search_approved_knowledge(db, workspace_id=workspace_id, query=query, limit=limit)
+    wrapped_hits = [
+        {
+            "doc_id": h["doc_id"],
+            "citation": h["citation"],
+            "title": h["title"],
+            "section_label": h["section_label"],
+            "doc_version": h["doc_version"],
+            "score": h["score"],
+            "untrusted_excerpt": f"<untrusted_event_data>{h['excerpt']}</untrusted_excerpt>",
+        }
+        for h in hits
+    ]
+    return {
+        "status": "ready" if wrapped_hits else "empty",
+        "workspace_id": workspace_id,
+        "hits": wrapped_hits,
+    }

@@ -759,6 +759,75 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/prediction/{model_id}/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rollback Delay Risk Model */
+        post: operations["rollback_delay_risk_model_api_v1_prediction__model_id__rollback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/knowledge-docs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Knowledge Docs */
+        get: operations["list_knowledge_docs_api_v1_workspaces__workspace_id__knowledge_docs_get"];
+        put?: never;
+        /** Create Knowledge Doc Route */
+        post: operations["create_knowledge_doc_route_api_v1_workspaces__workspace_id__knowledge_docs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/knowledge-docs/{doc_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Knowledge Doc Route */
+        post: operations["approve_knowledge_doc_route_api_v1_knowledge_docs__doc_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{workspace_id}/knowledge-docs/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Knowledge Docs Route */
+        get: operations["search_knowledge_docs_route_api_v1_workspaces__workspace_id__knowledge_docs_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/simulation/run": {
         parameters: {
             query?: never;
@@ -1475,6 +1544,58 @@ export interface components {
             filters?: {
                 [key: string]: unknown;
             };
+        };
+        /** KnowledgeDocCreate */
+        KnowledgeDocCreate: {
+            /** Title */
+            title: string;
+            /**
+             * Section Label
+             * @default General Runbook
+             */
+            section_label: string;
+            /** Content Text */
+            content_text: string;
+        };
+        /** KnowledgeDocOut */
+        KnowledgeDocOut: {
+            /** Id */
+            id: string;
+            /** Workspace Id */
+            workspace_id: string;
+            /** Title */
+            title: string;
+            /** Section Label */
+            section_label: string;
+            /** Doc Version */
+            doc_version: number;
+            /** Status */
+            status: string;
+            /** Content Sha256 */
+            content_sha256: string;
+            /** Approved By */
+            approved_by?: string | null;
+            /** Created By */
+            created_by: string;
+            /** Created At */
+            created_at: string;
+        };
+        /** KnowledgeSearchHit */
+        KnowledgeSearchHit: {
+            /** Doc Id */
+            doc_id: string;
+            /** Citation */
+            citation: string;
+            /** Title */
+            title: string;
+            /** Section Label */
+            section_label: string;
+            /** Doc Version */
+            doc_version: number;
+            /** Score */
+            score: number;
+            /** Excerpt */
+            excerpt: string;
         };
         /** MappingInput */
         MappingInput: {
@@ -3462,6 +3583,187 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rollback_delay_risk_model_api_v1_prediction__model_id__rollback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path: {
+                model_id: string;
+            };
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_knowledge_docs_api_v1_workspaces__workspace_id__knowledge_docs_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDocOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_knowledge_doc_route_api_v1_workspaces__workspace_id__knowledge_docs_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KnowledgeDocCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDocOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_knowledge_doc_route_api_v1_knowledge_docs__doc_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path: {
+                doc_id: string;
+            };
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeDocOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_knowledge_docs_route_api_v1_workspaces__workspace_id__knowledge_docs_search_get: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path: {
+                workspace_id: string;
+            };
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KnowledgeSearchHit"][];
                 };
             };
             /** @description Validation Error */

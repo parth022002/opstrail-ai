@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
+from sqlalchemy.orm import Session
 
 from app.modules.ai.graph import execute_analyst_graph
 
@@ -20,6 +21,7 @@ def ask_ai_analyst(
     actor_id: str = "",
     dq_report: dict | None = None,
     thread_id: str | None = None,
+    db: Session | None = None,
 ) -> dict[str, Any]:
     """Run controlled LangGraph AI Analyst workflow returning strictly verified outputs."""
     return execute_analyst_graph(
@@ -32,4 +34,5 @@ def ask_ai_analyst(
         actor_id=actor_id,
         dq_report=dq_report,
         thread_id=thread_id,
+        db=db,
     )

@@ -24,6 +24,10 @@ services:
         value: "true"
       - key: FEATURE_AI_ANALYST
         value: "true"
+      - key: FEATURE_DELAY_RISK
+        value: "true"
+      - key: FEATURE_SCENARIO_SIMULATION
+        value: "true"
       - key: AI_PROVIDER
         value: groq
       - key: AI_FALLBACK_ORDER

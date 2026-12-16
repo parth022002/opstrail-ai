@@ -14,7 +14,7 @@ OpsTrail AI transforms IT incident and service-operations event logs (CSV / XES)
 | Layer | Implementation |
 |---|---|
 | **Frontend** | **Angular 21 + TypeScript strict mode** (`frontend-angular/`): standalone components, lazy routes, Signals, RxJS, Typed Reactive Forms, Angular Material/CDK themed with OpsTrail tokens, lazy-loaded Plotly.js, OpenAPI-generated client types (`openapi-typescript`) |
-| **API & Modular Monolith** | Python, **FastAPI**, Pydantic v2, SQLAlchemy 2, Alembic (`apps/api/`, migrations `0001`–`0004`), Cost Guard validator, correlation IDs, `Idempotency-Key`, optimistic concurrency, OpenTelemetry local spans (`traces/otel-spans.jsonl`) |
+| **API & Modular Monolith** | Python, **FastAPI**, Pydantic v2, SQLAlchemy 2, Alembic (`apps/api/`, migrations `0001`–`0005`), Cost Guard validator, correlation IDs, `Idempotency-Key`, optimistic concurrency, OpenTelemetry local spans (`traces/otel-spans.jsonl`), gated `scikit-learn` Prediction + `simpy` Simulation + approved-only SOP Knowledge retrieval |
 | **Analytics Package** | Standalone **`analytics/opstrail_analytics/`** using **Pandera** structural/domain DataFrame validation, **DuckDB** parameterized SQL over Parquet (with `.csv.gz` fallback), and pure **`defusedxml`** IEEE 1849 XES ingestion (zero AGPL dependencies) |
 | **Optional Local AI** | Single controlled **LangGraph** state graph (`authorize -> classify -> tools -> verify -> prepare_action`) with relational human-approval checkpoints (`ai_approval_threads`) and loopback **Ollama** (`qwen3:4b` candidate, zero cloud fallback) |
 | **Background Worker** | **Celery + Redis** (plus optional `--profile valkey` `BSD-3-Clause` broker alternative) with PostgreSQL authoritative job state |

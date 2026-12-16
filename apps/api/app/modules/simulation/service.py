@@ -199,6 +199,8 @@ def run_scenario_simulation(
                 "ping_pong_reduction_pct": ping_pong_reduction_pct,
                 "arrival_multiplier": arrival_multiplier,
                 "service_speedup_pct": service_speedup_pct,
+                "sim_horizon_hours": 720.0,
+                "seeds": [101, 202, 303, 404, 505],
             },
         },
         "assumptions": [

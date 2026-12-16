@@ -33,6 +33,11 @@ export type AiAskResponse = ApiSchemas['AiAskResponse'];
 export type AiThreadOut = ApiSchemas['AiThreadOut'];
 export type AiApprovalDecisionRequest = ApiSchemas['AiApprovalDecisionRequest'];
 export type AiDecisionOut = ApiSchemas['AiDecisionOut'];
+export type DelayRiskTrainRequest = ApiSchemas['DelayRiskTrainRequest'];
+export type ScenarioRunRequest = ApiSchemas['ScenarioRunRequest'];
+export type KnowledgeDocCreate = ApiSchemas['KnowledgeDocCreate'];
+export type KnowledgeDocOut = ApiSchemas['KnowledgeDocOut'];
+export type KnowledgeSearchHit = ApiSchemas['KnowledgeSearchHit'];
 
 @Injectable({ providedIn: 'root' })
 export class OpsTrailApiService {
@@ -281,8 +286,37 @@ export class OpsTrailApiService {
     return this.http.get<Record<string, unknown>>(`${this.base}/analysis-runs/${runId}/prediction`);
   }
 
+  trainPrediction(payload: DelayRiskTrainRequest): Observable<Record<string, unknown>> {
+    return this.http.post<Record<string, unknown>>(`${this.base}/prediction/train`, payload);
+  }
+
+  rollbackPrediction(modelId: string): Observable<Record<string, unknown>> {
+    return this.http.post<Record<string, unknown>>(`${this.base}/prediction/${modelId}/rollback`, {});
+  }
+
+  runSimulation(payload: ScenarioRunRequest): Observable<Record<string, unknown>> {
+    return this.http.post<Record<string, unknown>>(`${this.base}/simulation/run`, payload);
+  }
+
   listSimulations(runId: string): Observable<Record<string, unknown>[]> {
     return this.http.get<Record<string, unknown>[]>(`${this.base}/analysis-runs/${runId}/simulations`);
+  }
+
+  listKnowledgeDocs(workspaceId: string): Observable<KnowledgeDocOut[]> {
+    return this.http.get<KnowledgeDocOut[]>(`${this.base}/workspaces/${workspaceId}/knowledge-docs`);
+  }
+
+  createKnowledgeDoc(workspaceId: string, payload: KnowledgeDocCreate): Observable<KnowledgeDocOut> {
+    return this.http.post<KnowledgeDocOut>(`${this.base}/workspaces/${workspaceId}/knowledge-docs`, payload);
+  }
+
+  approveKnowledgeDoc(docId: string): Observable<KnowledgeDocOut> {
+    return this.http.post<KnowledgeDocOut>(`${this.base}/knowledge-docs/${docId}/approve`, {});
+  }
+
+  searchKnowledgeDocs(workspaceId: string, query: string): Observable<KnowledgeSearchHit[]> {
+    const params = new HttpParams().set('q', query);
+    return this.http.get<KnowledgeSearchHit[]>(`${this.base}/workspaces/${workspaceId}/knowledge-docs/search`, { params });
   }
 
   getAiStatus(): Observable<AiStatusResponse> {

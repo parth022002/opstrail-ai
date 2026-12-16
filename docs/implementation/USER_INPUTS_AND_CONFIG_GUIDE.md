@@ -51,7 +51,7 @@ Use unique values for `CASE_ID_HMAC_KEY`, `SESSION_SECRET_KEY`, `DOWNLOAD_SIGNIN
 ## 4. Optional Domain Data & Branding Inputs You Can Supply Later
 
 1. **Additional Showcase Datasets:** Clean/anonymized multi-variant event logs (`data/samples/`) — include `due_at`, `priority`, `sla_policy_id`, `calendar_id`, `lifecycle` (`start`/`complete`), and `activity_instance_id` to unlock all SLA & processing-time metrics.
-2. **Clean SOPs / Runbooks:** Markdown runbooks free of PII/credentials if you want optional Phase 6 `pgvector` SOP retrieval added later.
+2. **Clean SOPs / Runbooks:** Upload & approve workspace SOPs/runbooks directly in the **Risk & Copilot** screen (`/app/risk-scenarios` -> **Approved SOP & Runbook Library**), which feeds the zero-cost `search_approved_runbooks` LangGraph tool with automatic PII redaction.
 3. **Portfolio Contact Links:** Personal email/LinkedIn/portfolio URL to display inside the `/contact` and `/about` pages (currently referencing `https://github.com/parth022002/opstrail-ai`).
 
 ---
