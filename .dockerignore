@@ -1,8 +1,12 @@
 **/__pycache__
+**/*.egg-info
 **/.pytest_cache
+**/.ruff_cache
 **/.venv
 **/node_modules
-**/.next
+frontend-angular/dist
+frontend-angular/test-results
 .env
 .git
 .local-data
+**/data/private

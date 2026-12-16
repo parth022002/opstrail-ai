@@ -3,10 +3,10 @@
 FastAPI modular monolith + Celery worker. Run via root Docker Compose for the intended local setup.
 
 ```bash
-pip install -e ".[dev,xes]"
+pip install -e ".[dev]"
 alembic upgrade head
 uvicorn app.main:app --reload
 celery -A app.jobs.celery_app.celery_app worker --loglevel=INFO
 ```
 
-Only `AUTH_MODE=dev_token` is implemented here, and only when `APP_ENV=development`. Production auth is intentionally not stubbed with a permissive fallback.
+Development authentication supports `AUTH_MODE=dev_session` (cookie session for staging/showcase) and `AUTH_MODE=dev_token` (`APP_ENV=development` only). Production mode fails closed without configured `oidc_jwks`.

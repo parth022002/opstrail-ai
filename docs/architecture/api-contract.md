@@ -19,4 +19,5 @@ The authoritative OpenAPI 3.1 contract is exported to [`contracts/openapi/openap
 - `POST /investigations`, `GET /analysis-runs/{id}/investigation-candidates`, `GET /analysis-runs/{id}/findings`, `GET /findings/{id}`, `POST /findings`
 - `POST/GET /improvement-actions`, `PATCH /improvement-actions/{id}`, `POST /intervention-reviews`
 - `POST/GET /reports`, `GET /reports/{id}/download?token=...` (HMAC-signed download URL)
-- P1-Gated (`403` when `FEATURE_* = false`): `POST /prediction/train`, `GET /analysis-runs/{id}/prediction`, `POST /simulation/run`, `GET /analysis-runs/{id}/simulations`, `POST /ai/ask`, `POST /ai/benchmark`.
+- `POST /assistant/ask` (Agentic RAG Project Guide + workspace-scoped approved SOP retrieval), `POST/GET /workspaces/{id}/knowledge-docs`, `POST /knowledge-docs/{id}/approve`, `GET /workspaces/{id}/knowledge-docs/search`
+- P1-Gated (`403` when `FEATURE_* = false`): `POST /prediction/train`, `GET /analysis-runs/{id}/prediction`, `POST /prediction/{id}/rollback`, `POST /simulation/run`, `GET /analysis-runs/{id}/simulations`, `GET /ai/status`, `POST /ai/ask`, `POST /ai/threads/{id}/approve`, `POST /ai/benchmark`.

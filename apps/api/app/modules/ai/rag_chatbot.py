@@ -496,7 +496,7 @@ def _build_guide_graph(*, db: Session | None = None):
         passes = int(state.get("retrieval_passes") or 1)
         hits = list(state.get("hits") or [])
         trace = list(state.get("retrieval_trace") or [])
-        strong_hits = [h for h in hits if float(h.get("score", 0.0)) >= 0.18]
+        strong_hits = [h for h in hits if float(h.get("score", 0.0)) >= 0.22]
 
         if passes < 2 and len(strong_hits) < 2:
             rewritten = _expand_query_with_synonyms(str(state.get("question") or ""))

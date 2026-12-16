@@ -37,9 +37,10 @@ OpsTrail Code/
 ├── data/samples/              # Synthetic IT incident CSV fixtures only (zero customer data)
 ├── docs/
 │   ├── ai/                    # LangGraph architecture & evaluation plan
-│   ├── architecture/          # Baseline, target architecture & ADRs (ADR-010..013)
-│   ├── implementation/        # Phase plan, zero-cost setup & User Inputs/Config Guide
-│   ├── licensing/             # THIRD_PARTY_NOTICES.md + license-inventory.json
+│   ├── architecture/          # Baseline, target architecture, API contract & ADRs (ADR-001..014)
+│   ├── diagrams/              # Editable SVG architecture & user journey diagrams
+│   ├── implementation/        # Phase plan, zero-cost setup, free deployment & config guides
+│   ├── licensing/             # THIRD_PARTY_NOTICES.md + license & package inventories
 │   └── security/              # AI Threat Model & Data Handling policy
 ├── docker-compose.yml
 └── README.md
