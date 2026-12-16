@@ -35,7 +35,7 @@ git push -u origin main
 ## 3. Step 2 — Deploy FastAPI Backend on Render (Free Tier)
 
 1. Go to [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint** → select `parth022002/opstrail-ai`.
-2. Render reads [`render.yaml`](../../render.yaml) automatically.
+2. Render reads [`render.yaml`](../../render.yaml) automatically. You can also copy/paste from [`.env.render.example`](../../.env.render.example) using Render's **Add from .env** button.
 3. Supply these environment variables in the Render Environment tab (**never** put secrets in Git):
    - `DATABASE_URL`: **Pooled** (`-pooler`) PostgreSQL URL from **Neon** (backend automatically switches `postgresql://` -> `postgresql+psycopg://` and disables conflicting PgBouncer prepared statements)
    - `DIRECT_DATABASE_URL`: **Unpooled** (direct) PostgreSQL URL from **Neon** used cleanly by `alembic upgrade head`
