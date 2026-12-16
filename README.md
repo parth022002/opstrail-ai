@@ -269,6 +269,7 @@ npx ng build --configuration=production
 
 ## 9. Authoritative Project Documentation
 
+- **Full POC Project Report:** [`docs/POC_PROJECT_REPORT.md`](docs/POC_PROJECT_REPORT.md) *(Problem statement, solution design, KPI dictionary, screenshots, verification evidence & roadmap)*
 - **Architecture & Decisions:** [`docs/architecture/target-architecture.md`](docs/architecture/target-architecture.md) · [`docs/architecture/implementation-baseline.md`](docs/architecture/implementation-baseline.md) · [`docs/architecture/api-contract.md`](docs/architecture/api-contract.md) · [`ADR-001`–`ADR-014`](docs/architecture/decisions/)
 - **AI & Evaluation:** [`docs/ai/agent-architecture.md`](docs/ai/agent-architecture.md) · [`docs/ai/evaluation-plan.md`](docs/ai/evaluation-plan.md)
 - **Deployment & Configuration:** [`docs/implementation/local-zero-cost-setup.md`](docs/implementation/local-zero-cost-setup.md) · [`docs/implementation/FREE_DEPLOYMENT_GUIDE.md`](docs/implementation/FREE_DEPLOYMENT_GUIDE.md) · [`docs/implementation/USER_INPUTS_AND_CONFIG_GUIDE.md`](docs/implementation/USER_INPUTS_AND_CONFIG_GUIDE.md)
