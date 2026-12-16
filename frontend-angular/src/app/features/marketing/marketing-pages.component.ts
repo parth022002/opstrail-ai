@@ -46,15 +46,11 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
               <stop offset="100%" stop-color="#9D7BFF" />
             </linearGradient>
           </defs>
-
-          <!-- Animated flow paths -->
           <path d="M 110 74 C 165 74, 175 74, 224 74" stroke="#18D2EA" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
           <path d="M 284 96 C 284 140, 210 148, 175 182" stroke="#2CEAA3" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
           <path d="M 205 204 C 265 204, 285 204, 338 204" stroke="#9D7BFF" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
-          <!-- Rework feedback loop -->
           <path d="M 135 182 C 95 142, 185 112, 232 94" stroke="#FF9F43" stroke-width="2" stroke-dasharray="4 5" stroke-opacity="0.9" />
 
-          <!-- Nodes adapt seamlessly between dark and light themes -->
           <rect x="20" y="48" width="94" height="52" rx="12" [attr.fill]="themeSvc.theme() === 'light' ? '#FFFFFF' : '#0B1026'" stroke="url(#otNodeBorder)" stroke-width="1.8" />
           <text x="67" y="71" [attr.fill]="themeSvc.theme() === 'light' ? '#0A1633' : '#F3F7FF'" font-size="11.5" font-weight="600" text-anchor="middle">Ingest</text>
           <text x="67" y="87" [attr.fill]="themeSvc.theme() === 'light' ? '#485C80' : '#9BB5E0'" font-size="9.5" text-anchor="middle">Quarantine</text>
@@ -80,66 +76,40 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
       </aside>
     </section>
 
-    <!-- 5-Stage Telemetry Pipeline Strip with Authored Symbols -->
-    <section class="ot-pipeline-strip" aria-label="End-to-end intelligence pipeline">
-      <div class="ot-pipe-step">
-        <ot-icon name="upload-cloud" [size]="18" />
-        <div>
-          <strong>Ingest &amp; Sniff</strong>
-          <span>CSV, XLSX, Parquet, JSON, XES</span>
-        </div>
-      </div>
-      <div class="ot-pipe-step">
-        <ot-icon name="shield-check" [size]="18" />
-        <div>
-          <strong>Quarantine &amp; Pandera</strong>
-          <span>Schema + XXE/Macro guards</span>
-        </div>
-      </div>
-      <div class="ot-pipe-step">
-        <ot-icon name="activity-pulse" [size]="18" />
-        <div>
-          <strong>Process Discovery</strong>
-          <span>DFG, variants &amp; loops</span>
-        </div>
-      </div>
-      <div class="ot-pipe-step">
-        <ot-icon name="target" [size]="18" />
-        <div>
-          <strong>Evidence Register</strong>
-          <span>Actions &amp; signed exports</span>
-        </div>
-      </div>
-      <div class="ot-pipe-step">
-        <ot-icon name="cpu-spark" [size]="18" />
-        <div>
-          <strong>LangGraph &amp; RAG</strong>
-          <span>Ollama / BYOK + approvals</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="ot-pillars" aria-label="Platform capabilities">
-      <article class="ot-glass-card">
+    <!-- Bento Showcase Grid (Asymmetric Architecture Layout) -->
+    <section class="ot-bento" aria-label="Platform architecture showcase">
+      <article class="ot-bento-card ot-bento-wide">
         <div class="ot-pillar-badge ot-badge-jade">
           <ot-icon name="shield-check" [size]="22" />
         </div>
-        <h2>Quarantine-to-Approved Ingestion</h2>
-        <p>Server-generated keys, per-format magic sniffing, XXE-safe XML/XLSX checks, column/row bounds, and immutable dataset versions.</p>
+        <h2>Universal Quarantine Ingestion</h2>
+        <p>
+          Server-generated keys, per-format magic sniffing, XXE-safe XML/XLSX checks, macro blocking, column/row bounds, and immutable dataset versions before analytics ever touches a file.
+        </p>
+        <div class="ot-format-pills">
+          <span class="ot-mono">CSV / TSV</span>
+          <span class="ot-mono">Excel .XLSX</span>
+          <span class="ot-mono">Parquet</span>
+          <span class="ot-mono">JSON / JSONL</span>
+          <span class="ot-mono">IEEE XES / XML</span>
+          <span class="ot-mono">YAML / LOG / .GZ</span>
+        </div>
       </article>
-      <article class="ot-glass-card">
+
+      <article class="ot-bento-card">
         <div class="ot-pillar-badge ot-badge-cyan">
           <ot-icon name="activity-pulse" [size]="22" />
         </div>
-        <h2>Reproducible Analytics</h2>
-        <p>Versioned <code class="ot-mono">opstrail-analytics</code> &amp; DuckDB queries with deterministic tie-breakers, open-case protection, and full lineage.</p>
+        <h2>DuckDB + Pandera Core</h2>
+        <p>Versioned <code class="ot-mono">opstrail-analytics</code> computes M01–M17 KPIs with deterministic tie-breakers and full case lineage.</p>
       </article>
-      <article class="ot-glass-card">
+
+      <article class="ot-bento-card">
         <div class="ot-pillar-badge ot-badge-iris">
           <ot-icon name="cpu-spark" [size]="22" />
         </div>
-        <h2>Gated AI, Prediction &amp; RAG</h2>
-        <p>Delay-risk prediction, SimPy queue simulation, LangGraph tool-grounded AI Analyst, and Agentic RAG project guide with explicit governance.</p>
+        <h2>LangGraph AI &amp; SimPy</h2>
+        <p>Tool-grounded Copilot, chronological delay-risk proxy/SLA models, 5-seed queue simulations, and Agentic RAG project guidance.</p>
       </article>
     </section>
   `,
@@ -149,172 +119,82 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 2.25rem;
       align-items: center;
-      padding: 1.25rem 0 2.25rem;
+      padding: 1rem 0 2.5rem;
     }
     h1 {
-      font-size: clamp(2.2rem, 4.6vw, 3.55rem);
+      font-size: clamp(2.2rem, 4.6vw, 3.5rem);
       line-height: 1.07;
-      margin: 0 0 1.1rem;
+      margin: 0 0 1rem;
       color: var(--ot-mkt-ink);
-      letter-spacing: -0.03em;
     }
-    .ot-lead {
-      font-size: 1.08rem;
-      line-height: 1.65;
-      color: var(--ot-mkt-ink-soft);
-      margin: 0 0 1.75rem;
-      max-width: 62ch;
-    }
+    .ot-lead { font-size: 1.06rem; line-height: 1.65; color: var(--ot-mkt-ink-soft); margin: 0 0 1.65rem; max-width: 60ch; }
     .ot-cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .ot-btn-primary, .ot-btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none;
+    }
     .ot-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       background: linear-gradient(100deg, #2CEAA3, #18D2EA, #9D7BFF);
       color: #050919;
-      padding: 0.82rem 1.45rem;
-      border-radius: 999px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 8px 24px rgba(44, 234, 163, 0.25);
-      transition: transform 160ms ease, filter 160ms ease;
+      box-shadow: 0 8px 24px rgba(44, 234, 163, 0.24);
     }
-    .ot-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .ot-btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      border: 1px solid var(--ot-mkt-card-border);
-      background: var(--ot-mkt-card);
-      color: var(--ot-mkt-ink);
-      padding: 0.82rem 1.45rem;
-      border-radius: 999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: border-color 160ms ease, transform 160ms ease;
-    }
-    .ot-btn-ghost:hover {
-      border-color: var(--ot-jade-400);
-      transform: translateY(-1px);
-    }
-    .ot-cap-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1.55rem;
-    }
+    .ot-btn-ghost { border: 1px solid var(--ot-mkt-card-border); background: var(--ot-mkt-card); color: var(--ot-mkt-ink); font-weight: 600; }
+    .ot-cap-strip { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
     .ot-cap-strip span {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ot-mkt-accent);
-      background: var(--ot-mkt-card);
-      border: 1px solid var(--ot-mkt-card-border);
-      padding: 0.36rem 0.8rem;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--ot-mkt-accent);
+      background: var(--ot-mkt-card); border: 1px solid var(--ot-mkt-card-border);
+      padding: 0.35rem 0.8rem; border-radius: 999px;
     }
     .ot-hero-visual {
-      background: var(--ot-mkt-card);
-      border: 1px solid var(--ot-mkt-card-border);
-      border-radius: 16px;
-      padding: 1rem 1.1rem;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 44px rgba(2, 6, 22, 0.28);
+      background: var(--ot-mkt-card); border: 1px solid var(--ot-mkt-card-border);
+      border-radius: 16px; padding: 1rem 1.1rem; backdrop-filter: blur(14px);
     }
-    .ot-vis-light {
-      box-shadow: 0 14px 36px rgba(10, 22, 51, 0.08);
-    }
-    .ot-vis-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.5rem;
-    }
+    .ot-vis-head, .ot-vis-foot { display: flex; justify-content: space-between; align-items: center; }
+    .ot-vis-head { margin-bottom: 0.5rem; }
     .ot-vis-title { font-size: 0.82rem; font-weight: 600; color: var(--ot-mkt-ink); }
     .ot-vis-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ot-mkt-accent);
-      background: rgba(44, 234, 163, 0.14);
-      border: 1px solid rgba(44, 234, 163, 0.35);
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; color: var(--ot-mkt-accent);
+      background: rgba(44, 234, 163, 0.14); border: 1px solid rgba(44, 234, 163, 0.35);
+      padding: 0.18rem 0.55rem; border-radius: 999px;
     }
     .ot-hero-svg { width: 100%; height: auto; display: block; }
     .ot-edge-anim { animation: otEdgeScroll 9s linear infinite; }
     .ot-packet { animation: otPacketPulse 2.8s ease-in-out infinite; }
     @keyframes otEdgeScroll { to { stroke-dashoffset: -72; } }
-    @keyframes otPacketPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-    .ot-vis-foot {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 0.5rem;
-      font-size: 0.72rem;
-      color: var(--ot-mkt-ink-muted);
-    }
-    .ot-pipeline-strip {
+    @keyframes otPacketPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .ot-vis-foot { margin-top: 0.5rem; font-size: 0.72rem; color: var(--ot-mkt-ink-muted); }
+
+    .ot-bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.75rem;
-      margin: 0.5rem 0 1.4rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
     }
-    .ot-pipe-step {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      background: var(--ot-mkt-card);
-      border: 1px solid var(--ot-mkt-card-border);
-      border-radius: 12px;
-      padding: 0.75rem 0.9rem;
-      color: var(--ot-mkt-accent);
-      transition: transform 160ms ease, border-color 160ms ease;
-    }
-    .ot-pipe-step:hover {
-      transform: translateY(-2px);
-      border-color: var(--ot-cyan-400);
-    }
-    .ot-pipe-step div { display: flex; flex-direction: column; gap: 0.12rem; }
-    .ot-pipe-step strong { color: var(--ot-mkt-ink); font-size: 0.84rem; }
-    .ot-pipe-step span { color: var(--ot-mkt-ink-muted); font-size: 0.74rem; }
-    .ot-pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.1rem;
-      margin-top: 0.5rem;
-    }
-    .ot-glass-card {
+    .ot-bento-wide { grid-column: 1 / -1; }
+    .ot-bento-card {
       background: var(--ot-mkt-card);
       border: 1px solid var(--ot-mkt-card-border);
       border-radius: 16px;
-      padding: 1.35rem;
+      padding: 1.45rem;
       backdrop-filter: blur(10px);
-      transition: transform 180ms ease, border-color 180ms ease;
     }
-    .ot-glass-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ot-jade-400);
-    }
+    .ot-bento-card h2 { margin: 0 0 0.45rem; color: var(--ot-mkt-ink); font-size: 1.15rem; }
+    .ot-bento-card p { margin: 0; color: var(--ot-mkt-ink-soft); font-size: 0.93rem; line-height: 1.55; }
     .ot-pillar-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      margin-bottom: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px; margin-bottom: 0.8rem;
     }
     .ot-badge-jade { background: rgba(44, 234, 163, 0.16); color: #2CEAA3; border: 1px solid rgba(44, 234, 163, 0.34); }
     .ot-badge-cyan { background: rgba(24, 210, 234, 0.16); color: #18D2EA; border: 1px solid rgba(24, 210, 234, 0.34); }
     .ot-badge-iris { background: rgba(157, 123, 255, 0.16); color: #9D7BFF; border: 1px solid rgba(157, 123, 255, 0.34); }
-    .ot-glass-card h2 { margin: 0 0 0.45rem; color: var(--ot-mkt-ink); font-size: 1.12rem; }
-    .ot-glass-card p { margin: 0; color: var(--ot-mkt-ink-soft); font-size: 0.92rem; line-height: 1.55; }
+    .ot-format-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
+    .ot-format-pills span {
+      font-size: 0.75rem; font-weight: 600; color: var(--ot-mkt-ink);
+      background: rgba(44, 234, 163, 0.12); border: 1px solid var(--ot-mkt-card-border);
+      padding: 0.22rem 0.6rem; border-radius: 8px;
+    }
     @media (max-width: 920px) {
-      .ot-hero-grid { grid-template-columns: 1fr; }
+      .ot-hero-grid, .ot-bento { grid-template-columns: 1fr; }
     }
   `],
 })
@@ -352,7 +232,6 @@ export class LandingPageComponent {
       border: 1px solid var(--ot-mkt-card-border);
       border-radius: 14px;
       padding: 1.1rem;
-      backdrop-filter: blur(8px);
     }
     .ot-gloss-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ot-mkt-accent); font-weight: 600; }
     .ot-gloss-card h2 { margin: 0.4rem 0; color: var(--ot-mkt-ink); font-size: 1.02rem; }
@@ -429,20 +308,27 @@ const PAGE_CONTENT: Record<string, { title: string; subtitle: string; body: stri
 @Component({
   selector: 'ot-info-page',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, OpsTrailIconComponent],
   template: `
     <article class="ot-info">
+      <a routerLink="/" class="ot-back-link">&larr; Back to Overview</a>
       <h1>{{ title() }}</h1>
       <p class="ot-lead">{{ subtitle() }}</p>
       <div class="ot-dark-card">
         <p>{{ body() }}</p>
-        <p><a routerLink="/app" class="ot-link">Open Workspace &rarr;</a></p>
+        <p>
+          <a routerLink="/app" class="ot-link">
+            <span>Open Workspace</span>
+            <ot-icon name="arrow-right" [size]="15" />
+          </a>
+        </p>
       </div>
     </article>
   `,
   styles: [`
-    .ot-info { max-width: 840px; }
-    h1 { color: var(--ot-mkt-ink); }
+    .ot-info { max-width: 820px; }
+    .ot-back-link { color: var(--ot-mkt-accent); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    h1 { color: var(--ot-mkt-ink); margin-top: 0.75rem; }
     .ot-lead { color: var(--ot-mkt-ink-soft); font-size: 1.05rem; }
     .ot-dark-card {
       background: var(--ot-mkt-card);
@@ -451,9 +337,8 @@ const PAGE_CONTENT: Record<string, { title: string; subtitle: string; body: stri
       padding: 1.45rem;
       color: var(--ot-mkt-ink-soft);
       line-height: 1.65;
-      backdrop-filter: blur(10px);
     }
-    .ot-link { color: var(--ot-mkt-accent); font-weight: 700; text-decoration: none; }
+    .ot-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ot-mkt-accent); font-weight: 700; text-decoration: none; }
   `],
 })
 export class StaticInfoPageComponent implements OnInit {

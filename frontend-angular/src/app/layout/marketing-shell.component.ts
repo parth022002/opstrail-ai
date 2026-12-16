@@ -68,7 +68,7 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
               [attr.aria-label]="themeSvc.theme() === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'"
               (click)="themeSvc.toggle()"
             >
-              <ot-icon [name]="themeSvc.theme() === 'dark' ? 'sun' : 'moon'" [size]="16" />
+              <ot-icon [name]="themeSvc.theme() === 'dark' ? 'sun' : 'moon'" [size]="15" />
               <span>{{ themeSvc.theme() === 'dark' ? 'Light' : 'Dark' }}</span>
             </button>
             <a routerLink="/app" class="ot-cta-btn">Open Workspace</a>
@@ -81,20 +81,39 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       </main>
 
       <footer class="ot-mkt-footer">
-        <div class="ot-mkt-footer-inner">
-          <div>
-            <strong>OpsTrail AI</strong> — Trace Every Process. Improve Every Outcome.
-            <div class="ot-poc-notice">
-              Developed by Parth Ahuja &bull; All rights limited to the developer &bull; Proof of Concept (POC) only — not a final production project.
+        <div class="ot-footer-grid">
+          <div class="ot-footer-brand">
+            <ot-brand-logo [variant]="themeSvc.theme()" [compact]="true" />
+            <p class="ot-footer-tagline">
+              Trace Every Process. Improve Every Outcome. Local-first Process Intelligence with deterministic DuckDB metrics and human-governed LangGraph AI.
+            </p>
+            <div class="ot-footer-legal">
+              Developed by <strong>Parth Ahuja</strong> &bull; All rights limited to the developer &bull; Proof of Concept (POC) only — not a final production project.
             </div>
           </div>
-          <div class="ot-mkt-links">
+
+          <div class="ot-footer-col">
+            <h3>Platform</h3>
+            <a routerLink="/product">Platform Overview</a>
+            <a routerLink="/how-it-works">How It Works</a>
+            <a routerLink="/use-cases/it-service-desk">IT Service Desk</a>
+            <a routerLink="/app">Launch Workspace</a>
+          </div>
+
+          <div class="ot-footer-col">
+            <h3>Knowledge &amp; Data</h3>
+            <a routerLink="/resources/sample-analysis">Sample Analysis</a>
             <a routerLink="/resources/event-log-guide">Event Log Guide</a>
-            <a routerLink="/resources/metrics-glossary">Metrics Glossary</a>
-            <a routerLink="/about">About</a>
-            <a routerLink="/contact">Contact</a>
-            <a routerLink="/privacy">Privacy</a>
-            <a routerLink="/terms">Terms</a>
+            <a routerLink="/resources/metrics-glossary">Metrics (M01–M17)</a>
+            <a routerLink="/trust">Trust &amp; Security</a>
+          </div>
+
+          <div class="ot-footer-col">
+            <h3>Governance &amp; Creator</h3>
+            <a routerLink="/about">About POC</a>
+            <a routerLink="/contact">Contact &amp; Repo</a>
+            <a routerLink="/privacy">Privacy Policy</a>
+            <a routerLink="/terms">Terms of Use</a>
           </div>
         </div>
       </footer>
@@ -126,50 +145,26 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       will-change: transform, opacity;
       opacity: 0.44;
     }
-    .ot-mkt-is-light .ot-orb {
-      opacity: 0.24;
-    }
+    .ot-mkt-is-light .ot-orb { opacity: 0.24; }
     .ot-orb-jade {
-      width: 520px;
-      height: 520px;
-      top: -150px;
-      left: -90px;
+      width: 520px; height: 520px; top: -150px; left: -90px;
       background: radial-gradient(circle, rgba(44, 234, 163, 0.45), rgba(24, 210, 234, 0.08) 70%);
       animation: otOrbFloatA 19s ease-in-out infinite alternate;
     }
     .ot-orb-iris {
-      width: 560px;
-      height: 560px;
-      top: 30px;
-      right: -130px;
+      width: 560px; height: 560px; top: 30px; right: -130px;
       background: radial-gradient(circle, rgba(157, 123, 255, 0.42), rgba(62, 140, 255, 0.06) 72%);
       animation: otOrbFloatB 23s ease-in-out infinite alternate;
     }
     .ot-orb-amber {
-      width: 420px;
-      height: 420px;
-      bottom: -150px;
-      left: 34%;
+      width: 420px; height: 420px; bottom: -150px; left: 34%;
       background: radial-gradient(circle, rgba(255, 159, 67, 0.24), transparent 72%);
       animation: otOrbFloatA 26s ease-in-out infinite alternate-reverse;
     }
-    .ot-trail-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.78;
-    }
-    .ot-mkt-is-light .ot-trail-bg {
-      opacity: 0.48;
-    }
-    .ot-flow-path {
-      animation: otFlowDash 26s linear infinite;
-    }
-    .ot-flow-slow {
-      animation-duration: 36s;
-      animation-direction: reverse;
-    }
+    .ot-trail-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.78; }
+    .ot-mkt-is-light .ot-trail-bg { opacity: 0.48; }
+    .ot-flow-path { animation: otFlowDash 26s linear infinite; }
+    .ot-flow-slow { animation-duration: 36s; animation-direction: reverse; }
     @keyframes otOrbFloatA {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(55px, 38px, 0) scale(1.08); }
@@ -178,9 +173,7 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(-60px, 46px, 0) scale(1.1); }
     }
-    @keyframes otFlowDash {
-      to { stroke-dashoffset: -360; }
-    }
+    @keyframes otFlowDash { to { stroke-dashoffset: -360; } }
     .ot-mkt-header {
       position: sticky;
       top: 0;
@@ -189,7 +182,7 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       border-bottom: 1px solid var(--ot-mkt-card-border);
       backdrop-filter: blur(14px);
     }
-    .ot-mkt-inner, .ot-mkt-footer-inner {
+    .ot-mkt-inner {
       max-width: 1240px;
       margin: 0 auto;
       padding: 0.85rem 1.5rem;
@@ -218,15 +211,10 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       color: var(--ot-mkt-ink);
       border: 1px solid var(--ot-mkt-card-border);
       border-radius: 999px;
-      padding: 0.42rem 0.8rem;
+      padding: 0.42rem 0.82rem;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 150ms ease, border-color 150ms ease;
-    }
-    .ot-theme-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--ot-jade-400);
     }
     .ot-cta-btn {
       background: linear-gradient(100deg, #2CEAA3, #18D2EA, #9D7BFF);
@@ -235,11 +223,6 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       border-radius: 999px;
       font-weight: 700 !important;
       box-shadow: 0 6px 20px rgba(44, 234, 163, 0.24);
-      transition: transform 160ms ease, filter 160ms ease !important;
-    }
-    .ot-cta-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
     }
     .ot-mkt-main {
       position: relative;
@@ -248,24 +231,63 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       max-width: 1240px;
       width: 100%;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 3.5rem;
+      padding: 2.5rem 1.5rem 3.75rem;
     }
+
+    /* Multi-Column Polished Footer */
     .ot-mkt-footer {
       position: relative;
       z-index: 1;
       background: var(--ot-mkt-header);
       border-top: 1px solid var(--ot-mkt-card-border);
-      font-size: 0.85rem;
+      backdrop-filter: blur(12px);
+    }
+    .ot-footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.4rem 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(260px, 1.8fr) repeat(3, minmax(130px, 1fr));
+      gap: 2rem;
+    }
+    .ot-footer-tagline {
+      margin: 0.85rem 0 1rem;
+      font-size: 0.86rem;
+      line-height: 1.6;
       color: var(--ot-mkt-ink-soft);
+      max-width: 46ch;
     }
-    .ot-poc-notice {
-      margin-top: 0.35rem;
+    .ot-footer-legal {
+      display: inline-block;
       font-size: 0.78rem;
+      line-height: 1.5;
       color: var(--ot-mkt-ink-muted);
+      background: var(--ot-mkt-card);
+      border: 1px solid var(--ot-mkt-card-border);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
     }
-    .ot-mkt-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .ot-mkt-links a { color: var(--ot-mkt-ink-soft); text-decoration: none; }
-    .ot-mkt-links a:hover { color: var(--ot-mkt-accent); }
+    .ot-footer-col { display: flex; flex-direction: column; gap: 0.52rem; }
+    .ot-footer-col h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ot-mkt-accent);
+    }
+    .ot-footer-col a {
+      color: var(--ot-mkt-ink-soft);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: color 150ms ease, transform 150ms ease;
+    }
+    .ot-footer-col a:hover { color: var(--ot-mkt-ink); }
+    @media (max-width: 860px) {
+      .ot-footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .ot-footer-grid { grid-template-columns: 1fr; }
+    }
   `],
 })
 export class MarketingShellComponent {

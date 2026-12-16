@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
 import { firstValueFrom } from 'rxjs';
 import {
   OpsTrailApiService,
@@ -10,7 +9,9 @@ import {
   RagCitationOut,
   RagRouteAction,
 } from '../../api/opstrail-api.service';
+import { OpsTrailThemeService } from '../../core/theme/theme.service';
 import { WorkspaceFacade } from '../../state/workspace.facade';
+import { OpsTrailIconComponent } from './ot-icon.component';
 
 interface ChatTurn {
   id: string;
@@ -31,19 +32,27 @@ interface ChatTurn {
 @Component({
   selector: 'ot-project-rag-chatbot',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatButtonModule],
+  imports: [CommonModule, ReactiveFormsModule, OpsTrailIconComponent],
   template: `
-    <div class="ot-rag-host">
+    <div class="ot-rag-host" [class.ot-rag-light]="themeSvc.theme() === 'light'">
       <button
         type="button"
         class="ot-rag-fab"
+        [class.ot-rag-fab-open]="open()"
         data-testid="rag-chatbot-toggle"
         [attr.aria-expanded]="open()"
         aria-controls="opstrail-rag-drawer"
         (click)="toggleOpen()"
       >
-        <span class="ot-rag-dot" aria-hidden="true"></span>
-        <span>{{ open() ? 'Close AI Guide' : 'Ask OpsTrail AI Guide' }}</span>
+        <span class="ot-fab-orb" aria-hidden="true">
+          <ot-icon [name]="open() ? 'arrow-right' : 'cpu-spark'" [size]="17" />
+        </span>
+        <span class="ot-fab-copy">
+          <span class="ot-fab-title">{{ open() ? 'Close Guide' : 'AI Guide' }}</span>
+          @if (!open()) {
+            <span class="ot-fab-tag">Agentic RAG</span>
+          }
+        </span>
       </button>
 
       @if (open()) {
@@ -55,11 +64,16 @@ interface ChatTurn {
           data-testid="rag-chatbot-panel"
         >
           <header class="ot-rag-head">
-            <div>
-              <strong>OpsTrail Agentic RAG Guide</strong>
-              <p class="ot-rag-sub">
-                LangGraph + LangChain-Core Retriever • Project Docs, M01–M17 &amp; Approved SOPs
-              </p>
+            <div class="ot-head-brand">
+              <span class="ot-head-emblem" aria-hidden="true">
+                <ot-icon name="cpu-spark" [size]="18" />
+              </span>
+              <div>
+                <strong>OpsTrail Agentic RAG Guide</strong>
+                <p class="ot-rag-sub">
+                  LangGraph + LangChain-Core • Docs, M01–M17 &amp; SOPs
+                </p>
+              </div>
             </div>
             <button type="button" class="ot-rag-close" aria-label="Close guide" (click)="open.set(false)">
               ✕
@@ -70,21 +84,25 @@ interface ChatTurn {
             @if (turns().length === 0) {
               <div class="ot-rag-welcome">
                 <p>
-                  Ask anything about <strong>OpsTrail AI</strong>: how to upload &amp; map CSV/XES logs,
-                  understand KPIs (M01–M17), explore Delay-Risk Proxy &amp; SimPy simulations, or inspect the Zero-Cost / Hybrid BYOK architecture.
+                  Ask anything about <strong>OpsTrail AI</strong> — supported upload formats,
+                  how to run process discovery, M01–M17 KPI formulas, or Delay-Risk &amp; SimPy governance.
                 </p>
                 <div class="ot-rag-chips">
                   <button type="button" class="ot-chip" (click)="askQuick('What is OpsTrail AI and how does it work?')">
-                    What is OpsTrail AI?
+                    <span>What is OpsTrail AI?</span>
+                    <ot-icon name="arrow-right" [size]="12" />
                   </button>
                   <button type="button" class="ot-chip" (click)="askQuick('How do I upload a CSV and map columns step by step?')">
-                    How to upload CSV?
+                    <span>How to upload data?</span>
+                    <ot-icon name="arrow-right" [size]="12" />
                   </button>
                   <button type="button" class="ot-chip" (click)="askQuick('Explain M11 ping-pong and M06 cycle time')">
-                    Explain M11 &amp; M06
+                    <span>Explain M11 &amp; M06</span>
+                    <ot-icon name="arrow-right" [size]="12" />
                   </button>
                   <button type="button" class="ot-chip" (click)="askQuick('How do LangGraph, Ollama, and Cost Guard work?')">
-                    LangGraph &amp; Cost Guard
+                    <span>LangGraph &amp; Cost Guard</span>
+                    <ot-icon name="arrow-right" [size]="12" />
                   </button>
                 </div>
               </div>
@@ -106,7 +124,7 @@ interface ChatTurn {
                     <div class="ot-msg-routes">
                       @for (act of m.suggested_routes; track act.route) {
                         <button type="button" class="ot-route-btn" (click)="navigateTo(act.route)">
-                          {{ act.label }} →
+                          {{ act.label }} &rarr;
                         </button>
                       }
                     </div>
@@ -153,17 +171,17 @@ interface ChatTurn {
               type="text"
               formControlName="question"
               data-testid="rag-chatbot-input"
-              placeholder="Ask how to use OpsTrail AI, metrics, architecture..."
+              placeholder="Ask how to use OpsTrail AI, KPIs, architecture..."
               aria-label="Ask OpsTrail AI Guide"
             />
             <button
-              mat-flat-button
-              color="primary"
               type="submit"
+              class="ot-send-btn"
               data-testid="rag-chatbot-send"
               [disabled]="chatForm.invalid || busy()"
             >
-              Ask
+              <span>Ask</span>
+              <ot-icon name="arrow-right" [size]="15" />
             </button>
           </form>
         </section>
@@ -171,138 +189,263 @@ interface ChatTurn {
     </div>
   `,
   styles: [`
-    .ot-rag-host { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1200; font-family: inherit; }
+    .ot-rag-host { position: fixed; right: 1.35rem; bottom: 1.35rem; z-index: 1200; font-family: inherit; }
+
+    /* Redesigned Sculpted Glass + Orbital Ring AI Launcher */
     .ot-rag-fab {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, #0b1c3c, #133b7a);
-      color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.55);
+      gap: 0.65rem;
+      background: rgba(10, 16, 40, 0.9);
+      color: #F3F7FF;
+      border: 1px solid rgba(44, 234, 163, 0.42);
       border-radius: 999px;
-      padding: 0.7rem 1.15rem;
-      font-size: 0.88rem;
+      padding: 0.42rem 0.95rem 0.42rem 0.44rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(8, 17, 38, 0.28);
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 32px rgba(4, 7, 20, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
-    .ot-rag-fab:hover { filter: brightness(1.08); }
-    .ot-rag-dot {
-      width: 9px;
-      height: 9px;
+    .ot-rag-light .ot-rag-fab {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0A1633;
+      border-color: rgba(5, 138, 110, 0.42);
+      box-shadow: 0 12px 28px rgba(10, 22, 51, 0.16);
+    }
+    .ot-rag-fab:hover {
+      transform: translateY(-2px);
+      border-color: #2CEAA3;
+      box-shadow: 0 16px 36px rgba(44, 234, 163, 0.22);
+    }
+    .ot-fab-orb {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 8px #22d3ee;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2CEAA3, #18D2EA 55%, #9D7BFF);
+      color: #050816;
+      box-shadow: 0 4px 12px rgba(44, 234, 163, 0.34);
     }
+    .ot-fab-copy { display: inline-flex; align-items: center; gap: 0.48rem; }
+    .ot-fab-title { font-family: var(--ot-font-display); font-weight: 700; letter-spacing: -0.01em; }
+    .ot-fab-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(44, 234, 163, 0.16);
+      color: #2CEAA3;
+      border: 1px solid rgba(44, 234, 163, 0.32);
+    }
+    .ot-rag-light .ot-fab-tag {
+      background: rgba(5, 138, 110, 0.12);
+      color: #058A6E;
+      border-color: rgba(5, 138, 110, 0.3);
+    }
+
+    /* Slide-over Drawer */
     .ot-rag-drawer {
       position: fixed;
-      right: 1.25rem;
-      bottom: 4.5rem;
-      width: min(430px, calc(100vw - 2rem));
-      max-height: min(620px, calc(100vh - 6.5rem));
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      box-shadow: 0 22px 48px rgba(8, 17, 38, 0.28);
+      right: 1.35rem;
+      bottom: 4.85rem;
+      width: min(440px, calc(100vw - 2rem));
+      max-height: min(630px, calc(100vh - 6.8rem));
+      background: #0B1128;
+      color: #F3F7FF;
+      border: 1px solid rgba(44, 234, 163, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 24px 54px rgba(3, 6, 18, 0.62);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
+    .ot-rag-light .ot-rag-drawer {
+      background: #FFFFFF;
+      color: #0A1633;
+      border-color: #CBD9EE;
+      box-shadow: 0 22px 48px rgba(10, 22, 51, 0.18);
+    }
     .ot-rag-head {
-      background: #0b1c3c;
-      color: #f8fafc;
-      padding: 0.85rem 1rem;
+      background: linear-gradient(125deg, #06091B 0%, #0F193F 100%);
+      color: #F3F7FF;
+      padding: 0.9rem 1rem;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 0.5rem;
+      border-bottom: 1px solid rgba(44, 234, 163, 0.2);
     }
-    .ot-rag-sub { margin: 0.15rem 0 0; font-size: 0.74rem; color: #a5f3fc; }
+    .ot-rag-light .ot-rag-head {
+      background: linear-gradient(125deg, #0A1633 0%, #142758 100%);
+    }
+    .ot-head-brand { display: flex; align-items: center; gap: 0.65rem; }
+    .ot-head-emblem {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(44, 234, 163, 0.16);
+      color: #2CEAA3;
+      border: 1px solid rgba(44, 234, 163, 0.34);
+    }
+    .ot-rag-sub { margin: 0.12rem 0 0; font-size: 0.72rem; color: #9DEEE1; }
     .ot-rag-close {
-      background: transparent;
-      border: none;
-      color: #cbd5e1;
-      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      color: #E2ECFF;
+      font-size: 0.88rem;
       cursor: pointer;
-      padding: 0.2rem 0.4rem;
+      padding: 0.25rem 0.5rem;
     }
     .ot-rag-body {
       flex: 1;
       overflow-y: auto;
-      padding: 0.9rem;
+      padding: 0.95rem;
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
-      background: #f8fafc;
+      background: #080D20;
     }
+    .ot-rag-light .ot-rag-body { background: #F4F7FC; }
     .ot-rag-welcome {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 0.85rem;
+      background: rgba(16, 25, 58, 0.86);
+      border: 1px solid rgba(130, 165, 232, 0.22);
+      border-radius: 12px;
+      padding: 0.9rem;
       font-size: 0.85rem;
-      line-height: 1.45;
-      color: #1e293b;
+      line-height: 1.5;
+      color: #D6E3FA;
     }
-    .ot-rag-welcome p { margin: 0 0 0.65rem; }
-    .ot-rag-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .ot-rag-light .ot-rag-welcome {
+      background: #FFFFFF;
+      border-color: #D5E0F0;
+      color: #1E2D4F;
+    }
+    .ot-rag-welcome p { margin: 0 0 0.7rem; }
+    .ot-rag-chips { display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .ot-chip {
-      border: 1px solid #bae6fd;
-      background: #ecfeff;
-      color: #0e7490;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid rgba(44, 234, 163, 0.36);
+      background: rgba(44, 234, 163, 0.12);
+      color: #6AF5C1;
       border-radius: 999px;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.75rem;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 140ms ease, background-color 140ms ease;
     }
-    .ot-chip:hover { background: #cffafe; }
-    .ot-msg { border-radius: 10px; padding: 0.7rem 0.85rem; font-size: 0.84rem; line-height: 1.45; }
-    .ot-msg-user { background: #0f295c; color: #ffffff; align-self: flex-end; max-width: 88%; }
-    .ot-msg-bot { background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; align-self: flex-start; width: 100%; box-sizing: border-box; }
+    .ot-rag-light .ot-chip {
+      background: #E6FAF3;
+      color: #066947;
+      border-color: #9EE5CC;
+    }
+    .ot-chip:hover { transform: translateY(-1px); }
+    .ot-msg { border-radius: 12px; padding: 0.72rem 0.88rem; font-size: 0.84rem; line-height: 1.5; }
+    .ot-msg-user {
+      background: linear-gradient(120deg, #16306B, #254896);
+      color: #FFFFFF;
+      align-self: flex-end;
+      max-width: 88%;
+    }
+    .ot-msg-bot {
+      background: rgba(16, 25, 58, 0.9);
+      color: #EEF4FF;
+      border: 1px solid rgba(130, 165, 232, 0.22);
+      align-self: flex-start;
+      width: 100%;
+    }
+    .ot-rag-light .ot-msg-bot {
+      background: #FFFFFF;
+      color: #0A1633;
+      border-color: #D5E0F0;
+    }
     .ot-msg-text { white-space: pre-wrap; word-break: break-word; }
     .ot-msg-meta { margin-top: 0.45rem; }
-    .ot-badge-mono { font-family: monospace; font-size: 0.7rem; background: #f1f5f9; color: #334155; padding: 0.15rem 0.45rem; border-radius: 4px; }
+    .ot-badge-mono {
+      font-family: var(--ot-font-mono);
+      font-size: 0.69rem;
+      background: rgba(24, 210, 234, 0.14);
+      color: #8CF1FC;
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
+    }
+    .ot-rag-light .ot-badge-mono { background: #EAF2FC; color: #19478A; }
     .ot-msg-routes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
     .ot-route-btn {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      border-radius: 6px;
-      padding: 0.25rem 0.55rem;
+      background: rgba(44, 234, 163, 0.14);
+      color: #6AF5C1;
+      border: 1px solid rgba(44, 234, 163, 0.32);
+      border-radius: 7px;
+      padding: 0.26rem 0.6rem;
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .ot-rag-details { margin-top: 0.45rem; font-size: 0.75rem; color: #475569; }
-    .ot-rag-details summary { cursor: pointer; font-weight: 600; color: #0f295c; }
+    .ot-rag-light .ot-route-btn { background: #E9F3FF; color: #0B5DC2; border-color: #BFD8FA; }
+    .ot-rag-details { margin-top: 0.45rem; font-size: 0.75rem; color: #A9BCE0; }
+    .ot-rag-light .ot-rag-details { color: #485C80; }
+    .ot-rag-details summary { cursor: pointer; font-weight: 600; color: #2CEAA3; }
+    .ot-rag-light .ot-rag-details summary { color: #058A6E; }
     .ot-rag-details ul, .ot-rag-details ol { margin: 0.3rem 0 0; padding-left: 1.15rem; }
-    .ot-mono { font-family: monospace; }
-    .ot-rag-loading { font-size: 0.8rem; color: #475569; font-style: italic; }
-    .ot-rag-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+    .ot-mono { font-family: var(--ot-font-mono); }
+    .ot-rag-loading { font-size: 0.8rem; color: #9DB4DC; font-style: italic; }
+    .ot-rag-err { background: #FDECEF; color: #9F1825; border: 1px solid #F9C6CE; border-radius: 8px; padding: 0.5rem 0.7rem; font-size: 0.8rem; }
     .ot-rag-foot {
       display: flex;
-      gap: 0.45rem;
-      padding: 0.7rem;
-      border-top: 1px solid #e2e8f0;
-      background: #ffffff;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      border-top: 1px solid rgba(130, 165, 232, 0.2);
+      background: #0B1128;
     }
+    .ot-rag-light .ot-rag-foot { background: #FFFFFF; border-top-color: #D5E0F0; }
     .ot-rag-foot input {
       flex: 1;
       min-width: 0;
-      padding: 0.5rem 0.7rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 0.54rem 0.75rem;
+      border: 1px solid rgba(130, 165, 232, 0.28);
+      border-radius: 10px;
       font-size: 0.85rem;
-      color: #0f172a;
-      background: #ffffff;
+      color: #F3F7FF;
+      background: #06091B;
     }
+    .ot-rag-light .ot-rag-foot input {
+      color: #0A1633;
+      background: #F6F8FC;
+      border-color: #CBD9EE;
+    }
+    .ot-send-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      border: none;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      background: linear-gradient(100deg, #2CEAA3, #18D2EA);
+      color: #050919;
+    }
+    .ot-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   `],
 })
 export class ProjectRagChatbotComponent {
   private readonly api = inject(OpsTrailApiService);
   private readonly facade = inject(WorkspaceFacade);
+  protected readonly themeSvc = inject(OpsTrailThemeService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
 

@@ -40,7 +40,7 @@ test('Full P0 Angular process intelligence workflow + P1 gated enforcement', asy
   await page.getByTestId('rag-chatbot-input').fill('How do I upload a CSV and map columns?');
   await page.getByTestId('rag-chatbot-send').click();
   await expect(page.getByTestId('rag-chatbot-messages')).toContainText(/Citations \(/i, { timeout: 15000 });
-  await page.getByRole('button', { name: 'Close guide' }).click();
+  await page.getByTestId('rag-chatbot-panel').getByRole('button', { name: 'Close guide' }).click();
 
   await page.getByRole('link', { name: /Launch Process Workspace/i }).click();
   await expect(page).toHaveURL(/\/app/);

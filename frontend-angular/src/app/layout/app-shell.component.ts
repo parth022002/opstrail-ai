@@ -126,7 +126,15 @@ import { WorkspaceFacade } from '../state/workspace.facade';
         </main>
 
         <footer class="ot-app-footer">
-          Developed by <strong>Parth Ahuja</strong> &bull; All rights limited to the developer &bull; Proof of Concept (POC) only — not a final production project.
+          <div class="ot-app-footer-left">
+            <span class="ot-status-dot" aria-hidden="true"></span>
+            <span>Developed by <strong>Parth Ahuja</strong> &bull; All rights limited to the developer &bull; Proof of Concept (POC) only — not a final production project.</span>
+          </div>
+          <div class="ot-app-footer-links">
+            <a routerLink="/resources/metrics-glossary">Metrics</a>
+            <a routerLink="/trust">Trust</a>
+            <a routerLink="/">Home</a>
+          </div>
         </footer>
       </div>
       <ot-project-rag-chatbot />
@@ -145,8 +153,10 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       transition: background 220ms ease, color 180ms ease;
     }
     .ot-sidebar {
-      position: relative;
-      overflow: hidden;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
       background:
         radial-gradient(circle at 18% 0%, rgba(44, 234, 163, 0.16), transparent 44%),
         radial-gradient(circle at 92% 18%, rgba(157, 123, 255, 0.18), transparent 48%),
@@ -158,12 +168,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       gap: 1.2rem;
       border-right: 1px solid rgba(44, 234, 163, 0.16);
     }
-    .ot-brand-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      padding: 0.25rem 0.2rem;
-    }
+    .ot-brand-link { display: inline-flex; align-items: center; text-decoration: none; padding: 0.25rem 0.2rem; }
     .ot-ws-picker {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(148, 179, 255, 0.18);
@@ -197,7 +202,6 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       justify-content: space-between;
       gap: 0.5rem;
       border: 1px solid transparent;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     }
     .ot-nav-label { display: inline-flex; align-items: center; gap: 0.55rem; }
     .ot-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
@@ -224,9 +228,12 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     .ot-sidebar-footer a:hover { color: var(--ot-jade-400); }
     .ot-main-col { display: flex; flex-direction: column; min-width: 0; }
     .ot-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
       background: var(--ot-surface-white);
       border-bottom: 1px solid var(--ot-border-light);
-      padding: 0.85rem 1.5rem;
+      padding: 0.85rem 1.75rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -236,16 +243,26 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     .ot-topbar-sub { display: block; font-size: 0.78rem; color: var(--ot-ink-secondary); }
     .ot-topbar-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
     .ot-topbar-actions button { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .ot-content { padding: 1.5rem; max-width: 1380px; width: 100%; margin: 0 auto; flex: 1; }
+    .ot-content { padding: 1.75rem 2rem; max-width: 1400px; width: 100%; margin: 0 auto; flex: 1; }
     .ot-app-footer {
       border-top: 1px solid var(--ot-border-light);
-      padding: 0.85rem 1.5rem;
+      padding: 0.9rem 1.75rem;
       font-size: 0.78rem;
       color: var(--ot-ink-secondary);
       background: var(--ot-surface-white);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
+    .ot-app-footer-left { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .ot-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #2CEAA3; flex-shrink: 0; }
+    .ot-app-footer-links { display: inline-flex; gap: 1rem; }
+    .ot-app-footer-links a { color: var(--ot-ink-secondary); text-decoration: none; font-weight: 500; }
+    .ot-app-footer-links a:hover { color: var(--ot-jade-400); }
     .ot-alert {
-      margin: 1rem 1.5rem 0;
+      margin: 1rem 1.75rem 0;
       padding: 0.8rem 1rem;
       border-radius: 10px;
       background: var(--ot-status-bad-bg);
@@ -254,6 +271,8 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     }
     @media (max-width: 960px) {
       .ot-app-layout { grid-template-columns: 1fr; }
+      .ot-sidebar { position: static; height: auto; }
+      .ot-content { padding: 1.25rem; }
     }
   `],
 })
