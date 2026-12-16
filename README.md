@@ -3,7 +3,7 @@
 **Tagline:** Trace Every Process. Improve Every Outcome.  
 **Developer & Rights Owner:** Parth Ahuja *(All rights limited to the developer — Proof of Concept (POC) only, not a final production release)*
 
-OpsTrail AI transforms IT incident and service-operations event logs (CSV / XES) into reproducible directly-follows process discovery maps, governed KPI metrics (M01–M17), Pandera-validated data quality reports, DuckDB analytical SQL summaries, evidence-backed bottleneck investigations, closed-loop improvement actions, and signed audit exports—running **100% locally at zero cloud/API subscription cost**.
+OpsTrail AI transforms IT incident and service-operations event logs (CSV, TSV, Excel `.xlsx`, JSON / JSONL / NDJSON, Apache Parquet, YAML, XML / IEEE 1849 XES, structured `.log`/`.txt`, and `.gz`) into reproducible directly-follows process discovery maps, governed KPI metrics (M01–M17), Pandera-validated data quality reports, DuckDB analytical SQL summaries, evidence-backed bottleneck investigations, closed-loop improvement actions, and signed audit exports—running **100% locally at zero cloud/API subscription cost**.
 
 > **Zero-Cost & Governance Baseline:** Follows `OpsTrail_AI_Product_Development_Requirements_Document_v1.0.docx`, `OpsTrail_AI_Security_Privacy_and_Safety_Requirements_v1.0.docx`, `OpsTrail_AI_Technology_Architecture_Change_Proposal_v1.0.docx`, and `OpsTrail_AI_Zero_Cost_Enhancement_Specification_v1.0.docx`. `COST_MODE=zero_cost` forbids paid API providers and external telemetry by default; `AI_ENABLED`, `FEATURE_DELAY_RISK`, and `FEATURE_SCENARIO_SIMULATION` remain disabled (`false`) until evaluation and safety gates pass.
 

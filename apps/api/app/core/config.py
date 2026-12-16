@@ -113,7 +113,9 @@ class Settings(BaseSettings):
     MAX_UPLOAD_COLUMNS: int = 120
     MAX_FIELD_LENGTH: int = 10_000
     MAX_WORKSPACE_STORAGE_BYTES: int = 250 * 1024 * 1024
-    ALLOWED_UPLOAD_EXTENSIONS: str = ".csv,.xes"
+    ALLOWED_UPLOAD_EXTENSIONS: str = (
+        ".csv,.tsv,.txt,.log,.xlsx,.xes,.xml,.json,.jsonl,.ndjson,.parquet,.yaml,.yml,.gz"
+    )
     CORS_ORIGINS: str = "http://localhost:4200,http://127.0.0.1:4200"
     CORS_ORIGIN_REGEX: str | None = None
 

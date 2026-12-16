@@ -17,7 +17,7 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
       <div>
         <h1>Workspace Overview</h1>
         <p class="ot-muted">
-          Upload CSV/XES incident event logs through the quarantine security pipeline, map canonical fields, and launch reproducible process runs.
+          Upload CSV, TSV, Excel (.xlsx), JSON/JSONL, Parquet, YAML, XML/XES, or .gz event logs through the quarantine security pipeline, map canonical fields, and launch reproducible process runs.
         </p>
       </div>
       <button
@@ -65,8 +65,12 @@ import { WorkspaceFacade } from '../../state/workspace.facade';
         <h2>Secure Upload (Quarantine Staging)</h2>
         <form [formGroup]="uploadForm" (ngSubmit)="uploadDataset()" class="ot-form">
           <label>
-            Event Log File (.csv or .xes)
-            <input type="file" accept=".csv,.xes" (change)="onFilePicked($event)" />
+            Event Log File (.csv, .tsv, .xlsx, .xes, .xml, .json, .jsonl, .parquet, .yaml, .log, .gz)
+            <input
+              type="file"
+              accept=".csv,.tsv,.txt,.log,.xlsx,.xes,.xml,.json,.jsonl,.ndjson,.parquet,.yaml,.yml,.gz,.csv.gz,.xes.gz"
+              (change)="onFilePicked($event)"
+            />
           </label>
           <div class="ot-row-2">
             <label>

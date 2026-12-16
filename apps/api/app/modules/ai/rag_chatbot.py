@@ -46,7 +46,7 @@ GUIDE_INJECTION_RE = re.compile(
 QUERY_REWRITE_SYNONYMS: tuple[tuple[str, str], ...] = (
     ("start", "upload csv xes column mapping workspace quickstart"),
     ("use", "workflow upload mapping validation analysis run explorer reports"),
-    ("upload", "csv xes dataset quarantine pandera mapping readiness"),
+    ("upload", "csv tsv xlsx xes xml json jsonl ndjson parquet yaml gz dataset quarantine pandera mapping readiness"),
     ("csv", "column mapping case_id activity timestamp timezone pandera"),
     ("xes", "defusedxml ieee 1849 upload parser zero agpl"),
     ("sla", "m14 due_at proxy elapsed cycle time p75 semantics"),
@@ -115,7 +115,7 @@ BUILTIN_PROJECT_GUIDES: list[dict[str, str]] = [
         "route": "/app",
         "content": (
             "How to use OpsTrail AI from scratch: "
-            "1) Open Workspace (/app) and create or select a workspace (no sign-up needed in showcase/dev mode; use a sample synthetic dataset button or upload your own CSV/XES file). "
+            "1) Open Workspace (/app) and create or select a workspace (no sign-up needed in showcase/dev mode; use a sample synthetic dataset button or upload CSV, TSV, TXT, LOG, Excel .xlsx, XES, XML, JSON, JSONL/NDJSON, Parquet, YAML, or .gz files). "
             "2) Column Mapping & Pandera Readiness (/app/datasets/:id/readiness): map case_id, activity, timestamp, plus optional queue/team, priority, created_at, due_at, and resolved_at; confirm timezone and semantics, then click Save Mapping. "
             "3) Launch Analysis Run: OpsTrail promotes the normalized Parquet file to approved immutable storage and computes DFG transitions, variants, and M01–M17 metrics. "
             "4) Inspect Explorer, Variants & Investigations: drill down into bottleneck transitions, rework/ping-pong loops, and masked case timelines, then log findings. "

@@ -38,7 +38,7 @@ from app.core.idempotency import (
 )
 from app.core.observability import get_correlation_id
 from app.core.permissions import ROLE_PERMISSIONS, require_dataset_access, require_workspace
-from app.core.upload_security import inspect_upload_payload
+from app.core.upload_security import inspect_upload_payload, resolve_upload_format
 from app.db.models import (
     AiApprovalThread,
     AiInteractionLog,
@@ -581,11 +581,9 @@ async def upload_dataset(
     if settings.KILL_SWITCH_UPLOADS:
         raise HTTPException(status_code=503, detail="Uploads are temporarily disabled by policy.")
     require_workspace(db, workspace_id, actor.user_id, "upload")
-    suffix = Path(file.filename or "").suffix.lower()
-    if suffix not in settings.allowed_extensions:
-        raise HTTPException(status_code=400, detail="Unsupported file extension. Use CSV or XES.")
+    resolved_fmt = resolve_upload_format(file.filename or "")
     content = await file.read(settings.MAX_UPLOAD_BYTES + 1)
-    inspect_upload_payload(content, suffix)
+    inspect_upload_payload(content, resolved_fmt)
     enforce_workspace_quota(db, workspace_id, len(content))
 
     checksum = hashlib.sha256(content).hexdigest()
@@ -614,7 +612,7 @@ async def upload_dataset(
         workspace_id=workspace_id,
         name=safe_filename,
         source_label=source_label[:160],
-        source_format=suffix.lstrip("."),
+        source_format=resolved_fmt,
         created_by=actor.user_id,
         status="quarantined",
     )
@@ -622,7 +620,7 @@ async def upload_dataset(
     db.flush()
 
     version_id = str(uuid4())
-    q_key = build_quarantine_key(workspace_id, dataset.id, version_id, suffix)
+    q_key = build_quarantine_key(workspace_id, dataset.id, version_id, f".{resolved_fmt}")
     get_storage().put_bytes(q_key, content)
 
     version = DatasetVersion(
@@ -688,13 +686,11 @@ async def upload_dataset_version(
     if settings.KILL_SWITCH_UPLOADS:
         raise HTTPException(status_code=503, detail="Uploads are temporarily disabled by policy.")
     d = _workspace_dataset(db, dataset_id, actor.user_id, "upload")
-    suffix = Path(file.filename or "").suffix.lower()
-    if suffix not in settings.allowed_extensions:
-        raise HTTPException(status_code=400, detail="Unsupported file extension. Use CSV or XES.")
-    if suffix.lstrip(".") != d.source_format:
+    resolved_fmt = resolve_upload_format(file.filename or "")
+    if resolved_fmt != d.source_format:
         raise HTTPException(status_code=409, detail="A new version must use the same source format.")
     content = await file.read(settings.MAX_UPLOAD_BYTES + 1)
-    inspect_upload_payload(content, suffix)
+    inspect_upload_payload(content, resolved_fmt)
     enforce_workspace_quota(db, d.workspace_id, len(content))
 
     checksum = hashlib.sha256(content).hexdigest()
@@ -713,7 +709,7 @@ async def upload_dataset_version(
     latest = db.query(DatasetVersion).filter_by(dataset_id=d.id).order_by(desc(DatasetVersion.version_number)).first()
     version_number = (latest.version_number + 1) if latest else 1
     version_id = str(uuid4())
-    q_key = build_quarantine_key(d.workspace_id, d.id, version_id, suffix)
+    q_key = build_quarantine_key(d.workspace_id, d.id, version_id, f".{resolved_fmt}")
     get_storage().put_bytes(q_key, content)
 
     version = DatasetVersion(
