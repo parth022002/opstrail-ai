@@ -4,6 +4,7 @@ import pytest
 
 from app.core.config import (
     Settings,
+    normalize_database_url,
     settings,
     validate_byok_cloud_url,
     validate_local_ollama_url,
@@ -366,3 +367,12 @@ def test_showcase_visitor_session_isolation_and_prod_block(client, monkeypatch):
     # Strictly disabled in production mode
     monkeypatch.setattr(settings, "APP_ENV", "production")
     assert client.post("/api/v1/auth/showcase-session").status_code == 403
+
+
+def test_neon_database_url_normalization():
+    raw_pool = "postgresql://user:pass@ep-demo-pooler.aws.neon.tech/neondb?sslmode=require"
+    raw_direct = "postgres://user:pass@ep-demo.aws.neon.tech/neondb?sslmode=require"
+    s = Settings(DATABASE_URL=raw_pool, DIRECT_DATABASE_URL=raw_direct)
+    assert s.sqlalchemy_database_url == "postgresql+psycopg://user:pass@ep-demo-pooler.aws.neon.tech/neondb?sslmode=require"
+    assert s.sqlalchemy_direct_database_url == "postgresql+psycopg://user:pass@ep-demo.aws.neon.tech/neondb?sslmode=require"
+    assert normalize_database_url("sqlite:///./opstrail_local.db") == "sqlite:///./opstrail_local.db"

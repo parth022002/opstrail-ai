@@ -59,6 +59,16 @@ def validate_ollama_url_for_mode(url: str, *, cost_mode: str, allow_cloud: bool)
         raise
 
 
+def normalize_database_url(url: str) -> str:
+    """Ensure PostgreSQL URLs pasted from Neon/Render use the installed psycopg v3 driver."""
+    raw = (url or "").strip()
+    if raw.startswith("postgres://"):
+        return "postgresql+psycopg://" + raw[len("postgres://") :]
+    if raw.startswith("postgresql://"):
+        return "postgresql+psycopg://" + raw[len("postgresql://") :]
+    return raw
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", "../../.env"), env_file_encoding="utf-8", extra="ignore")
 
@@ -88,6 +98,7 @@ class Settings(BaseSettings):
 
     # Database & async jobs
     DATABASE_URL: str = "sqlite:///./opstrail_local.db"
+    DIRECT_DATABASE_URL: str | None = None
     REDIS_URL: str = "redis://localhost:6379/0"
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/2"
@@ -161,6 +172,14 @@ class Settings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         return [x.strip() for x in self.CORS_ORIGINS.split(",") if x.strip()]
+
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        return normalize_database_url(self.DATABASE_URL)
+
+    @property
+    def sqlalchemy_direct_database_url(self) -> str:
+        return normalize_database_url(self.DIRECT_DATABASE_URL or self.DATABASE_URL)
 
     @property
     def ai_is_enabled(self) -> bool:

@@ -37,7 +37,8 @@ git push -u origin main
 1. Go to [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint** → select `parth022002/opstrail-ai`.
 2. Render reads [`render.yaml`](../../render.yaml) automatically.
 3. Supply these environment variables in the Render Environment tab (**never** put secrets in Git):
-   - `DATABASE_URL`: PostgreSQL URL from free **Neon** (`postgresql+psycopg://...`)
+   - `DATABASE_URL`: **Pooled** (`-pooler`) PostgreSQL URL from **Neon** (backend automatically switches `postgresql://` -> `postgresql+psycopg://` and disables conflicting PgBouncer prepared statements)
+   - `DIRECT_DATABASE_URL`: **Unpooled** (direct) PostgreSQL URL from **Neon** used cleanly by `alembic upgrade head`
    - Optional BYOK free-tier AI keys: `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY` (rotated keys; `AI_PROVIDER=groq`, `AI_FALLBACK_ORDER=groq,openrouter,gemini`)
    - *(Optional if hosting your own Ollama GPU server via HTTPS tunnel)*: set `AI_PROVIDER=ollama` and `OLLAMA_BASE_URL=https://<your-ollama-host>/v1`
 4. Note your live Render URL, e.g. `https://opstrail-ai-api.onrender.com`, and verify `GET /health` and `GET /api/v1/ready`.

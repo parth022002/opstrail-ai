@@ -16,6 +16,7 @@
 | **OpenRouter Free (`nvidia/nemotron-3.5-lightning:free`)** | **Integrated & Live Tested (`200 OK`)** | Stored only inside local untracked `.env` as `OPENROUTER_API_KEY` *(rotate before public deployment)* |
 | **Gemini BYOK (`gemini-3.5-flash-lite`)** | **Integrated & Live Tested (`200 OK`)** | Stored only inside local untracked `.env` as `GEMINI_API_KEY` *(rotate before public deployment)* |
 | **Local Zero-Cost Fallback (`Ollama`)** | **Ready** | Remains default (`AI_PROVIDER=ollama`, `OLLAMA_MODEL=qwen3:4b`) whenever `COST_MODE=zero_cost` |
+| **Neon PostgreSQL (Pooled + Direct)** | **Integrated Locally (`.env`)** | `DATABASE_URL` uses Neon `-pooler` (PgBouncer-safe `prepare_threshold=None`); `DIRECT_DATABASE_URL` uses unpooled endpoint for `alembic upgrade head`. *(Rotate Neon DB password before production)* |
 | **Free Hosting Configs (`Vercel` + `Render`)** | **Ready** | [`frontend-angular/vercel.json`](../../frontend-angular/vercel.json) and [`render.yaml`](../../render.yaml) ready |
 
 > **Security Action Required:** Rotate the Groq, Gemini, and OpenRouter API keys pasted in chat before adding them to Render's environment dashboard. Never commit `.env` or keys into Git.
