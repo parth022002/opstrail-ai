@@ -23,7 +23,13 @@ from sqlalchemy.orm import Session
 
 from app.analytics.canonical import deserialize_canonical_frame
 from app.analytics.process_mining import build_case_timeline, discover_process
-from app.core.auth import DEMO_PERSONAS, Actor, get_current_actor, sign_session_payload
+from app.core.auth import (
+    DEMO_PERSONAS,
+    Actor,
+    get_current_actor,
+    get_optional_actor,
+    sign_session_payload,
+)
 from app.core.config import settings
 from app.core.idempotency import (
     compute_request_hash,
@@ -62,6 +68,7 @@ from app.jobs.tasks import (
 from app.modules.ai.benchmark import run_30_question_benchmark
 from app.modules.ai.graph import commit_approved_action_thread
 from app.modules.ai.ollama_client import check_ollama_status
+from app.modules.ai.rag_chatbot import ask_project_guide_rag
 from app.modules.ai.service import ask_ai_analyst
 from app.modules.analysis_runs.domain import ACTIVE_RUN_STATUSES, is_terminal_run_status
 from app.modules.datasets.application import build_quarantine_key, enforce_workspace_quota
@@ -107,6 +114,8 @@ from app.schemas import (
     MemberOut,
     MemberRoleUpdate,
     MeResponse,
+    RagChatRequest,
+    RagChatResponse,
     ReadinessCheckDetail,
     ReadinessResponse,
     ReportExportCreate,
@@ -2187,3 +2196,29 @@ def run_ai_benchmark_endpoint(run_id: str = Query(...), db: Session = Depends(ge
     require_workspace(db, run.workspace_id, actor.user_id, "use_ai")
     events = _load_run_events(db, run)
     return run_30_question_benchmark(events, run_id=run.id)
+
+
+@router.post("/assistant/ask", response_model=RagChatResponse)
+def ask_project_assistant(
+    payload: RagChatRequest,
+    db: Session = Depends(get_db),
+    actor: Actor | None = Depends(get_optional_actor),
+):
+    ws_id = (payload.workspace_id or "").strip() or None
+    if ws_id:
+        if actor is None:
+            raise HTTPException(
+                status_code=401,
+                detail="Authentication required when requesting workspace-scoped SOP retrieval.",
+            )
+        require_workspace(db, ws_id, actor.user_id, "read")
+
+    history_dicts = [{"role": m.role, "content": m.content} for m in payload.history[-6:]]
+    return ask_project_guide_rag(
+        question=payload.question,
+        current_route=payload.current_route,
+        workspace_id=ws_id,
+        thread_id=payload.thread_id,
+        history=history_dicts,
+        db=db if ws_id else None,
+    )

@@ -4755,6 +4755,83 @@
         }
       }
     },
+    "/api/v1/assistant/ask": {
+      "post": {
+        "summary": "Ask Project Assistant",
+        "operationId": "ask_project_assistant_api_v1_assistant_ask_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Demo-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Role"
+            }
+          },
+          {
+            "name": "opstrail_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Opstrail Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RagChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RagChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Root Health",
@@ -6600,6 +6677,216 @@
           "role"
         ],
         "title": "MemberRoleUpdate"
+      },
+      "RagChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^(user|assistant)$",
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1500,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "RagChatMessage"
+      },
+      "RagChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "current_route": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Current Route",
+            "default": "/"
+          },
+          "workspace_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Id"
+          },
+          "thread_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thread Id"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/RagChatMessage"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "RagChatRequest"
+      },
+      "RagChatResponse": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "used_llm": {
+            "type": "boolean",
+            "title": "Used Llm"
+          },
+          "refusal_triggered": {
+            "type": "boolean",
+            "title": "Refusal Triggered",
+            "default": false
+          },
+          "retrieval_passes": {
+            "type": "integer",
+            "title": "Retrieval Passes"
+          },
+          "rewritten_query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rewritten Query"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/RagCitationOut"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "suggested_routes": {
+            "items": {
+              "$ref": "#/components/schemas/RagRouteAction"
+            },
+            "type": "array",
+            "title": "Suggested Routes"
+          },
+          "retrieval_trace": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Retrieval Trace"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "intent",
+          "provider",
+          "model_name",
+          "used_llm",
+          "retrieval_passes"
+        ],
+        "title": "RagChatResponse"
+      },
+      "RagCitationOut": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "title",
+          "section",
+          "source",
+          "score",
+          "excerpt"
+        ],
+        "title": "RagCitationOut"
+      },
+      "RagRouteAction": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "route": {
+            "type": "string",
+            "title": "Route"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "route"
+        ],
+        "title": "RagRouteAction"
       },
       "ReadinessCheckDetail": {
         "properties": {

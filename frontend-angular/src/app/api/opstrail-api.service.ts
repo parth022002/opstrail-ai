@@ -38,6 +38,10 @@ export type ScenarioRunRequest = ApiSchemas['ScenarioRunRequest'];
 export type KnowledgeDocCreate = ApiSchemas['KnowledgeDocCreate'];
 export type KnowledgeDocOut = ApiSchemas['KnowledgeDocOut'];
 export type KnowledgeSearchHit = ApiSchemas['KnowledgeSearchHit'];
+export type RagChatRequest = ApiSchemas['RagChatRequest'];
+export type RagChatResponse = ApiSchemas['RagChatResponse'];
+export type RagCitationOut = ApiSchemas['RagCitationOut'];
+export type RagRouteAction = ApiSchemas['RagRouteAction'];
 
 @Injectable({ providedIn: 'root' })
 export class OpsTrailApiService {
@@ -317,6 +321,10 @@ export class OpsTrailApiService {
   searchKnowledgeDocs(workspaceId: string, query: string): Observable<KnowledgeSearchHit[]> {
     const params = new HttpParams().set('q', query);
     return this.http.get<KnowledgeSearchHit[]>(`${this.base}/workspaces/${workspaceId}/knowledge-docs/search`, { params });
+  }
+
+  askProjectGuide(payload: RagChatRequest): Observable<RagChatResponse> {
+    return this.http.post<RagChatResponse>(`${this.base}/assistant/ask`, payload);
   }
 
   getAiStatus(): Observable<AiStatusResponse> {

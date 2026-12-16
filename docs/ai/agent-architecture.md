@@ -34,3 +34,22 @@ Human-in-the-loop continuation occurs exclusively through `POST /api/v1/ai/threa
 - `get_case_timeline(events, token)`
 - `compare_process_cohorts(events, outcome_metric, dimension, ...)`
 - `draft_improvement_action(events, filters)` *(read-only draft builder — never writes to database)*
+- `search_approved_runbooks(db, workspace_id, query)` *(strictly workspace-scoped & approved-only SOP retrieval)*
+
+---
+
+## 3. Agentic RAG Project Guide (`apps/api/app/modules/ai/rag_chatbot.py`, `/api/v1/assistant/ask`)
+
+Implemented using `langchain-core==1.9.4` (`Document`, `@tool`) + `langgraph==1.3.3` (`StateGraph`, `MemorySaver`) + local `scikit-learn` TF-IDF vectorization (zero external embedding APIs):
+
+```text
+START
+  -> safety_and_plan       (GUIDE_INJECTION_RE guard, multi-turn context, route suggestions)
+  -> agentic_retrieve      (@tool retrieve_project_docs across README, docs/**/*.md, M01-M17 KPI dictionary,
+                            built-in walkthroughs, and optionally authorized workspace SOPs)
+  -> grade_and_rewrite     (if Pass 1 yields < 2 strong chunks, rewrites query with domain synonyms -> Pass 2)
+  -> synthesize_answer     (Cost-Guard Ollama/BYOK conversational synthesis OR cited deterministic RAG fallback)
+END
+```
+
+Available across both the public marketing/documentation pages and the Angular app shell via the floating **Ask OpsTrail AI Guide** drawer (`ProjectRagChatbotComponent`).

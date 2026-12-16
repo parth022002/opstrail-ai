@@ -401,3 +401,45 @@ class KnowledgeSearchHit(BaseModel):
     doc_version: int
     score: float
     excerpt: str
+
+
+class RagChatMessage(BaseModel):
+    role: str = Field(..., pattern="^(user|assistant)$")
+    content: str = Field(..., max_length=1500)
+
+
+class RagChatRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=1000)
+    current_route: str = Field(default="/", max_length=200)
+    workspace_id: str | None = Field(default=None, max_length=64)
+    thread_id: str | None = Field(default=None, max_length=80)
+    history: list[RagChatMessage] = Field(default_factory=list)
+
+
+class RagCitationOut(BaseModel):
+    doc_id: str
+    title: str
+    section: str
+    source: str
+    score: float
+    excerpt: str
+
+
+class RagRouteAction(BaseModel):
+    label: str
+    route: str
+
+
+class RagChatResponse(BaseModel):
+    answer: str
+    intent: str
+    provider: str
+    model_name: str
+    used_llm: bool
+    refusal_triggered: bool = False
+    retrieval_passes: int
+    rewritten_query: str | None = None
+    citations: list[RagCitationOut] = Field(default_factory=list)
+    suggested_routes: list[RagRouteAction] = Field(default_factory=list)
+    retrieval_trace: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)

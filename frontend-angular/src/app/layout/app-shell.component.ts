@@ -3,12 +3,13 @@ import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { StatusBadgeComponent } from '../shared/components/status-badge.component';
+import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 import { WorkspaceFacade } from '../state/workspace.facade';
 
 @Component({
   selector: 'ot-app-shell',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatButtonModule, StatusBadgeComponent],
+  imports: [CommonModule, RouterModule, MatButtonModule, StatusBadgeComponent, ProjectRagChatbotComponent],
   template: `
     <div class="ot-app-layout">
       <aside class="ot-sidebar" aria-label="OpsTrail workspace navigation">
@@ -93,6 +94,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
           Developed by <strong>Parth Ahuja</strong> &bull; All rights limited to the developer &bull; Proof of Concept (POC) only — not a final production project.
         </footer>
       </div>
+      <ot-project-rag-chatbot />
     </div>
   `,
   styles: [`

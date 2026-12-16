@@ -27,6 +27,15 @@ test('Full P0 Angular process intelligence workflow + P1 gated enforcement', asy
   await expect(page.getByRole('heading', { name: /Trace Every Process/i })).toBeVisible();
   await expect(page.getByText(/Developed by Parth Ahuja/i)).toBeVisible();
   await expect(page.getByText(/Proof of Concept \(POC\) only/i)).toBeVisible();
+
+  // Verify Agentic RAG Project Guide Chatbot works cleanly on public landing page
+  await page.getByTestId('rag-chatbot-toggle').click();
+  await expect(page.getByTestId('rag-chatbot-panel')).toBeVisible();
+  await page.getByTestId('rag-chatbot-input').fill('How do I upload a CSV and map columns?');
+  await page.getByTestId('rag-chatbot-send').click();
+  await expect(page.getByTestId('rag-chatbot-messages')).toContainText(/Citations \(/i, { timeout: 15000 });
+  await page.getByRole('button', { name: 'Close guide' }).click();
+
   await page.getByRole('link', { name: /Launch Process Workspace/i }).click();
   await expect(page).toHaveURL(/\/app/);
   await expect(page.locator('footer.ot-app-footer')).toContainText('Parth Ahuja');

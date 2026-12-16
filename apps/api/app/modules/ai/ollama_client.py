@@ -42,6 +42,7 @@ def _call_openai_compatible_chat(
     user_msg: str,
     timeout_s: float,
     extra_headers: dict[str, str] | None = None,
+    system_instruction: str = SYSTEM_INSTRUCTION,
 ) -> str | None:
     headers: dict[str, str] = {"Content-Type": "application/json"}
     if api_key:
@@ -56,7 +57,7 @@ def _call_openai_compatible_chat(
                 "model": model,
                 "temperature": 0.0,
                 "messages": [
-                    {"role": "system", "content": SYSTEM_INSTRUCTION},
+                    {"role": "system", "content": system_instruction},
                     {"role": "user", "content": user_msg},
                 ],
             },
@@ -66,7 +67,14 @@ def _call_openai_compatible_chat(
         return content or None
 
 
-def _call_gemini_rest(*, api_key: str, model: str, user_msg: str, timeout_s: float) -> str | None:
+def _call_gemini_rest(
+    *,
+    api_key: str,
+    model: str,
+    user_msg: str,
+    timeout_s: float,
+    system_instruction: str = SYSTEM_INSTRUCTION,
+) -> str | None:
     endpoint = validate_byok_cloud_url(
         "gemini",
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
@@ -79,7 +87,7 @@ def _call_gemini_rest(*, api_key: str, model: str, user_msg: str, timeout_s: flo
                 "x-goog-api-key": api_key,
             },
             json={
-                "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
+                "systemInstruction": {"parts": [{"text": system_instruction}]},
                 "contents": [{"role": "user", "parts": [{"text": user_msg}]}],
                 "generationConfig": {"temperature": 0.0},
             },
@@ -212,7 +220,12 @@ def check_ollama_status(probe_timeout: float = 1.5) -> dict[str, Any]:
         }
 
 
-def _invoke_single_provider(provider: str, user_msg: str) -> tuple[str | None, str, str]:
+def _invoke_single_provider(
+    provider: str,
+    user_msg: str,
+    *,
+    system_instruction: str = SYSTEM_INSTRUCTION,
+) -> tuple[str | None, str, str]:
     p = provider.lower().strip()
     if p == "ollama":
         base_url = validate_ollama_url_for_mode(
@@ -226,6 +239,7 @@ def _invoke_single_provider(provider: str, user_msg: str) -> tuple[str | None, s
             api_key=None,
             user_msg=user_msg,
             timeout_s=float(settings.OLLAMA_TIMEOUT_SECONDS),
+            system_instruction=system_instruction,
         )
         return text, "ollama", settings.OLLAMA_MODEL
 
@@ -242,6 +256,7 @@ def _invoke_single_provider(provider: str, user_msg: str) -> tuple[str | None, s
             api_key=settings.GROQ_API_KEY,
             user_msg=user_msg,
             timeout_s=timeout_s,
+            system_instruction=system_instruction,
         )
         return text, "groq", settings.GROQ_MODEL
 
@@ -257,6 +272,7 @@ def _invoke_single_provider(provider: str, user_msg: str) -> tuple[str | None, s
                 "HTTP-Referer": settings.OPENROUTER_SITE_URL,
                 "X-Title": settings.OPENROUTER_APP_NAME,
             },
+            system_instruction=system_instruction,
         )
         return text, "openrouter", settings.OPENROUTER_MODEL
 
@@ -266,17 +282,24 @@ def _invoke_single_provider(provider: str, user_msg: str) -> tuple[str | None, s
             model=settings.GEMINI_MODEL,
             user_msg=user_msg,
             timeout_s=timeout_s,
+            system_instruction=system_instruction,
         )
         return text, "gemini", settings.GEMINI_MODEL
 
     return None, "deterministic", "tool-synthesizer-v1"
 
 
-def call_local_ollama(prompt_payload: dict[str, Any]) -> tuple[str | None, str, str, str | None]:
+def call_local_ollama(
+    prompt_payload: dict[str, Any],
+    *,
+    system_instruction: str = SYSTEM_INSTRUCTION,
+) -> tuple[str | None, str, str, str | None]:
     """Invoke active local Ollama or explicitly opted-in hybrid BYOK provider; never fall back to cloud silently."""
     primary = settings.AI_PROVIDER.lower().strip()
     if not settings.ai_is_enabled or primary == "deterministic":
         return None, "deterministic", "tool-synthesizer-v1", "deterministic_mode"
+
+    invoke_kwargs = {"system_instruction": system_instruction} if system_instruction != SYSTEM_INSTRUCTION else {}
 
     # Strict Zero-Cost Guard: in zero_cost mode only local Ollama is attempted, zero cloud fallback.
     if settings.COST_MODE.lower() == "zero_cost" or not settings.ALLOW_CLOUD_LLM:
@@ -284,7 +307,7 @@ def call_local_ollama(prompt_payload: dict[str, Any]) -> tuple[str | None, str, 
             return None, "deterministic", "tool-synthesizer-v1", "cost_guard_blocked"
         user_msg = _format_user_msg(prompt_payload)
         try:
-            text, p_name, m_name = _invoke_single_provider("ollama", user_msg)
+            text, p_name, m_name = _invoke_single_provider("ollama", user_msg, **invoke_kwargs)
             if text:
                 return text, p_name, m_name, None
             return None, "deterministic", "tool-synthesizer-v1", "ollama_empty_response"
@@ -300,7 +323,7 @@ def call_local_ollama(prompt_payload: dict[str, Any]) -> tuple[str | None, str, 
     user_msg = _format_user_msg(prompt_payload)
     for candidate in order:
         try:
-            text, p_name, m_name = _invoke_single_provider(candidate, user_msg)
+            text, p_name, m_name = _invoke_single_provider(candidate, user_msg, **invoke_kwargs)
             if text:
                 return text, p_name, m_name, None
         except (ValueError, httpx.HTTPError, OSError, KeyError, IndexError, TypeError):

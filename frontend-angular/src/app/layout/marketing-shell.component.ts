@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 
 @Component({
   selector: 'ot-marketing-shell',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, ProjectRagChatbotComponent],
   template: `
     <div class="ot-mkt-wrap ot-dark-section">
       <header class="ot-mkt-header">
@@ -45,6 +46,7 @@ import { RouterModule } from '@angular/router';
           </div>
         </div>
       </footer>
+      <ot-project-rag-chatbot />
     </div>
   `,
   styles: [`

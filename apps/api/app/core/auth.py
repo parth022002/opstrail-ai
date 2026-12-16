@@ -137,3 +137,19 @@ async def get_current_actor(
         )
 
     return Actor(user_id="local-developer", auth_mode="dev_token", display_name="Local Developer", active_demo_role="owner")
+
+
+async def get_optional_actor(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    session_cookie: str | None = Cookie(default=None, alias=settings.SESSION_COOKIE_NAME),
+    x_demo_role: str | None = Header(default=None, alias="X-Demo-Role"),
+) -> Actor | None:
+    """Resolve authenticated actor when available; return None for public guide queries."""
+    try:
+        return await get_current_actor(
+            credentials=credentials,
+            session_cookie=session_cookie,
+            x_demo_role=x_demo_role,
+        )
+    except HTTPException:
+        return None

@@ -947,6 +947,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assistant/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask Project Assistant */
+        post: operations["ask_project_assistant_api_v1_assistant_ask_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -1720,6 +1737,81 @@ export interface components {
         MemberRoleUpdate: {
             /** Role */
             role: string;
+        };
+        /** RagChatMessage */
+        RagChatMessage: {
+            /** Role */
+            role: string;
+            /** Content */
+            content: string;
+        };
+        /** RagChatRequest */
+        RagChatRequest: {
+            /** Question */
+            question: string;
+            /**
+             * Current Route
+             * @default /
+             */
+            current_route: string;
+            /** Workspace Id */
+            workspace_id?: string | null;
+            /** Thread Id */
+            thread_id?: string | null;
+            /** History */
+            history?: components["schemas"]["RagChatMessage"][];
+        };
+        /** RagChatResponse */
+        RagChatResponse: {
+            /** Answer */
+            answer: string;
+            /** Intent */
+            intent: string;
+            /** Provider */
+            provider: string;
+            /** Model Name */
+            model_name: string;
+            /** Used Llm */
+            used_llm: boolean;
+            /**
+             * Refusal Triggered
+             * @default false
+             */
+            refusal_triggered: boolean;
+            /** Retrieval Passes */
+            retrieval_passes: number;
+            /** Rewritten Query */
+            rewritten_query?: string | null;
+            /** Citations */
+            citations?: components["schemas"]["RagCitationOut"][];
+            /** Suggested Routes */
+            suggested_routes?: components["schemas"]["RagRouteAction"][];
+            /** Retrieval Trace */
+            retrieval_trace?: string[];
+            /** Limitations */
+            limitations?: string[];
+        };
+        /** RagCitationOut */
+        RagCitationOut: {
+            /** Doc Id */
+            doc_id: string;
+            /** Title */
+            title: string;
+            /** Section */
+            section: string;
+            /** Source */
+            source: string;
+            /** Score */
+            score: number;
+            /** Excerpt */
+            excerpt: string;
+        };
+        /** RagRouteAction */
+        RagRouteAction: {
+            /** Label */
+            label: string;
+            /** Route */
+            route: string;
         };
         /** ReadinessCheckDetail */
         ReadinessCheckDetail: {
@@ -4017,6 +4109,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    ask_project_assistant_api_v1_assistant_ask_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Demo-Role"?: string | null;
+            };
+            path?: never;
+            cookie?: {
+                opstrail_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RagChatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RagChatResponse"];
                 };
             };
             /** @description Validation Error */
