@@ -1,12 +1,12 @@
 # Data Handling, Privacy & Retention Policy
 
-**Applies To:** All uploaded CSV/XES logs, canonical normalized artifacts (`Parquet` / `CSV.gz`), database rows, exports, local AI prompts, and OpenTelemetry logs.
+**Applies To:** All uploaded event logs (`.csv`, `.tsv`, `.txt`, `.log`, `.xlsx`, `.xes`, `.xml`, `.json`, `.jsonl`, `.ndjson`, `.parquet`, `.yaml`, `.yml`, `.gz`), canonical normalized artifacts (`Parquet` / `CSV.gz`), database rows, exports, local AI prompts, and OpenTelemetry logs.
 
 ---
 
 ## 1. Storage Zones & Lifecycle
-1. **Quarantine Zone (`quarantine/`):** Every uploaded CSV/XES byte stream lands in a generated object key (`workspaces/{ws_id}/datasets/{ds_id}/v{ver}/quarantine/...`) — raw client filenames are never used as filesystem paths or object keys. Path traversal (`..`, `/` prefixes) is blocked and logged.
-2. **Validation & Anti-Abuse Gate:** Enforces bounded byte size (`MAX_UPLOAD_BYTES`), row/column caps (`MAX_UPLOAD_ROWS`, `MAX_UPLOAD_COLUMNS`), max cell lengths (`MAX_FIELD_LENGTH`), workspace byte quotas (`MAX_WORKSPACE_STORAGE_BYTES`), `defusedxml` XXE prevention for XES, and CSV formula injection sanitization on exports (`=`, `+`, `-`, `@` prefix escaping).
+1. **Quarantine Zone (`quarantine/`):** Every uploaded byte stream lands in a generated object key (`workspaces/{ws_id}/datasets/{ds_id}/v{ver}/quarantine/...`) — raw client filenames are never used as filesystem paths or object keys. Path traversal (`..`, `/` prefixes) is blocked and logged.
+2. **Validation & Anti-Abuse Gate:** Enforces bounded byte size (`MAX_UPLOAD_BYTES`), row/column caps (`MAX_UPLOAD_ROWS`, `MAX_UPLOAD_COLUMNS`), max cell lengths (`MAX_FIELD_LENGTH`), workspace byte quotas (`MAX_WORKSPACE_STORAGE_BYTES`), per-format magic sniffing (`PAR1` Parquet, `PK\x03\x04` macro-free XLSX, bounded `.gz`), `defusedxml` XXE prevention for XES/XML/XLSX, API rate limiting (`RATE_LIMIT_RPM`), JSON payload caps (`MAX_JSON_BODY_BYTES`), and CSV formula injection sanitization on exports (`=`, `+`, `-`, `@` prefix escaping).
 3. **Approved Immutable Zone (`approved/`):** Once structurally validated via Pandera + domain rules, source files are stored immutably with SHA-256 digests (`checksum_sha256`). Subsequent mapping corrections create new immutable dataset versions; historical raw events are never silently deleted or rewritten.
 4. **Private Web Separation:** Storage resides outside any web-served static root (`./data/private` locally, or `STORAGE_ROOT`). Signed download URLs expire (`EXPORT_TTL_HOURS`, default 7 days).
 

@@ -160,6 +160,11 @@ class Settings(BaseSettings):
     OTEL_EXPORTER: str = "file"  # file | console | memory | off
     OTEL_LOCAL_TRACE_FILE: str = "traces/otel-spans.jsonl"
 
+    # Rate limits & request bounds
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_RPM: int = 60
+    MAX_JSON_BODY_BYTES: int = 2 * 1024 * 1024
+
     # Optional future S3-compatible storage (not provisioned by default)
     S3_BUCKET: str | None = None
     S3_ENDPOINT_URL: str | None = None
