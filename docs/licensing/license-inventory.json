@@ -1,0 +1,804 @@
+{
+  "python_packages": [
+    {
+      "ecosystem": "python",
+      "name": "alembic",
+      "version": "1.20.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "amqp",
+      "version": "5.4.2",
+      "license": "BSD"
+    },
+    {
+      "ecosystem": "python",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "anyio",
+      "version": "4.16.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "asgiref",
+      "version": "3.13.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "billiard",
+      "version": "4.3.2",
+      "license": "BSD"
+    },
+    {
+      "ecosystem": "python",
+      "name": "boto3",
+      "version": "1.44.23",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "botocore",
+      "version": "1.44.23",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "celery",
+      "version": "5.7.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license": "MPL-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click",
+      "version": "8.5.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click-didyoumean",
+      "version": "0.3.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click-plugins",
+      "version": "1.1.1.2",
+      "license": "New BSD"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click-repl",
+      "version": "0.4.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "colorama",
+      "version": "0.4.6",
+      "license": "BSD License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "coverage",
+      "version": "7.18.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "license": "Apache-2.0 OR BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "license": "PSFL"
+    },
+    {
+      "ecosystem": "python",
+      "name": "distro",
+      "version": "1.9.0",
+      "license": "Apache License, Version 2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "duckdb",
+      "version": "2.0.1",
+      "license": "MIT License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "fastapi",
+      "version": "0.168.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "h11",
+      "version": "0.16.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httptools",
+      "version": "0.9.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpx",
+      "version": "0.29.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "idna",
+      "version": "3.22",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "jmespath",
+      "version": "1.1.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "joblib",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "jsonpatch",
+      "version": "1.49",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "jsonpointer",
+      "version": "3.12",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "kombu",
+      "version": "5.7.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langchain-core",
+      "version": "1.9.4",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langchain-protocol",
+      "version": "0.0.22",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langgraph",
+      "version": "1.3.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langgraph-prebuilt",
+      "version": "1.1.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langgraph-sdk",
+      "version": "0.4.17",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "langsmith",
+      "version": "0.16.12",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "Mako",
+      "version": "1.4.3",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "license": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+    },
+    {
+      "ecosystem": "python",
+      "name": "mypy_extensions",
+      "version": "1.2.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "narwhals",
+      "version": "2.31.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-instrumentation",
+      "version": "0.67b1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-instrumentation-asgi",
+      "version": "0.67b1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-instrumentation-fastapi",
+      "version": "0.67b1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-sdk",
+      "version": "1.46.1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.67b1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-util-http",
+      "version": "0.67b1",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opstrail-ai-api",
+      "version": "0.2.0",
+      "license": "UNKNOWN"
+    },
+    {
+      "ecosystem": "python",
+      "name": "ormsgpack",
+      "version": "1.13.1",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "packaging",
+      "version": "26.3",
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pandas",
+      "version": "3.1.2",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pandera",
+      "version": "0.36.0",
+      "license": "MIT License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pillow",
+      "version": "12.3.0",
+      "license": "MIT-CMU"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pip",
+      "version": "26.2.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "prompt_toolkit",
+      "version": "3.0.53",
+      "license": "BSD License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "psycopg",
+      "version": "3.3.10",
+      "license": "LGPL-3.0-only"
+    },
+    {
+      "ecosystem": "python",
+      "name": "psycopg-binary",
+      "version": "3.3.10",
+      "license": "LGPL-3.0-only"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pytest",
+      "version": "9.2.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "license": "Dual License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "redis",
+      "version": "8.2.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "reportlab",
+      "version": "5.1.0",
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+    },
+    {
+      "ecosystem": "python",
+      "name": "requests",
+      "version": "2.34.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "license": "Apache 2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "ruff",
+      "version": "0.17.7",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "s3transfer",
+      "version": "0.19.3",
+      "license": "Apache License 2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "scikit-learn",
+      "version": "1.10.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "scipy",
+      "version": "1.18.1",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+    },
+    {
+      "ecosystem": "python",
+      "name": "simpy",
+      "version": "4.1.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "six",
+      "version": "1.17.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "SQLAlchemy",
+      "version": "2.1.10",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "starlette",
+      "version": "1.10.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "tenacity",
+      "version": "9.1.4",
+      "license": "Apache 2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "truststore",
+      "version": "0.10.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typeguard",
+      "version": "4.7.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing-inspect",
+      "version": "0.9.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "tzdata",
+      "version": "2026.6",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "python",
+      "name": "tzlocal",
+      "version": "5.4.5",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "uuid_utils",
+      "version": "0.20.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "vine",
+      "version": "5.1.0",
+      "license": "BSD"
+    },
+    {
+      "ecosystem": "python",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "python",
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "license": "MIT License"
+    },
+    {
+      "ecosystem": "python",
+      "name": "websockets",
+      "version": "16.1.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "wrapt",
+      "version": "2.5.2",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "xxhash",
+      "version": "4.1.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "ecosystem": "python",
+      "name": "zstandard",
+      "version": "0.26.0",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "npm_direct_packages": [
+    {
+      "ecosystem": "npm",
+      "name": "@angular/animations",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/build",
+      "version": "21.2.33",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/cdk",
+      "version": "21.2.14",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/cli",
+      "version": "21.2.33",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/common",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/compiler",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/compiler-cli",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/core",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/forms",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/material",
+      "version": "21.2.14",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/platform-browser",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@angular/router",
+      "version": "21.2.27",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/test",
+      "version": "1.66.0",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "version": "28.1.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "openapi-typescript",
+      "version": "7.13.0",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "plotly.js-dist-min",
+      "version": "4.3.1",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prettier",
+      "version": "3.10.2",
+      "license": "MIT"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest",
+      "version": "4.1.12",
+      "license": "MIT"
+    }
+  ]
+}

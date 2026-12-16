@@ -1,0 +1,48 @@
+:root {
+  /* OpsTrail Dark-Navy Marketing & Brand Palette */
+  --ot-navy-950: #05091f;
+  --ot-navy-900: #0b1430;
+  --ot-navy-800: #182746;
+  --ot-navy-700: #22355c;
+  --ot-cyan-400: #21dce7;
+  --ot-cyan-700: #087f96;
+  --ot-blue-500: #3e9cfb;
+  --ot-violet-500: #7b4cf4;
+  --ot-violet-700: #6845d8;
+
+  /* OpsTrail Light Analytical Workspace Tokens */
+  --ot-canvas-light: #f5f7fb;
+  --ot-surface-white: #ffffff;
+  --ot-surface-subtle: #eef3f9;
+  --ot-ink-primary: #16233a;
+  --ot-ink-secondary: #52627a;
+  --ot-border-light: #dce4ef;
+
+  /* Semantic Status Colors (WCAG 2.2 AA contrast compliant) */
+  --ot-status-ok-bg: #e6f7f1;
+  --ot-status-ok-fg: #0b6b4c;
+  --ot-status-warn-bg: #fff5e5;
+  --ot-status-warn-fg: #8c5200;
+  --ot-status-bad-bg: #fdebec;
+  --ot-status-bad-fg: #a11a26;
+  --ot-status-info-bg: #eaf4ff;
+  --ot-status-info-fg: #10559c;
+  --ot-status-gated-bg: #f3effe;
+  --ot-status-gated-fg: #5432bd;
+
+  /* Epistemic Value Badges */
+  --ot-epistemic-observed-bg: #e8f7fa;
+  --ot-epistemic-observed-fg: #066173;
+  --ot-epistemic-computed-bg: #eaf1ff;
+  --ot-epistemic-computed-fg: #1b4b9c;
+  --ot-epistemic-predicted-bg: #f3effe;
+  --ot-epistemic-predicted-fg: #5432bd;
+  --ot-epistemic-simulated-bg: #fdf1e6;
+  --ot-epistemic-simulated-fg: #8f4700;
+
+  --ot-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --ot-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ot-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ot-radius-card: 14px;
+  --ot-radius-pill: 999px;
+}

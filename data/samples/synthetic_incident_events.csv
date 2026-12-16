@@ -1,0 +1,28 @@
+case_id,activity,timestamp,resource,queue,priority,status,event_id
+INC-SYN-1001,Incident Created,2026-01-05T09:00:00Z,Portal,Service Desk,P2,Open,E-0001
+INC-SYN-1001,Initial Triage,2026-01-05T09:12:00Z,Agent A,Service Desk,P2,In Progress,E-0002
+INC-SYN-1001,Assigned to Resolver,2026-01-05T10:05:00Z,Agent A,Network Team,P2,In Progress,E-0003
+INC-SYN-1001,Investigation,2026-01-05T11:15:00Z,Engineer B,Network Team,P2,In Progress,E-0004
+INC-SYN-1001,Resolved,2026-01-05T13:10:00Z,Engineer B,Network Team,P2,Resolved,E-0005
+INC-SYN-1002,Incident Created,2026-01-05T09:20:00Z,Portal,Service Desk,P1,Open,E-0006
+INC-SYN-1002,Initial Triage,2026-01-05T09:32:00Z,Agent C,Service Desk,P1,In Progress,E-0007
+INC-SYN-1002,Assigned to Resolver,2026-01-05T09:55:00Z,Agent C,Application Team,P1,In Progress,E-0008
+INC-SYN-1002,Investigation,2026-01-05T10:20:00Z,Engineer D,Application Team,P1,In Progress,E-0009
+INC-SYN-1002,Pending Customer,2026-01-05T11:00:00Z,Engineer D,Application Team,P1,Pending,E-0010
+INC-SYN-1002,Investigation,2026-01-05T14:10:00Z,Engineer D,Application Team,P1,In Progress,E-0011
+INC-SYN-1002,Resolved,2026-01-05T16:00:00Z,Engineer D,Application Team,P1,Resolved,E-0012
+INC-SYN-1003,Incident Created,2026-01-06T08:30:00Z,Email,Service Desk,P3,Open,E-0013
+INC-SYN-1003,Initial Triage,2026-01-06T09:15:00Z,Agent A,Service Desk,P3,In Progress,E-0014
+INC-SYN-1003,Resolved,2026-01-06T10:00:00Z,Agent A,Service Desk,P3,Resolved,E-0015
+INC-SYN-1004,Incident Created,2026-01-06T10:00:00Z,Portal,Service Desk,P2,Open,E-0016
+INC-SYN-1004,Initial Triage,2026-01-06T10:18:00Z,Agent C,Service Desk,P2,In Progress,E-0017
+INC-SYN-1004,Assigned to Resolver,2026-01-06T11:00:00Z,Agent C,Database Team,P2,In Progress,E-0018
+INC-SYN-1004,Investigation,2026-01-06T12:40:00Z,Engineer E,Database Team,P2,In Progress,E-0019
+INC-SYN-1004,Reassigned,2026-01-06T14:30:00Z,Engineer E,Platform Team,P2,In Progress,E-0020
+INC-SYN-1004,Investigation,2026-01-06T15:10:00Z,Engineer F,Platform Team,P2,In Progress,E-0021
+INC-SYN-1004,Resolved,2026-01-06T17:20:00Z,Engineer F,Platform Team,P2,Resolved,E-0022
+INC-SYN-1005,Incident Created,2026-01-07T07:50:00Z,Monitoring,Service Desk,P1,Open,E-0023
+INC-SYN-1005,Initial Triage,2026-01-07T08:02:00Z,Agent B,Service Desk,P1,In Progress,E-0024
+INC-SYN-1005,Assigned to Resolver,2026-01-07T08:25:00Z,Agent B,Infrastructure Team,P1,In Progress,E-0025
+INC-SYN-1005,Investigation,2026-01-07T09:10:00Z,Engineer C,Infrastructure Team,P1,In Progress,E-0026
+INC-SYN-1005,Resolved,2026-01-07T10:35:00Z,Engineer C,Infrastructure Team,P1,Resolved,E-0027

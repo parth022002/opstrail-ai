@@ -1,0 +1,119 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: opstrail
+      POSTGRES_USER: opstrail
+      POSTGRES_PASSWORD: opstrail_local_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - opstrail_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opstrail -d opstrail"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - opstrail_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://opstrail:opstrail_local_password@db:5432/opstrail
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      STORAGE_ROOT: /var/lib/opstrail
+    ports:
+      - "8000:8000"
+    volumes:
+      - opstrail_files:/var/lib/opstrail
+      - ./analytics:/analytics:ro
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    command: sh -c "pip install --no-deps --no-build-isolation -e /analytics && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://opstrail:opstrail_local_password@db:5432/opstrail
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      STORAGE_ROOT: /var/lib/opstrail
+    volumes:
+      - opstrail_files:/var/lib/opstrail
+      - ./analytics:/analytics:ro
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    command: sh -c "pip install --no-deps --no-build-isolation -e /analytics && celery -A app.jobs.celery_app.celery_app worker --loglevel=INFO --concurrency=2"
+
+  frontend:
+    build:
+      context: ./frontend-angular
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+
+  # Optional non-default local AI runtime profile (`docker compose --profile ollama up`)
+  # Never auto-downloads weights; pull manually with `docker compose exec ollama ollama pull qwen3:4b`.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - opstrail_ollama:/root/.ollama
+
+  # Optional BSD-3-Clause Valkey broker profile (`docker compose --profile valkey up`)
+  valkey:
+    image: valkey/valkey:8-alpine
+    profiles: ["valkey"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - opstrail_valkey:/data
+
+  # Optional self-hosted Langfuse tracing profile (`docker compose --profile langfuse up`)
+  # Requires ~2-4 GB additional RAM locally; never required for core OpsTrail analytics or OTel traces.
+  langfuse:
+    image: langfuse/langfuse:2
+    profiles: ["langfuse"]
+    ports:
+      - "3100:3000"
+    environment:
+      DATABASE_URL: postgresql://opstrail:opstrail_local_password@db:5432/opstrail
+      NEXTAUTH_SECRET: local-only-langfuse-secret-change-me
+      SALT: local-only-langfuse-salt-change-me
+      NEXTAUTH_URL: http://localhost:3100
+      TELEMETRY_ENABLED: "false"
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  opstrail_pgdata:
+  opstrail_redis:
+  opstrail_files:
+  opstrail_ollama:
+  opstrail_valkey:

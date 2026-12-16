@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  analytics-and-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "./analytics[dev]" -e "./apps/api[dev]"
+      - run: ruff check apps/api analytics
+      - run: pytest analytics/tests -v
+      - run: cd apps/api && pytest tests -v
+      - run: python scripts/export_openapi.py && git diff --exit-code contracts/openapi/openapi.json
+
+  frontend-angular:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend-angular/package-lock.json
+      - run: cd frontend-angular && npm ci --legacy-peer-deps
+      - run: cd frontend-angular && npm run generate:api
+      - run: cd frontend-angular && npm run typecheck
+      - run: cd frontend-angular && npm run test
+      - run: cd frontend-angular && npm run build

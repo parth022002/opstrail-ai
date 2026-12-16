@@ -1,0 +1,64 @@
+services:
+  - type: web
+    name: opstrail-ai-api
+    runtime: python
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    buildCommand: pip install --upgrade pip && pip install ./analytics ./apps/api
+    startCommand: cd apps/api && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: staging
+      - key: AUTH_MODE
+        value: dev_session
+      - key: COST_MODE
+        value: hybrid_byok
+      - key: ALLOW_CLOUD_LLM
+        value: "true"
+      - key: ALLOW_PAID_PROVIDERS
+        value: "false"
+      - key: ALLOW_EXTERNAL_TELEMETRY
+        value: "false"
+      - key: AI_ENABLED
+        value: "true"
+      - key: FEATURE_AI_ANALYST
+        value: "true"
+      - key: AI_PROVIDER
+        value: groq
+      - key: AI_FALLBACK_ORDER
+        value: groq,openrouter,gemini
+      - key: OLLAMA_BASE_URL
+        value: http://localhost:11434/v1
+      - key: OLLAMA_MODEL
+        value: qwen3:4b
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: OPENROUTER_MODEL
+        value: nvidia/nemotron-3.5-lightning:free
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: JOB_EXECUTION_MODE
+        value: inline
+      - key: STORAGE_BACKEND
+        value: local
+      - key: STORAGE_ROOT
+        value: /tmp/opstrail-data
+      - key: OTEL_EXPORTER
+        value: console
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: CASE_ID_HMAC_KEY
+        generateValue: true
+      - key: SESSION_SECRET_KEY
+        generateValue: true
+      - key: DOWNLOAD_SIGNING_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

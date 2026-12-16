@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opstrail.ai/contracts/canonical_event.schema.json",
+  "title": "OpsTrail Canonical Event Schema v1.0",
+  "type": "object",
+  "required": [
+    "case_id",
+    "case_ref",
+    "activity",
+    "timestamp_utc",
+    "source_row_index"
+  ],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1, "description": "Normalized source case identifier (server-side only; masked/HMAC in outputs)." },
+    "case_ref": { "type": "string", "minLength": 12, "description": "HMAC-SHA256 deterministic opaque case reference for evidence & timelines." },
+    "activity": { "type": "string", "minLength": 1, "description": "Canonical mapped/aliased process activity name." },
+    "raw_activity": { "type": ["string", "null"], "description": "Original unaliased activity label before mapping aliases." },
+    "timestamp_utc": { "type": "string", "format": "date-time", "description": "Normalized UTC ISO-8601 event timestamp." },
+    "source_row_index": { "type": "integer", "minimum": 0, "description": "1-based/0-based deterministic row index for lineage and stable tie-breaking." },
+    "event_id": { "type": ["string", "null"] },
+    "lifecycle": { "type": ["string", "null"] },
+    "activity_instance_id": { "type": ["string", "null"] },
+    "resource_ref": { "type": ["string", "null"], "description": "Pseudonymized/opaque resolver identifier where PII redaction applies." },
+    "queue": { "type": ["string", "null"] },
+    "previous_queue": { "type": ["string", "null"] },
+    "status": { "type": ["string", "null"] },
+    "outcome": { "type": ["string", "null"] },
+    "priority": { "type": ["string", "null"] },
+    "category": { "type": ["string", "null"] },
+    "channel": { "type": ["string", "null"] },
+    "created_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "due_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "resolved_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "sla_paused_minutes": { "type": ["number", "null"], "minimum": 0 },
+    "sla_policy_id": { "type": ["string", "null"] },
+    "calendar_id": { "type": ["string", "null"] },
+    "source_timezone": { "type": "string", "default": "UTC" }
+  },
+  "additionalProperties": false
+}

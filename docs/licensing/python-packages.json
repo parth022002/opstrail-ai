@@ -1,0 +1,562 @@
+[
+  {
+    "name": "alembic",
+    "version": "1.20.1",
+    "license": "MIT"
+  },
+  {
+    "name": "amqp",
+    "version": "5.4.2",
+    "license": "BSD"
+  },
+  {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT"
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT"
+  },
+  {
+    "name": "asgiref",
+    "version": "3.13.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "billiard",
+    "version": "4.3.2",
+    "license": "BSD"
+  },
+  {
+    "name": "boto3",
+    "version": "1.44.23",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "botocore",
+    "version": "1.44.23",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "celery",
+    "version": "5.7.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license": "MIT"
+  },
+  {
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "click-didyoumean",
+    "version": "0.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "click-plugins",
+    "version": "1.1.1.2",
+    "license": "New BSD"
+  },
+  {
+    "name": "click-repl",
+    "version": "0.4.1",
+    "license": "MIT"
+  },
+  {
+    "name": "cloudpickle",
+    "version": "3.1.3",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "colorama",
+    "version": "0.4.6",
+    "license": "UNKNOWN"
+  },
+  {
+    "name": "coverage",
+    "version": "7.18.0",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "cryptography",
+    "version": "51.0.1",
+    "license": "Apache-2.0 OR BSD-3-Clause"
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "license": "PSFL"
+  },
+  {
+    "name": "distro",
+    "version": "1.9.0",
+    "license": "Apache License, Version 2.0"
+  },
+  {
+    "name": "duckdb",
+    "version": "2.0.1",
+    "license": "UNKNOWN"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.168.0",
+    "license": "MIT"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.18.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "httptools",
+    "version": "0.9.0",
+    "license": "MIT"
+  },
+  {
+    "name": "httpx",
+    "version": "0.29.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.18.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "idna",
+    "version": "3.22",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "license": "MIT"
+  },
+  {
+    "name": "jmespath",
+    "version": "1.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "joblib",
+    "version": "1.6.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.49",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.12",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "kombu",
+    "version": "5.7.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "langchain-core",
+    "version": "1.9.4",
+    "license": "MIT"
+  },
+  {
+    "name": "langchain-protocol",
+    "version": "0.0.22",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph",
+    "version": "1.3.3",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-checkpoint",
+    "version": "4.3.2",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-prebuilt",
+    "version": "1.1.3",
+    "license": "MIT"
+  },
+  {
+    "name": "langgraph-sdk",
+    "version": "0.4.17",
+    "license": "MIT"
+  },
+  {
+    "name": "langsmith",
+    "version": "0.16.12",
+    "license": "MIT"
+  },
+  {
+    "name": "Mako",
+    "version": "1.4.3",
+    "license": "MIT"
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "meteorjson",
+    "version": "3.13.0",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+  },
+  {
+    "name": "mypy_extensions",
+    "version": "1.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "narwhals",
+    "version": "2.31.0",
+    "license": "MIT"
+  },
+  {
+    "name": "numpy",
+    "version": "2.5.5",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.46.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-instrumentation",
+    "version": "0.67b1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-instrumentation-asgi",
+    "version": "0.67b1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-instrumentation-fastapi",
+    "version": "0.67b1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-sdk",
+    "version": "1.46.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-semantic-conventions",
+    "version": "0.67b1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opentelemetry-util-http",
+    "version": "0.67b1",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "opstrail-ai-api",
+    "version": "0.2.0",
+    "license": "UNKNOWN"
+  },
+  {
+    "name": "ormsgpack",
+    "version": "1.13.1",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "name": "packaging",
+    "version": "26.3",
+    "license": "Apache-2.0 OR BSD-2-Clause"
+  },
+  {
+    "name": "pandas",
+    "version": "3.1.2",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "pandera",
+    "version": "0.36.0",
+    "license": "MIT License"
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0",
+    "license": "MIT-CMU"
+  },
+  {
+    "name": "pip",
+    "version": "26.2.2",
+    "license": "MIT"
+  },
+  {
+    "name": "pluggy",
+    "version": "1.7.0",
+    "license": "MIT"
+  },
+  {
+    "name": "prompt_toolkit",
+    "version": "3.0.53",
+    "license": "UNKNOWN"
+  },
+  {
+    "name": "psycopg",
+    "version": "3.3.10",
+    "license": "LGPL-3.0-only"
+  },
+  {
+    "name": "psycopg-binary",
+    "version": "3.3.10",
+    "license": "LGPL-3.0-only"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT"
+  },
+  {
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "license": "MIT"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "license": "MIT"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "name": "pytest",
+    "version": "9.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "pytest-cov",
+    "version": "7.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "license": "Dual License"
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.34",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.4",
+    "license": "MIT"
+  },
+  {
+    "name": "redis",
+    "version": "8.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "reportlab",
+    "version": "5.1.0",
+    "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "requests-toolbelt",
+    "version": "1.0.0",
+    "license": "Apache 2.0"
+  },
+  {
+    "name": "ruff",
+    "version": "0.17.7",
+    "license": "MIT"
+  },
+  {
+    "name": "s3transfer",
+    "version": "0.19.3",
+    "license": "Apache License 2.0"
+  },
+  {
+    "name": "scikit-learn",
+    "version": "1.10.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "scipy",
+    "version": "1.18.1",
+    "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+  },
+  {
+    "name": "simpy",
+    "version": "4.1.2",
+    "license": "MIT"
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "license": "MIT"
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "name": "SQLAlchemy",
+    "version": "2.1.10",
+    "license": "MIT"
+  },
+  {
+    "name": "starlette",
+    "version": "1.10.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "tenacity",
+    "version": "9.1.4",
+    "license": "Apache 2.0"
+  },
+  {
+    "name": "threadpoolctl",
+    "version": "3.8.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "license": "MIT"
+  },
+  {
+    "name": "typeguard",
+    "version": "4.7.0",
+    "license": "MIT"
+  },
+  {
+    "name": "typing-inspect",
+    "version": "0.9.0",
+    "license": "MIT"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "license": "Apache-2.0"
+  },
+  {
+    "name": "tzlocal",
+    "version": "5.4.5",
+    "license": "MIT"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT"
+  },
+  {
+    "name": "uuid_utils",
+    "version": "0.20.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.56.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "vine",
+    "version": "5.1.0",
+    "license": "BSD"
+  },
+  {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "license": "MIT"
+  },
+  {
+    "name": "wcwidth",
+    "version": "0.9.6",
+    "license": "UNKNOWN"
+  },
+  {
+    "name": "websockets",
+    "version": "16.1.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "name": "wrapt",
+    "version": "2.5.2",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "name": "xxhash",
+    "version": "4.1.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "name": "zstandard",
+    "version": "0.26.0",
+    "license": "BSD-3-Clause"
+  }
+]
