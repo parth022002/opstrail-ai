@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { OpsTrailThemeService } from '../core/theme/theme.service';
 import { OpsTrailLogoComponent } from '../shared/components/brand-logo.component';
 import { OpsTrailIconComponent } from '../shared/components/ot-icon.component';
 import { StatusBadgeComponent } from '../shared/components/status-badge.component';
@@ -25,7 +24,7 @@ import { WorkspaceFacade } from '../state/workspace.facade';
     <div class="ot-app-layout">
       <aside class="ot-sidebar" aria-label="OpsTrail workspace navigation">
         <a routerLink="/" class="ot-brand-link" aria-label="OpsTrail AI Home">
-          <ot-brand-logo variant="dark" [compact]="true" />
+          <ot-brand-logo [compact]="true" />
         </a>
 
         <div class="ot-ws-picker">
@@ -102,16 +101,6 @@ import { WorkspaceFacade } from '../state/workspace.facade';
             </span>
           </div>
           <div class="ot-topbar-actions">
-            <button
-              mat-stroked-button
-              type="button"
-              data-testid="theme-toggle"
-              [attr.aria-label]="themeSvc.theme() === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'"
-              (click)="themeSvc.toggle()"
-            >
-              <ot-icon [name]="themeSvc.theme() === 'dark' ? 'sun' : 'moon'" [size]="16" />
-              {{ themeSvc.theme() === 'dark' ? 'Light Canvas' : 'Dark Canvas' }}
-            </button>
             <button mat-stroked-button type="button" (click)="facade.bootstrap()">Refresh</button>
             <a mat-flat-button color="primary" routerLink="/">Overview Site</a>
           </div>
@@ -147,10 +136,10 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       min-height: 100vh;
       color: var(--ot-ink-primary);
       background:
-        radial-gradient(circle at 84% 5%, rgba(44, 234, 163, 0.08), transparent 36%),
-        radial-gradient(circle at 26% 94%, rgba(157, 123, 255, 0.08), transparent 34%),
-        var(--ot-canvas-light);
-      transition: background 220ms ease, color 180ms ease;
+        radial-gradient(circle at 84% 5%, rgba(30, 227, 181, 0.11), transparent 38%),
+        radial-gradient(circle at 26% 94%, rgba(255, 143, 76, 0.09), transparent 36%),
+        radial-gradient(circle at 60% 50%, rgba(152, 114, 255, 0.08), transparent 44%),
+        linear-gradient(155deg, #06131F 0%, #0A172F 48%, #181842 100%);
     }
     .ot-sidebar {
       position: sticky;
@@ -158,15 +147,16 @@ import { WorkspaceFacade } from '../state/workspace.facade';
       height: 100vh;
       overflow-y: auto;
       background:
-        radial-gradient(circle at 18% 0%, rgba(44, 234, 163, 0.16), transparent 44%),
-        radial-gradient(circle at 92% 18%, rgba(157, 123, 255, 0.18), transparent 48%),
-        linear-gradient(180deg, #050714 0%, #090E27 65%, #06091B 100%);
+        radial-gradient(circle at 18% 0%, rgba(30, 227, 181, 0.16), transparent 44%),
+        radial-gradient(circle at 92% 24%, rgba(152, 114, 255, 0.2), transparent 50%),
+        radial-gradient(circle at 15% 88%, rgba(255, 143, 76, 0.12), transparent 44%),
+        linear-gradient(180deg, #05111C 0%, #091832 52%, #17163B 100%);
       color: #e9effa;
       padding: 1.25rem 1rem;
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
-      border-right: 1px solid rgba(44, 234, 163, 0.16);
+      border-right: 1px solid rgba(30, 227, 181, 0.2);
     }
     .ot-brand-link { display: inline-flex; align-items: center; text-decoration: none; padding: 0.25rem 0.2rem; }
     .ot-ws-picker {
@@ -278,7 +268,6 @@ import { WorkspaceFacade } from '../state/workspace.facade';
 })
 export class AppShellComponent implements OnInit {
   protected readonly facade = inject(WorkspaceFacade);
-  protected readonly themeSvc = inject(OpsTrailThemeService);
 
   ngOnInit(): void {
     void this.facade.bootstrap();

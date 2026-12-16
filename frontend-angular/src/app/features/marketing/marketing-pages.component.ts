@@ -3,7 +3,6 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { OpsTrailApiService } from '../../api/opstrail-api.service';
-import { OpsTrailThemeService } from '../../core/theme/theme.service';
 import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component';
 
 @Component({
@@ -34,7 +33,7 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
         </div>
       </div>
 
-      <aside class="ot-hero-visual" [class.ot-vis-light]="themeSvc.theme() === 'light'" aria-label="Interactive process discovery flow schematic">
+      <aside class="ot-hero-visual" aria-label="Interactive process discovery flow schematic">
         <div class="ot-vis-head">
           <span class="ot-vis-title">Process Flow Schematic</span>
           <span class="ot-vis-badge">Observed + Computed</span>
@@ -42,30 +41,31 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
         <svg class="ot-hero-svg" viewBox="0 0 460 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Process mining discovery graph schematic">
           <defs>
             <linearGradient id="otNodeBorder" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2CEAA3" />
-              <stop offset="100%" stop-color="#9D7BFF" />
+              <stop offset="0%" stop-color="#1EE3B5" />
+              <stop offset="55%" stop-color="#1AD2F0" />
+              <stop offset="100%" stop-color="#FF8F4C" />
             </linearGradient>
           </defs>
-          <path d="M 110 74 C 165 74, 175 74, 224 74" stroke="#18D2EA" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
-          <path d="M 284 96 C 284 140, 210 148, 175 182" stroke="#2CEAA3" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
-          <path d="M 205 204 C 265 204, 285 204, 338 204" stroke="#9D7BFF" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
-          <path d="M 135 182 C 95 142, 185 112, 232 94" stroke="#FF9F43" stroke-width="2" stroke-dasharray="4 5" stroke-opacity="0.9" />
+          <path d="M 110 74 C 165 74, 175 74, 224 74" stroke="#1AD2F0" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
+          <path d="M 284 96 C 284 140, 210 148, 175 182" stroke="#1EE3B5" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
+          <path d="M 205 204 C 265 204, 285 204, 338 204" stroke="#9872FF" stroke-width="2.4" stroke-dasharray="6 6" class="ot-edge-anim" />
+          <path d="M 135 182 C 95 142, 185 112, 232 94" stroke="#FF8F4C" stroke-width="2" stroke-dasharray="4 5" stroke-opacity="0.92" />
 
-          <rect x="20" y="48" width="94" height="52" rx="12" [attr.fill]="themeSvc.theme() === 'light' ? '#FFFFFF' : '#0B1026'" stroke="url(#otNodeBorder)" stroke-width="1.8" />
-          <text x="67" y="71" [attr.fill]="themeSvc.theme() === 'light' ? '#0A1633' : '#F3F7FF'" font-size="11.5" font-weight="600" text-anchor="middle">Ingest</text>
-          <text x="67" y="87" [attr.fill]="themeSvc.theme() === 'light' ? '#485C80' : '#9BB5E0'" font-size="9.5" text-anchor="middle">Quarantine</text>
+          <rect x="20" y="48" width="94" height="52" rx="12" fill="#09182E" stroke="url(#otNodeBorder)" stroke-width="1.8" />
+          <text x="67" y="71" fill="#F2F6FF" font-size="11.5" font-weight="600" text-anchor="middle">Ingest</text>
+          <text x="67" y="87" fill="#9BB5E0" font-size="9.5" text-anchor="middle">Quarantine</text>
 
-          <rect x="224" y="48" width="116" height="52" rx="12" [attr.fill]="themeSvc.theme() === 'light' ? '#FFFFFF' : '#0B1026'" stroke="#18D2EA" stroke-width="1.8" />
-          <text x="282" y="71" [attr.fill]="themeSvc.theme() === 'light' ? '#0A1633' : '#F3F7FF'" font-size="11.5" font-weight="600" text-anchor="middle">Pandera + Map</text>
-          <text x="282" y="87" [attr.fill]="themeSvc.theme() === 'light' ? '#07748B' : '#18D2EA'" font-size="9.5" text-anchor="middle">Canonical Parquet</text>
+          <rect x="224" y="48" width="116" height="52" rx="12" fill="#09182E" stroke="#1AD2F0" stroke-width="1.8" />
+          <text x="282" y="71" fill="#F2F6FF" font-size="11.5" font-weight="600" text-anchor="middle">Pandera + Map</text>
+          <text x="282" y="87" fill="#1AD2F0" font-size="9.5" text-anchor="middle">Canonical Parquet</text>
 
-          <rect x="86" y="178" width="118" height="52" rx="12" [attr.fill]="themeSvc.theme() === 'light' ? '#FFFFFF' : '#0B1026'" stroke="#9D7BFF" stroke-width="1.8" />
-          <text x="145" y="201" [attr.fill]="themeSvc.theme() === 'light' ? '#0A1633' : '#F3F7FF'" font-size="11.5" font-weight="600" text-anchor="middle">DFG &amp; Variants</text>
-          <text x="145" y="217" [attr.fill]="themeSvc.theme() === 'light' ? '#542EBE' : '#C4B5FD'" font-size="9.5" text-anchor="middle">M01–M17 DuckDB</text>
+          <rect x="86" y="178" width="118" height="52" rx="12" fill="#131639" stroke="#9872FF" stroke-width="1.8" />
+          <text x="145" y="201" fill="#F2F6FF" font-size="11.5" font-weight="600" text-anchor="middle">DFG &amp; Variants</text>
+          <text x="145" y="217" fill="#C4B5FD" font-size="9.5" text-anchor="middle">M01–M17 DuckDB</text>
 
-          <rect x="336" y="178" width="106" height="52" rx="12" [attr.fill]="themeSvc.theme() === 'light' ? '#FFFFFF' : '#0B1026'" stroke="#2CEAA3" stroke-width="1.8" />
-          <text x="389" y="201" [attr.fill]="themeSvc.theme() === 'light' ? '#0A1633' : '#F3F7FF'" font-size="11.5" font-weight="600" text-anchor="middle">Actions</text>
-          <text x="389" y="217" [attr.fill]="themeSvc.theme() === 'light' ? '#058A6E' : '#2CEAA3'" font-size="9.5" text-anchor="middle">Human Approved</text>
+          <rect x="336" y="178" width="106" height="52" rx="12" fill="#0A1D2F" stroke="#1EE3B5" stroke-width="1.8" />
+          <text x="389" y="201" fill="#F2F6FF" font-size="11.5" font-weight="600" text-anchor="middle">Actions</text>
+          <text x="389" y="217" fill="#1EE3B5" font-size="9.5" text-anchor="middle">Human Approved</text>
 
           <circle cx="168" cy="74" r="4.2" fill="#2CEAA3" class="ot-packet" />
         </svg>
@@ -134,9 +134,9 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
       padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none;
     }
     .ot-btn-primary {
-      background: linear-gradient(100deg, #2CEAA3, #18D2EA, #9D7BFF);
-      color: #050919;
-      box-shadow: 0 8px 24px rgba(44, 234, 163, 0.24);
+      background: linear-gradient(100deg, #1EE3B5, #1AD2F0, #FF8F4C);
+      color: #04101C;
+      box-shadow: 0 8px 26px rgba(30, 227, 181, 0.28);
     }
     .ot-btn-ghost { border: 1px solid var(--ot-mkt-card-border); background: var(--ot-mkt-card); color: var(--ot-mkt-ink); font-weight: 600; }
     .ot-cap-strip { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
@@ -155,7 +155,7 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
     .ot-vis-title { font-size: 0.82rem; font-weight: 600; color: var(--ot-mkt-ink); }
     .ot-vis-badge {
       font-size: 0.72rem; font-weight: 600; color: var(--ot-mkt-accent);
-      background: rgba(44, 234, 163, 0.14); border: 1px solid rgba(44, 234, 163, 0.35);
+      background: rgba(30, 227, 181, 0.14); border: 1px solid rgba(30, 227, 181, 0.35);
       padding: 0.18rem 0.55rem; border-radius: 999px;
     }
     .ot-hero-svg { width: 100%; height: auto; display: block; }
@@ -184,13 +184,13 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
       display: inline-flex; align-items: center; justify-content: center;
       width: 40px; height: 40px; border-radius: 10px; margin-bottom: 0.8rem;
     }
-    .ot-badge-jade { background: rgba(44, 234, 163, 0.16); color: #2CEAA3; border: 1px solid rgba(44, 234, 163, 0.34); }
-    .ot-badge-cyan { background: rgba(24, 210, 234, 0.16); color: #18D2EA; border: 1px solid rgba(24, 210, 234, 0.34); }
-    .ot-badge-iris { background: rgba(157, 123, 255, 0.16); color: #9D7BFF; border: 1px solid rgba(157, 123, 255, 0.34); }
+    .ot-badge-jade { background: rgba(30, 227, 181, 0.16); color: #1EE3B5; border: 1px solid rgba(30, 227, 181, 0.36); }
+    .ot-badge-cyan { background: rgba(255, 143, 76, 0.16); color: #FF8F4C; border: 1px solid rgba(255, 143, 76, 0.36); }
+    .ot-badge-iris { background: rgba(152, 114, 255, 0.16); color: #9872FF; border: 1px solid rgba(152, 114, 255, 0.36); }
     .ot-format-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
     .ot-format-pills span {
       font-size: 0.75rem; font-weight: 600; color: var(--ot-mkt-ink);
-      background: rgba(44, 234, 163, 0.12); border: 1px solid var(--ot-mkt-card-border);
+      background: rgba(30, 227, 181, 0.12); border: 1px solid var(--ot-mkt-card-border);
       padding: 0.22rem 0.6rem; border-radius: 8px;
     }
     @media (max-width: 920px) {
@@ -198,9 +198,7 @@ import { OpsTrailIconComponent } from '../../shared/components/ot-icon.component
     }
   `],
 })
-export class LandingPageComponent {
-  protected readonly themeSvc = inject(OpsTrailThemeService);
-}
+export class LandingPageComponent {}
 
 @Component({
   selector: 'ot-metrics-glossary-page',

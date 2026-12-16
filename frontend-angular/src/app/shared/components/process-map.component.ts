@@ -62,10 +62,10 @@ export interface ProcessEdgeDto {
         <svg viewBox="0 0 920 420" class="ot-svg" role="img" aria-label="Discovered incident process graph">
           <defs>
             <marker id="ot-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3e9cfb" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1AD2F0" />
             </marker>
             <marker id="ot-arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8c5200" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF8F4C" />
             </marker>
           </defs>
 
@@ -74,11 +74,11 @@ export interface ProcessEdgeDto {
               <path
                 [attr.d]="edge.path"
                 fill="none"
-                [attr.stroke]="edge.raw.is_loop ? '#b45309' : '#3e9cfb'"
+                [attr.stroke]="edge.raw.is_loop ? '#FF8F4C' : '#1AD2F0'"
                 [attr.stroke-width]="edge.strokeWidth"
                 [attr.stroke-dasharray]="edge.raw.is_loop ? '5 4' : null"
                 [attr.marker-end]="edge.raw.is_loop ? 'url(#ot-arrow-loop)' : 'url(#ot-arrow)'"
-                opacity="0.82"
+                opacity="0.86"
               />
               <title>{{ edge.raw.source }} → {{ edge.raw.target }} ({{ edge.raw.count }} transitions, P90 {{ edge.raw.p90_wait_hours }}h)</title>
             </g>
@@ -90,12 +90,12 @@ export interface ProcessEdgeDto {
                 width="176"
                 height="60"
                 rx="11"
-                [attr.fill]="node.raw.start_count > 0 ? '#e8f7fa' : (node.raw.end_count > 0 ? '#e6f7f1' : '#ffffff')"
-                [attr.stroke]="node.raw.start_count > 0 ? '#087f96' : '#3e9cfb'"
-                stroke-width="1.6"
+                [attr.fill]="node.raw.start_count > 0 ? '#0B2336' : (node.raw.end_count > 0 ? '#181842' : '#0A1A32')"
+                [attr.stroke]="node.raw.start_count > 0 ? '#1EE3B5' : (node.raw.end_count > 0 ? '#FF8F4C' : '#1AD2F0')"
+                stroke-width="1.8"
               />
-              <text x="12" y="24" font-size="12" font-weight="600" fill="#16233a">{{ node.shortLabel }}</text>
-              <text x="12" y="44" font-size="10.5" fill="#52627a">
+              <text x="12" y="24" font-size="12" font-weight="600" fill="#F2F6FF">{{ node.shortLabel }}</text>
+              <text x="12" y="44" font-size="10.5" fill="#9CC2E8">
                 {{ node.raw.case_count }} cases • {{ node.raw.event_count }} ev
               </text>
             </g>
@@ -160,9 +160,9 @@ export interface ProcessEdgeDto {
       cursor: pointer;
     }
     .ot-tab-btn.active {
-      background: var(--ot-navy-900);
-      color: #ffffff;
-      border-color: var(--ot-navy-900);
+      background: linear-gradient(100deg, #1EE3B5, #1AD2F0);
+      color: #05111C;
+      border-color: transparent;
     }
     .ot-pm-selection {
       display: flex;

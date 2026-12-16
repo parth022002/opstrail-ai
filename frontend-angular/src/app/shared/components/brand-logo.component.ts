@@ -8,7 +8,7 @@ let nextLogoId = 1;
   standalone: true,
   imports: [CommonModule],
   template: `
-    <span class="ot-logo-lockup" [class.ot-logo-light]="variant === 'light'" [class.ot-logo-compact]="compact">
+    <span class="ot-logo-lockup" [class.ot-logo-compact]="compact">
       <svg
         class="ot-logo-emblem"
         [attr.width]="compact ? 34 : 42"
@@ -20,18 +20,18 @@ let nextLogoId = 1;
       >
         <defs>
           <linearGradient [id]="gradMain" x1="16" y1="14" x2="104" y2="106" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#2CEAA3" />
-            <stop offset="48%" stop-color="#18D2EA" />
-            <stop offset="100%" stop-color="#9D7BFF" />
+            <stop offset="0%" stop-color="#1EE3B5" />
+            <stop offset="50%" stop-color="#1AD2F0" />
+            <stop offset="100%" stop-color="#9872FF" />
           </linearGradient>
           <linearGradient [id]="gradSwoosh" x1="20" y1="88" x2="104" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FF9F43" />
-            <stop offset="52%" stop-color="#18D2EA" />
-            <stop offset="100%" stop-color="#2CEAA3" />
+            <stop offset="0%" stop-color="#FF8F4C" />
+            <stop offset="52%" stop-color="#1AD2F0" />
+            <stop offset="100%" stop-color="#1EE3B5" />
           </linearGradient>
           <linearGradient [id]="gradBars" x1="34" y1="60" x2="60" y2="86" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#3E8CFF" />
-            <stop offset="100%" stop-color="#9D7BFF" />
+            <stop offset="0%" stop-color="#1AD2F0" />
+            <stop offset="100%" stop-color="#9872FF" />
           </linearGradient>
         </defs>
 
@@ -57,21 +57,21 @@ let nextLogoId = 1;
           stroke-linecap="round"
           stroke-linejoin="round"
         />
-        <circle cx="38" cy="40" r="6.8" stroke="#2CEAA3" stroke-width="4.2" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
-        <circle cx="66" cy="56" r="6.2" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
-        <circle cx="71" cy="76" r="6.5" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" [attr.fill]="variant === 'light' ? '#F6F8FC' : '#060814'" />
+        <circle cx="38" cy="40" r="6.8" stroke="#1EE3B5" stroke-width="4.2" fill="#071324" />
+        <circle cx="66" cy="56" r="6.2" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" fill="#071324" />
+        <circle cx="71" cy="76" r="6.5" [attr.stroke]="'url(#' + gradMain + ')'" stroke-width="4" fill="#071324" />
 
         <!-- Subtle animated pulse along the trail -->
-        <circle class="ot-logo-pulse" cx="66" cy="56" r="2.6" fill="#2CEAA3" />
+        <circle class="ot-logo-pulse" cx="66" cy="56" r="2.6" fill="#1EE3B5" />
 
         <!-- AI Sparkle stars -->
         <path
           d="M 75 27 L 76.7 32.3 L 82 34 L 76.7 35.7 L 75 41 L 73.3 35.7 L 68 34 L 73.3 32.3 Z"
-          [attr.fill]="variant === 'light' ? '#0B69D4' : '#E5ECFF'"
+          fill="#E5F4FF"
         />
         <path
           d="M 86 38 L 87.1 41.4 L 90.5 42.5 L 87.1 43.6 L 86 47 L 84.9 43.6 L 81.5 42.5 L 84.9 41.4 Z"
-          [attr.fill]="variant === 'light' ? '#FF9F43' : '#C7B6FF'"
+          fill="#FF8F4C"
         />
 
         <!-- Orbital growth sweep arrow -->
@@ -81,7 +81,7 @@ let nextLogoId = 1;
           stroke-width="6.5"
           stroke-linecap="round"
         />
-        <path d="M 94 58 L 109 53 L 106 70 Z" fill="#2CEAA3" />
+        <path d="M 94 58 L 109 53 L 106 70 Z" fill="#1EE3B5" />
       </svg>
 
       <span class="ot-logo-text">
@@ -136,12 +136,12 @@ let nextLogoId = 1;
       font-size: 1.15rem;
     }
     .ot-word-opstrail { color: #f8fbff; }
-    .ot-logo-light .ot-word-opstrail { color: #0a1536; }
     .ot-word-ai {
-      color: #22e6f0;
+      background: linear-gradient(100deg, #1EE3B5, #1AD2F0, #FF8F4C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       font-weight: 800;
     }
-    .ot-logo-light .ot-word-ai { color: #087f96; }
     .ot-logo-sub {
       display: inline-flex;
       align-items: center;
@@ -151,12 +151,11 @@ let nextLogoId = 1;
       letter-spacing: 0.22em;
       color: #b7c9ea;
     }
-    .ot-logo-light .ot-logo-sub { color: #475b7c; }
     .ot-sub-rule {
       display: inline-block;
       width: 14px;
       height: 1.5px;
-      background: linear-gradient(90deg, #22e6f0, #7b4cf4);
+      background: linear-gradient(90deg, #1EE3B5, #FF8F4C);
       border-radius: 2px;
       opacity: 0.85;
     }
@@ -167,7 +166,6 @@ let nextLogoId = 1;
   `],
 })
 export class OpsTrailLogoComponent {
-  @Input() variant: 'dark' | 'light' = 'dark';
   @Input() compact = false;
 
   private readonly uid = `ot-logo-${nextLogoId++}`;

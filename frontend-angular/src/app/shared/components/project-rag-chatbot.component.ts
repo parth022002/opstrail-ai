@@ -9,7 +9,6 @@ import {
   RagCitationOut,
   RagRouteAction,
 } from '../../api/opstrail-api.service';
-import { OpsTrailThemeService } from '../../core/theme/theme.service';
 import { WorkspaceFacade } from '../../state/workspace.facade';
 import { OpsTrailIconComponent } from './ot-icon.component';
 
@@ -34,7 +33,7 @@ interface ChatTurn {
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, OpsTrailIconComponent],
   template: `
-    <div class="ot-rag-host" [class.ot-rag-light]="themeSvc.theme() === 'light'">
+    <div class="ot-rag-host">
       <button
         type="button"
         class="ot-rag-fab"
@@ -204,37 +203,21 @@ interface ChatTurn {
   `,
   styles: [`
     .ot-rag-host {
-      --rag-surface: #0B1128;
-      --rag-body: #080D20;
-      --rag-card: rgba(16, 25, 58, 0.9);
-      --rag-ink: #F3F7FF;
-      --rag-ink-muted: #A9BCE0;
-      --rag-border: rgba(44, 234, 163, 0.28);
-      --rag-card-border: rgba(130, 165, 232, 0.22);
-      --rag-chip-bg: rgba(44, 234, 163, 0.12);
-      --rag-chip-ink: #6AF5C1;
-      --rag-mono-bg: rgba(24, 210, 234, 0.14);
-      --rag-mono-ink: #8CF1FC;
-      --rag-input-bg: #06091B;
-      --rag-fab-bg: rgba(10, 16, 40, 0.9);
-      --rag-accent: #2CEAA3;
+      --rag-surface: #0A1830;
+      --rag-body: #071324;
+      --rag-card: rgba(16, 26, 58, 0.92);
+      --rag-ink: #F2F6FF;
+      --rag-ink-muted: #A9C0E8;
+      --rag-border: rgba(30, 227, 181, 0.34);
+      --rag-card-border: rgba(124, 170, 232, 0.24);
+      --rag-chip-bg: rgba(30, 227, 181, 0.14);
+      --rag-chip-ink: #1EE3B5;
+      --rag-mono-bg: rgba(255, 143, 76, 0.15);
+      --rag-mono-ink: #FFC49E;
+      --rag-input-bg: #050F1E;
+      --rag-fab-bg: rgba(9, 24, 46, 0.92);
+      --rag-accent: #1EE3B5;
       position: fixed; right: 1.35rem; bottom: 1.35rem; z-index: 1200; font-family: inherit;
-    }
-    .ot-rag-host.ot-rag-light {
-      --rag-surface: #FFFFFF;
-      --rag-body: #F4F7FC;
-      --rag-card: #FFFFFF;
-      --rag-ink: #0A1633;
-      --rag-ink-muted: #485C80;
-      --rag-border: rgba(5, 138, 110, 0.35);
-      --rag-card-border: #D5E0F0;
-      --rag-chip-bg: #E6FAF3;
-      --rag-chip-ink: #066947;
-      --rag-mono-bg: #EAF2FC;
-      --rag-mono-ink: #19478A;
-      --rag-input-bg: #F6F8FC;
-      --rag-fab-bg: rgba(255, 255, 255, 0.95);
-      --rag-accent: #058A6E;
     }
     .ot-rag-fab {
       display: inline-flex; align-items: center; gap: 0.65rem;
@@ -247,7 +230,7 @@ interface ChatTurn {
     .ot-rag-fab:hover { transform: translateY(-2px); border-color: var(--rag-accent); }
     .ot-fab-orb {
       width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #2CEAA3, #18D2EA 55%, #9D7BFF); color: #050816;
+      background: linear-gradient(135deg, #1EE3B5, #1AD2F0 55%, #FF8F4C); color: #05111C;
     }
     .ot-fab-copy { display: inline-flex; align-items: center; gap: 0.48rem; }
     .ot-fab-title { font-family: var(--ot-font-display); font-weight: 700; }
@@ -308,7 +291,7 @@ interface ChatTurn {
     .ot-send-btn {
       display: inline-flex; align-items: center; gap: 0.32rem; border: none; border-radius: 10px;
       padding: 0.5rem 0.9rem; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-      background: linear-gradient(100deg, #2CEAA3, #18D2EA); color: #050919;
+      background: linear-gradient(100deg, #1EE3B5, #FF8F4C); color: #04101C;
     }
     .ot-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   `],
@@ -316,7 +299,6 @@ interface ChatTurn {
 export class ProjectRagChatbotComponent {
   private readonly api = inject(OpsTrailApiService);
   private readonly facade = inject(WorkspaceFacade);
-  protected readonly themeSvc = inject(OpsTrailThemeService);
   private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
 

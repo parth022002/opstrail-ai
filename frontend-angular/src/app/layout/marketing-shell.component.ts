@@ -1,16 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { OpsTrailThemeService } from '../core/theme/theme.service';
 import { OpsTrailLogoComponent } from '../shared/components/brand-logo.component';
-import { OpsTrailIconComponent } from '../shared/components/ot-icon.component';
 import { ProjectRagChatbotComponent } from '../shared/components/project-rag-chatbot.component';
 
 @Component({
   selector: 'ot-marketing-shell',
   standalone: true,
-  imports: [RouterModule, OpsTrailLogoComponent, OpsTrailIconComponent, ProjectRagChatbotComponent],
+  imports: [RouterModule, OpsTrailLogoComponent, ProjectRagChatbotComponent],
   template: `
-    <div class="ot-mkt-wrap ot-dark-section" [class.ot-mkt-is-light]="themeSvc.theme() === 'light'">
+    <div class="ot-mkt-wrap ot-dark-section">
       <!-- GPU-composited Aurora & Process Trail Backdrop -->
       <div class="ot-aurora-backdrop" aria-hidden="true">
         <div class="ot-orb ot-orb-jade"></div>
@@ -53,7 +51,7 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       <header class="ot-mkt-header">
         <div class="ot-mkt-inner">
           <a routerLink="/" class="ot-brand" aria-label="OpsTrail AI Home">
-            <ot-brand-logo [variant]="themeSvc.theme()" />
+            <ot-brand-logo />
           </a>
           <nav class="ot-mkt-nav" aria-label="Primary marketing navigation">
             <a routerLink="/product" routerLinkActive="active">Product</a>
@@ -61,16 +59,6 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
             <a routerLink="/use-cases/it-service-desk" routerLinkActive="active">IT Service Desk</a>
             <a routerLink="/resources/sample-analysis" routerLinkActive="active">Sample Analysis</a>
             <a routerLink="/trust" routerLinkActive="active">Trust &amp; Security</a>
-            <button
-              type="button"
-              class="ot-theme-btn"
-              data-testid="theme-toggle"
-              [attr.aria-label]="themeSvc.theme() === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'"
-              (click)="themeSvc.toggle()"
-            >
-              <ot-icon [name]="themeSvc.theme() === 'dark' ? 'sun' : 'moon'" [size]="15" />
-              <span>{{ themeSvc.theme() === 'dark' ? 'Light' : 'Dark' }}</span>
-            </button>
             <a routerLink="/app" class="ot-cta-btn">Open Workspace</a>
           </nav>
         </div>
@@ -83,7 +71,7 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       <footer class="ot-mkt-footer">
         <div class="ot-footer-grid">
           <div class="ot-footer-brand">
-            <ot-brand-logo [variant]="themeSvc.theme()" [compact]="true" />
+            <ot-brand-logo [compact]="true" />
             <p class="ot-footer-tagline">
               Trace Every Process. Improve Every Outcome. Local-first Process Intelligence with deterministic DuckDB metrics and human-governed LangGraph AI.
             </p>
@@ -145,24 +133,22 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
       will-change: transform, opacity;
       opacity: 0.44;
     }
-    .ot-mkt-is-light .ot-orb { opacity: 0.24; }
     .ot-orb-jade {
       width: 520px; height: 520px; top: -150px; left: -90px;
-      background: radial-gradient(circle, rgba(44, 234, 163, 0.45), rgba(24, 210, 234, 0.08) 70%);
+      background: radial-gradient(circle, rgba(30, 227, 181, 0.44), rgba(26, 210, 240, 0.08) 70%);
       animation: otOrbFloatA 19s ease-in-out infinite alternate;
     }
     .ot-orb-iris {
       width: 560px; height: 560px; top: 30px; right: -130px;
-      background: radial-gradient(circle, rgba(157, 123, 255, 0.42), rgba(62, 140, 255, 0.06) 72%);
+      background: radial-gradient(circle, rgba(152, 114, 255, 0.42), rgba(70, 144, 255, 0.08) 72%);
       animation: otOrbFloatB 23s ease-in-out infinite alternate;
     }
     .ot-orb-amber {
-      width: 420px; height: 420px; bottom: -150px; left: 34%;
-      background: radial-gradient(circle, rgba(255, 159, 67, 0.24), transparent 72%);
+      width: 440px; height: 440px; bottom: -150px; left: 32%;
+      background: radial-gradient(circle, rgba(255, 143, 76, 0.28), transparent 72%);
       animation: otOrbFloatA 26s ease-in-out infinite alternate-reverse;
     }
     .ot-trail-bg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.78; }
-    .ot-mkt-is-light .ot-trail-bg { opacity: 0.48; }
     .ot-flow-path { animation: otFlowDash 26s linear infinite; }
     .ot-flow-slow { animation-duration: 36s; animation-direction: reverse; }
     @keyframes otOrbFloatA {
@@ -203,26 +189,13 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
     }
     .ot-mkt-nav a:hover { color: var(--ot-mkt-ink); }
     .ot-mkt-nav a.active { color: var(--ot-mkt-accent); font-weight: 600; }
-    .ot-theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--ot-mkt-card);
-      color: var(--ot-mkt-ink);
-      border: 1px solid var(--ot-mkt-card-border);
-      border-radius: 999px;
-      padding: 0.42rem 0.82rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
     .ot-cta-btn {
-      background: linear-gradient(100deg, #2CEAA3, #18D2EA, #9D7BFF);
-      color: #050919 !important;
-      padding: 0.55rem 1.2rem;
+      background: linear-gradient(100deg, #1EE3B5 0%, #1AD2F0 52%, #FF8F4C 100%);
+      color: #06131F !important;
+      padding: 0.55rem 1.25rem;
       border-radius: 999px;
       font-weight: 700 !important;
-      box-shadow: 0 6px 20px rgba(44, 234, 163, 0.24);
+      box-shadow: 0 6px 22px rgba(30, 227, 181, 0.28);
     }
     .ot-mkt-main {
       position: relative;
@@ -290,6 +263,4 @@ import { ProjectRagChatbotComponent } from '../shared/components/project-rag-cha
     }
   `],
 })
-export class MarketingShellComponent {
-  protected readonly themeSvc = inject(OpsTrailThemeService);
-}
+export class MarketingShellComponent {}

@@ -1,104 +1,67 @@
-:root,
-[data-theme='dark'] {
-  /* OpsTrail Unique Bespoke Palette — Obsidian Ink + Aurora Jade + Cryo Cyan + Solaris Amber + Nebula Iris */
-  --ot-navy-980: #060814;
-  --ot-navy-950: #0B1026;
-  --ot-navy-900: #11183A;
-  --ot-navy-800: #1B2552;
-  --ot-navy-700: #283670;
+:root {
+  /* OpsTrail Unified Dual-Shade Signature Theme
+     Shade Family A: Oceanic Teal-Cobalt (#06131F -> #0C1E3A -> #13284E)
+     Shade Family B: Twilight Plum-Indigo (#181842 -> #212257)
+     Accents: Veridian Mint (#1EE3B5), Glacial Cyan (#1AD2F0), Amethyst (#9872FF), Sunset Coral-Amber (#FF8F4C) */
 
-  --ot-jade-400: #2CEAA3;
-  --ot-cyan-400: #18D2EA;
-  --ot-cyan-500: #0DB5CC;
-  --ot-cyan-700: #066C7E;
-  --ot-blue-500: #3E8CFF;
-  --ot-violet-500: #9D7BFF;
-  --ot-violet-700: #724EE8;
-  --ot-amber-400: #FF9F43;
+  --ot-abyss-980: #06131F;
+  --ot-cobalt-950: #0A172F;
+  --ot-cobalt-900: #0F2142;
+  --ot-indigo-850: #181842;
+  --ot-cobalt-800: #162B54;
+  --ot-cobalt-700: #233C70;
 
-  /* Marketing Surface Tokens (Dark Mode) */
-  --ot-mkt-bg: linear-gradient(155deg, #050712 0%, #0A1028 48%, #070C1F 100%);
-  --ot-mkt-header: rgba(6, 9, 24, 0.78);
-  --ot-mkt-card: rgba(14, 21, 50, 0.76);
-  --ot-mkt-card-border: rgba(44, 234, 163, 0.2);
-  --ot-mkt-ink: #F3F7FF;
-  --ot-mkt-ink-soft: #B9CBE8;
-  --ot-mkt-ink-muted: #8CA3CA;
-  --ot-mkt-accent: #2CEAA3;
+  --ot-mint-400: #1EE3B5;
+  --ot-cyan-400: #1AD2F0;
+  --ot-cyan-500: #0EB5D1;
+  --ot-violet-500: #9872FF;
+  --ot-amber-400: #FF8F4C;
+  --ot-blue-500: #4690FF;
 
-  /* Workspace Analytical Surface Tokens (Light Default / Crisp Porcelain inside App) */
-  --ot-canvas-light: #F4F7FC;
-  --ot-surface-white: #FFFFFF;
-  --ot-surface-subtle: #EAF0FA;
-  --ot-ink-primary: #0F1A36;
-  --ot-ink-secondary: #485C80;
-  --ot-border-light: #D5E0F0;
+  /* Unified Marketing & Outer Chrome Tokens */
+  --ot-mkt-bg: linear-gradient(148deg, #06131F 0%, #0C1E3A 46%, #141942 78%, #1C163B 100%);
+  --ot-mkt-header: rgba(7, 19, 34, 0.84);
+  --ot-mkt-card: rgba(13, 30, 58, 0.82);
+  --ot-mkt-card-border: rgba(30, 227, 181, 0.24);
+  --ot-mkt-ink: #F2F6FF;
+  --ot-mkt-ink-soft: #B9CDE8;
+  --ot-mkt-ink-muted: #849CC4;
+  --ot-mkt-accent: #1EE3B5;
+  --ot-mkt-accent-warm: #FF8F4C;
 
-  /* Semantic Status Colors (WCAG 2.2 AA contrast compliant) */
-  --ot-status-ok-bg: #E1FAEF;
-  --ot-status-ok-fg: #066947;
-  --ot-status-warn-bg: #FFF3DC;
-  --ot-status-warn-fg: #8B4E00;
-  --ot-status-bad-bg: #FDECEF;
-  --ot-status-bad-fg: #A11828;
-  --ot-status-info-bg: #E8F3FF;
-  --ot-status-info-fg: #0F529B;
-  --ot-status-gated-bg: #F1ECFE;
-  --ot-status-gated-fg: #542EBE;
+  /* Unified Analytical Workspace Surface Tokens */
+  --ot-canvas-light: #091529;
+  --ot-surface-white: #0F203D;
+  --ot-surface-subtle: #152B4F;
+  --ot-ink-primary: #F2F6FF;
+  --ot-ink-secondary: #ADC2E4;
+  --ot-border-light: rgba(124, 170, 232, 0.24);
+
+  /* Semantic Status Colors (High-Contrast on Deep Cobalt-Indigo) */
+  --ot-status-ok-bg: rgba(30, 227, 181, 0.16);
+  --ot-status-ok-fg: #66F7D0;
+  --ot-status-warn-bg: rgba(255, 143, 76, 0.17);
+  --ot-status-warn-fg: #FFB88C;
+  --ot-status-bad-bg: rgba(244, 63, 94, 0.18);
+  --ot-status-bad-fg: #FDA4AF;
+  --ot-status-info-bg: rgba(26, 210, 240, 0.16);
+  --ot-status-info-fg: #7CEBFF;
+  --ot-status-gated-bg: rgba(152, 114, 255, 0.18);
+  --ot-status-gated-fg: #D5C2FF;
 
   /* Epistemic Value Badges */
-  --ot-epistemic-observed-bg: #E2FAF4;
-  --ot-epistemic-observed-fg: #06614A;
-  --ot-epistemic-computed-bg: #E6F0FF;
-  --ot-epistemic-computed-fg: #18479A;
-  --ot-epistemic-predicted-bg: #F1ECFE;
-  --ot-epistemic-predicted-fg: #542EBE;
-  --ot-epistemic-simulated-bg: #FEF1E3;
-  --ot-epistemic-simulated-fg: #914700;
+  --ot-epistemic-observed-bg: rgba(30, 227, 181, 0.16);
+  --ot-epistemic-observed-fg: #66F7D0;
+  --ot-epistemic-computed-bg: rgba(26, 210, 240, 0.16);
+  --ot-epistemic-computed-fg: #7CEBFF;
+  --ot-epistemic-predicted-bg: rgba(152, 114, 255, 0.2);
+  --ot-epistemic-predicted-fg: #D5C2FF;
+  --ot-epistemic-simulated-bg: rgba(255, 143, 76, 0.18);
+  --ot-epistemic-simulated-fg: #FFB88C;
 
   --ot-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --ot-font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --ot-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --ot-radius-card: 16px;
   --ot-radius-pill: 999px;
-}
-
-/* Bespoke Light Theme Override — Warm Alabaster + Deep Prussian + Emerald Jade + Cobalt + Burnt Amber */
-[data-theme='light'] {
-  --ot-mkt-bg: linear-gradient(155deg, #F7FAFF 0%, #EDF3FC 52%, #F4F9F7 100%);
-  --ot-mkt-header: rgba(255, 255, 255, 0.84);
-  --ot-mkt-card: rgba(255, 255, 255, 0.9);
-  --ot-mkt-card-border: #CBD9EE;
-  --ot-mkt-ink: #0A1633;
-  --ot-mkt-ink-soft: #36496C;
-  --ot-mkt-ink-muted: #5A6F94;
-  --ot-mkt-accent: #058A6E;
-
-  --ot-canvas-light: #F6F8FC;
-  --ot-surface-white: #FFFFFF;
-  --ot-surface-subtle: #EDF2FA;
-  --ot-ink-primary: #0A1633;
-  --ot-ink-secondary: #485C80;
-  --ot-border-light: #D1DDF0;
-}
-
-/* Workspace Dark Theme Support when user picks Dark */
-[data-theme='dark'] .ot-app-layout {
-  --ot-canvas-light: #070B1C;
-  --ot-surface-white: #0E1532;
-  --ot-surface-subtle: #141E45;
-  --ot-ink-primary: #F2F6FF;
-  --ot-ink-secondary: #A9BCE0;
-  --ot-border-light: rgba(130, 165, 232, 0.2);
-
-  --ot-status-ok-bg: rgba(44, 234, 163, 0.14);
-  --ot-status-ok-fg: #5FF4BC;
-  --ot-status-warn-bg: rgba(255, 159, 67, 0.16);
-  --ot-status-warn-fg: #FFC078;
-  --ot-status-bad-bg: rgba(244, 63, 94, 0.16);
-  --ot-status-bad-fg: #FDA4AF;
-  --ot-status-info-bg: rgba(62, 140, 255, 0.18);
-  --ot-status-info-fg: #93C5FD;
-  --ot-status-gated-bg: rgba(157, 123, 255, 0.18);
-  --ot-status-gated-fg: #D4C5FF;
 }

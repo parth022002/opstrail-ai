@@ -6,11 +6,8 @@ import {
   OnDestroy,
   SimpleChanges,
   ViewChild,
-  effect,
-  inject,
   input,
 } from '@angular/core';
-import { OpsTrailThemeService } from '../../core/theme/theme.service';
 
 @Component({
   selector: 'ot-plotly-chart',
@@ -35,7 +32,6 @@ import { OpsTrailThemeService } from '../../core/theme/theme.service';
 })
 export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @ViewChild('plotContainer', { static: true }) plotContainer?: ElementRef<HTMLDivElement>;
-  private readonly themeSvc = inject(OpsTrailThemeService);
 
   readonly traces = input.required<ReadonlyArray<Record<string, unknown>>>();
   readonly layout = input<Record<string, unknown>>({});
@@ -44,15 +40,6 @@ export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy
 
   private plotlyRef: typeof import('plotly.js-dist-min')['default'] | null = null;
   private initialized = false;
-
-  constructor() {
-    effect(() => {
-      this.themeSvc.theme();
-      if (this.initialized) {
-        void this.renderChart();
-      }
-    });
-  }
 
   async ngAfterViewInit(): Promise<void> {
     this.initialized = true;
@@ -77,9 +64,8 @@ export class PlotlyChartComponent implements AfterViewInit, OnChanges, OnDestroy
       const mod = await import('plotly.js-dist-min');
       this.plotlyRef = mod.default;
     }
-    const isDark = this.themeSvc.theme() === 'dark';
-    const fontColor = isDark ? '#DCE8FF' : '#0A1633';
-    const gridColor = isDark ? 'rgba(130, 165, 232, 0.16)' : '#E4ECF7';
+    const fontColor = '#DCE8FF';
+    const gridColor = 'rgba(124, 170, 232, 0.16)';
     const inputLayout = this.layout();
     const xAxis = { gridcolor: gridColor, ...((inputLayout['xaxis'] as Record<string, unknown> | undefined) ?? {}) };
     const yAxis = { gridcolor: gridColor, ...((inputLayout['yaxis'] as Record<string, unknown> | undefined) ?? {}) };

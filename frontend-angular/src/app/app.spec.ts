@@ -6,6 +6,7 @@ import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { correlationInterceptor } from './core/interceptors/correlation.interceptor';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { OpsTrailThemeService } from './core/theme/theme.service';
 import { AppShellComponent } from './layout/app-shell.component';
 import { MarketingShellComponent } from './layout/marketing-shell.component';
 import { StaticInfoPageComponent } from './features/marketing/marketing-pages.component';
@@ -103,18 +104,15 @@ describe('OpsTrail Angular App', () => {
     expect(el.textContent).toContain('Parth Ahuja');
   });
 
-  it('toggles global light and dark theme seamlessly', () => {
+  it('applies the unified dual-shade signature theme with no theme toggle', () => {
+    TestBed.inject(OpsTrailThemeService);
     const mkt = TestBed.createComponent(MarketingShellComponent);
     mkt.detectChanges();
     const el = mkt.nativeElement as HTMLElement;
-    const toggleBtn = el.querySelector('[data-testid="theme-toggle"]') as HTMLButtonElement;
-    expect(toggleBtn).toBeTruthy();
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    toggleBtn.click();
-    mkt.detectChanges();
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    toggleBtn.click();
-    mkt.detectChanges();
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(el.querySelector('[data-testid="theme-toggle"]')).toBeNull();
+    const appShell = TestBed.createComponent(AppShellComponent);
+    appShell.detectChanges();
+    expect((appShell.nativeElement as HTMLElement).querySelector('[data-testid="theme-toggle"]')).toBeNull();
+    expect(document.documentElement.getAttribute('data-theme')).toBe('signature');
   });
 });
